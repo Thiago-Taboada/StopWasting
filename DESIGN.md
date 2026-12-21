@@ -282,16 +282,18 @@ Todo escaneo desde Tags (añadir, sustituir, eliminar) ocurre en un panel inferi
 "He perdido mis tags" abre un panel de confirmación. Durante las 24 horas, la pantalla Tags muestra solo el marco apagado con la cuenta atrás (Headline Large) y cómo cancelarla. Al terminar, el marco se enciende a 00:00:00 y "Confirmar la pérdida" dice lo que va a pasar.
 
 ### Snackbar
-Confirma lo que ocurre sin que se haya pulsado nada, como escanear una tag que se daba por perdida. Fondo tinta pino con texto en superficie (invertidos en oscuro), esquinas de 4dp, encima de la barra de navegación.
+Confirma lo que ocurre sin que se haya pulsado nada, como escanear una tag que se daba por perdida. Fondo tinta pino con texto en superficie (invertidos en oscuro), esquinas de 4dp, encima de la barra de navegación. Si lleva acción, va a la derecha en el verde del otro tema (Label Large, 48dp de zona táctil).
 
 ### Settings
 "Ajustes" agrupa lo que se toca poco. Arriba, el estado del bloqueo: el marco de escaneo a 56dp (encendido o apagado), el estado en Title Medium, un detalle en Body Medium y el interruptor. Debajo, filas de 56dp en dos grupos con título en Title Small: **Bloqueo** y **Aplicación**. Cada fila lleva el nombre en Body Large, el valor actual en Body Medium y una flecha o un interruptor.
 - **Subpantallas:** Límites y Permisos. Sin barra de navegación, con flecha de volver sobre el título.
 - **Elegir entre opciones** (tema, cuándo apagar): panel inferior con botones de opción.
 - **Falta un permiso:** el marco se apaga, "El bloqueo no funciona", qué falta en color de error y el botón "Conceder". Sin interruptor, porque no serviría.
+- **Sin tags:** igual, con "Aún no se bloquea nada", "Falta emparejar una tag" en tinta suave y el botón "Emparejar tag".
 
 ### Pending Changes
 Lo más estricto se aplica al momento; lo más permisivo, al día siguiente. El control muestra lo que has pedido y el texto de debajo, lo que está en vigor hoy ("Hoy: 5 min", "Bloqueada hasta mañana", "Se apaga mañana"). Volver a ponerlo como estaba cancela el cambio.
+**Deshacer:** lo que se endurece con un solo toque (bloquear una app, quitar un método de emergencia, encender el bloqueo) muestra un snackbar con "Deshacer" durante 10 segundos.
 Apagar el bloqueo pide una sola confirmación. "Mantener encendido" es la acción principal y "Apagar mañana", la secundaria, las dos dichas con claridad.
 
 ### Inputs

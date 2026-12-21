@@ -187,3 +187,13 @@ Sustituye a `stats_week_total`, `stats_change_*`, `stats_activity`, `stats_this_
 | `stats_hours` | Cuándo lo intentas |
 | `stats_hours_peak` | Sobre todo de %1$d a %2$d h |
 | `stats_hours_range` / `_count` | De %1$d a %2$d h / %1$d intentos *(plural)* |
+
+## Deshacer y Ajustes sin tags
+
+| Clave | Texto |
+|---|---|
+| `undo` | Deshacer |
+| `undo_app_blocked` | %1$s bloqueada |
+| `undo_method_removed` | Método quitado |
+| `undo_block_on` | Bloqueo encendido |
+| `settings_no_tags` / `_detail` | Aún no se bloquea nada / Falta emparejar una tag |

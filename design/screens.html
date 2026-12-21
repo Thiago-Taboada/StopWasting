@@ -33,6 +33,7 @@
   --md-surface-container: #E9F1E9;
   --md-on-secondary-container: #0C1F12;
   --chart-rest: #58946E;
+  --snack-accent: #4CD478;
   --md-disabled-bg: rgba(20, 32, 25, 0.12);
   --md-disabled-fg: rgba(20, 32, 25, 0.38);
 
@@ -62,6 +63,7 @@
   --md-surface-container: #0B301B;
   --md-on-secondary-container: #D1E8D3;
   --chart-rest: #2F7A4A;
+  --snack-accent: #1B6B3A;
   --md-disabled-bg: rgba(220, 239, 224, 0.12);
   --md-disabled-fg: rgba(220, 239, 224, 0.38);
 }
@@ -246,12 +248,15 @@ p { text-wrap: pretty; }
 @keyframes sheet-in { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .scrim, .sheet { animation: none; } }
 
+.snack-action { flex: none; min-height: 48px; margin: -14px -8px -14px 0; padding: 0 8px; border: none; background: transparent; color: var(--snack-accent); font: 500 calc(14px * var(--fs))/calc(20px * var(--fs)) var(--font); letter-spacing: 0.1px; cursor: pointer; }
+.snack-action:focus-visible { outline: 3px solid var(--snack-accent); outline-offset: -4px; }
+.sheet .snackbar { margin: 0; }
 /* Tags: escaneo y pérdida */
 .sheet-scan { align-items: center; text-align: center; gap: 12px; padding: 8px 0; }
 .sheet .scan-frame { width: max(112px, calc(160px / var(--fs))); }
 .sheet .steps { margin-top: -4px; }
 .lost { width: 100%; flex: 1 0 auto; }
-.snackbar { flex: none; margin: 0 16px 12px; padding: 14px 16px; border-radius: 4px; background: var(--md-on-surface); color: var(--md-surface); }
+.snackbar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 0 16px 12px; padding: 14px 16px; border-radius: 4px; background: var(--md-on-surface); color: var(--md-surface); }
 
 /* Ajustes */
 .settings { padding: 24px 24px 16px; gap: 20px; }
@@ -501,23 +506,55 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
         <div class="search body-large" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar apps</div>
         <p class="title-small muted list-label">Bloqueadas</p>
         <div class="col">
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="body-large grow" style="padding: 0 16px;">Instagram</span><span class="switch on"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#0F79AF;">P</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Prime Video: películas y series en streaming</span><span class="body-small muted">Bloqueada hasta mañana</span></span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Instagram</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Bloquear Instagram"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#0F79AF;">P</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Prime Video: películas y series en streaming</span><span class="body-small muted">Bloqueada hasta mañana</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Prime Video: películas y series en streaming"></button></div>
         </div>
         <p class="title-small muted list-label">Todas</p>
         <div class="col">
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F2C200;color:#1D1B20;">99</span><span class="body-large grow" style="padding: 0 16px;">99</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#B0287A;">A</span><span class="body-large grow" style="padding: 0 16px;">Afya</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2F2F2F;">♟</span><span class="body-large grow" style="padding: 0 16px;">Ajedrez</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2E4A7D;">⚙</span><span class="body-large grow" style="padding: 0 16px;">Ajustes</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F08A24;">A</span><span class="body-large grow" style="padding: 0 16px;">AlgoApp</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8344E;">A</span><span class="body-large grow" style="padding: 0 16px;">AliExpress</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#1E9BD7;">a</span><span class="body-large grow" style="padding: 0 16px;">Amazon Alexa</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E6B98A;color:#1D1B20;">a</span><span class="body-large grow" style="padding: 0 16px;">Amazon compras</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8432E;">◆</span><span class="body-large grow" style="padding: 0 16px;">AnyDesk</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E3E3E3;color:#0067B8;">●</span><span class="body-large grow" style="padding: 0 16px;">Authenticator</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F2C200;color:#1D1B20;">99</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">99</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear 99"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#B0287A;">A</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Afya</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Afya"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2F2F2F;">♟</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Ajedrez</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Ajedrez"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2E4A7D;">⚙</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Ajustes</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Ajustes"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F08A24;">A</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">AlgoApp</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear AlgoApp"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8344E;">A</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">AliExpress</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear AliExpress"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#1E9BD7;">a</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Amazon Alexa</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Amazon Alexa"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E6B98A;color:#1D1B20;">a</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Amazon compras</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Amazon compras"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8432E;">◆</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">AnyDesk</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear AnyDesk"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E3E3E3;color:#0067B8;">●</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Authenticator</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Authenticator"></button></div>
         </div>
       </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></span><span class="nav-label">Ajustes</span></a></nav>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Apps · recién bloqueada</p>
+    <section class="phone" id="apps-undo">
+      <div class="status-bar">13:16</div>
+      <div class="content col">
+        <h1 class="headline-medium" style="padding: 24px 24px 16px;">Apps</h1>
+        <div class="search body-large" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar apps</div>
+        <p class="title-small muted list-label">Bloqueadas</p>
+        <div class="col">
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Instagram</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Bloquear Instagram"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#0F79AF;">P</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Prime Video: películas y series en streaming</span><span class="body-small muted">Bloqueada hasta mañana</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Prime Video: películas y series en streaming"></button></div>
+        </div>
+        <p class="title-small muted list-label">Todas</p>
+        <div class="col">
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F2C200;color:#1D1B20;">99</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">99</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear 99"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#B0287A;">A</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Afya</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Bloquear Afya"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2F2F2F;">♟</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Ajedrez</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Ajedrez"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2E4A7D;">⚙</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Ajustes</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Ajustes"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F08A24;">A</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">AlgoApp</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear AlgoApp"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8344E;">A</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">AliExpress</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear AliExpress"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#1E9BD7;">a</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Amazon Alexa</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Amazon Alexa"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E6B98A;color:#1D1B20;">a</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Amazon compras</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Amazon compras"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8432E;">◆</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">AnyDesk</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear AnyDesk"></button></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E3E3E3;color:#0067B8;">●</span><span class="col grow" style="padding: 0 16px;"><span class="body-large">Authenticator</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Bloquear Authenticator"></button></div>
+        </div>
+      </div>
+      <div class="snackbar body-medium" role="status"><span class="grow">Afya bloqueada</span><button class="snack-action">Deshacer</button></div>
       <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></span><span class="nav-label">Ajustes</span></a></nav>
       <div class="nav-bar"></div>
     </section>
@@ -1187,6 +1224,35 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
   </div>
 
   <div>
+    <p class="frame-label">Ajustes · sin tags</p>
+    <section class="phone" id="settings-no-tags">
+      <div class="status-bar">13:16</div>
+      <div class="content col settings">
+        <h1 class="headline-medium">Ajustes</h1>
+        <div class="row status-row">
+          <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true"><g class="brackets"><path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/><path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/><path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/><path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/></g><path class="ring" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/><path class="ring" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/></svg>
+          <span class="col grow"><span class="title-medium" data-status>Aún no se bloquea nada</span><span class="body-medium muted" data-substatus>Falta emparejar una tag</span></span>
+        </div>
+        <button class="btn block-wide">Emparejar tag</button>
+        <div class="col">
+          <h2 class="title-small muted section-title">Bloqueo</h2>
+          <button class="set-row"><span class="col grow"><span class="body-large">Límites</span><span class="body-medium muted">6 al día · 5 min · espera de 30 min</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Emergencia</span><span class="body-medium muted">Esperar o escribir</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="set-row"><span class="col grow"><span class="body-large">Avisar antes de que acabe</span><span class="body-medium muted">1 minuto antes</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Avisar un minuto antes de que acabe el desbloqueo"></button></div>
+        </div>
+        <div class="col">
+          <h2 class="title-small muted section-title">Aplicación</h2>
+          <button class="set-row"><span class="col grow"><span class="body-large">Tema</span><span class="body-medium muted">Sistema</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Permisos</span><span class="body-medium muted">Todo concedido</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="body-small muted settings-foot">Ningún dato sale de tu teléfono.<br>StopWasting 0.1.0</p>
+      </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></span><span class="nav-label">Ajustes</span></a></nav>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
     <p class="frame-label">Ajustes · Límites</p>
     <section class="phone" id="limits">
       <div class="status-bar">13:16</div>
@@ -1547,6 +1613,35 @@ const wire = (btn, scrim) => {
 };
 document.querySelectorAll('.phone:not([data-state]) .info-btn').forEach(b => wire(b, b.closest('.phone').querySelector('.scrim')));
 
+// Lo que se endurece se aplica al momento: durante 10 segundos se puede deshacer.
+let undoTimer;
+const hideUndo = () => { clearTimeout(undoTimer); document.querySelector('[data-undo]')?.remove(); };
+const showUndo = (before, text, undo) => {
+  hideUndo();
+  const bar = document.createElement('div'), t = document.createElement('span'), b = document.createElement('button');
+  bar.className = 'snackbar body-medium'; bar.dataset.undo = ''; bar.setAttribute('role', 'status');
+  t.className = 'grow'; t.textContent = text; b.className = 'snack-action'; b.textContent = 'Deshacer';
+  b.addEventListener('click', () => { undo(); hideUndo(); });
+  bar.append(t, b); before.before(bar); undoTimer = setTimeout(hideUndo, 10000);
+};
+// Apps: bloquear es inmediato; liberar, mañana.
+document.querySelectorAll('#apps .switch').forEach(b => {
+  const col = b.previousElementSibling, name = col.firstElementChild.textContent;
+  let today = b.classList.contains('on') || !!col.children[1], fresh = false;
+  const paint = on => {
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+    col.children[1]?.remove();
+    if (today && !on) { const n = document.createElement('span'); n.className = 'body-small muted'; n.textContent = 'Bloqueada hasta mañana'; col.append(n); }
+  };
+  const undo = () => { today = false; fresh = false; paint(false); };
+  b.addEventListener('click', () => {
+    const on = !b.classList.contains('on');
+    if (!on && fresh && document.querySelector('[data-undo]')) { undo(); hideUndo(); return; } // apagarla enseguida equivale a deshacer
+    if (on && !today) { today = fresh = true; paint(true); showUndo(document.querySelector('#apps .navbar'), `${name} bloqueada`, undo); return; }
+    fresh = false; paint(on);
+  });
+});
+
 // Ajustes: solo la primera pantalla es interactiva.
 const st = document.getElementById('settings'), $ = q => st.querySelector(q);
 const setSwitch = (el, on) => { el.classList.toggle('on', on); el.setAttribute('aria-checked', on); };
@@ -1581,7 +1676,13 @@ const paint = () => {
   });
   $('#settings-emergency-value').textContent = methods.every(m => m.now) ? 'Esperar o escribir' : methods[0].now ? 'Esperar 15 minutos' : 'Escribir un texto';
 };
-methods.forEach(m => m.sw.addEventListener('click', () => { m.want = !m.want; if (!m.want) m.now = false; paint(); }));
+methods.forEach(m => m.sw.addEventListener('click', () => {
+  const was = m.now; m.want = !m.want;
+  if (!m.want) m.now = false;
+  if (was && !m.want) showUndo($('#settings-emergency [data-close]'), 'Método quitado', () => { m.now = m.want = true; paint(); });
+  else hideUndo();
+  paint();
+}));
 st.querySelectorAll('.content .set-row > .switch').forEach(b => b.addEventListener('click', () => setSwitch(b, !b.classList.contains('on'))));
 
 // ===== Uso (datos de ejemplo) =====
