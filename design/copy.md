@@ -21,7 +21,7 @@ Los títulos van en minúscula salvo la primera letra.
 | `onboarding_intro` | StopWasting necesita estos permisos para bloquear apps. Ningún dato sale de tu teléfono. | Solo sirven para bloquear apps. Ningún dato sale de tu teléfono. | El título ya dice que son permisos. |
 | `permission_usage_description` | Permite saber qué app tienes abierta para bloquearla. También se usa para tus estadísticas. | Para saber qué app tienes abierta y para tus estadísticas. | Una frase. |
 | `permission_overlay_description` | Permite mostrar la pantalla de bloqueo encima de una app bloqueada. | Para mostrar la pantalla de bloqueo encima de la app. | Más corto. |
-| `permission_notifications_description` | Android exige una notificación permanente para mantener activo el bloqueo. | Android la exige para que el bloqueo siga activo. | El título ya dice "Notificaciones". |
+| `permission_notifications_description` | Android exige una notificación permanente para mantener activo el bloqueo. | Para avisarte y mostrar que el bloqueo está activo. | El bloqueo funciona sin ella; el texto anterior no era exacto. |
 | `apps_title` | Apps bloqueadas | Apps | La lista incluye apps sin bloquear; coincide con la barra de navegación. |
 | `tags_title` | Tags NFC | Tags | Coincide con la barra de navegación. |
 | `stats_title` | Estadísticas | Uso | Coincide con la barra de navegación. |
@@ -134,3 +134,35 @@ Para la segunda parte sirve `tags_prompt_new`.
 | `tags_lost_found` | Tag encontrada. La cuenta atrás se ha cancelado. |
 
 Sin cambios: `tags_prompt_auth` (primer paso de añadir), `tags_error_not_paired` y `tags_error_already_paired`.
+
+## Ajustes (shape)
+
+La barra pasa a ser Apps · Tags · Uso · Ajustes: `nav_limits` se sustituye por `nav_settings` ("Ajustes").
+
+| Clave | Texto |
+|---|---|
+| `settings_title` | Ajustes |
+| `settings_block_on` / `_off` / `_broken` | Bloqueo activo / Bloqueo apagado / El bloqueo no funciona |
+| `settings_apps_count` | %1$d apps *(plural)* |
+| `settings_off_pending_day` / `_until` | Se apaga mañana, solo por un día / Se apaga mañana |
+| `settings_back_on` | Vuelve el %1$s *(día de la semana)* |
+| `settings_missing_permission` | Falta el %1$s *("acceso de uso")* |
+| `settings_section_block` / `_app` | Bloqueo / Aplicación |
+| `settings_limits_summary` | %1$d al día · %2$d min · espera de %3$d min |
+| `settings_emergency` | Emergencia |
+| `settings_emergency_both` | Esperar o escribir |
+| `settings_emergency_last` | Siempre queda al menos uno |
+| `settings_from_tomorrow` | Desde mañana |
+| `settings_notice` / `_value` | Avisar antes de que acabe / 1 minuto antes |
+| `settings_theme` | Tema: Sistema, Claro, Oscuro |
+| `settings_permissions` | Permisos: Todo concedido / Falta uno / Faltan %1$d |
+| `settings_privacy` | Ningún dato sale de tu teléfono. |
+| `settings_off_title` | ¿Apagar el bloqueo? |
+| `settings_off_body` | Hoy sigue activo. Se apagará mañana. |
+| `settings_off_day` / `_detail` | Solo mañana / El %1$s vuelve solo. |
+| `settings_off_until` | Hasta que lo encienda |
+| `settings_off_keep` / `_confirm` | Mantener encendido / Apagar mañana |
+| `permission_battery_title` | Batería sin restricciones |
+| `permission_battery_description` | Recomendado: algunos teléfonos cierran el bloqueo para ahorrar batería. |
+| `apps_blocked_until_tomorrow` | Bloqueada hasta mañana |
+| `notice_one_minute` | Queda 1 minuto *(título de la notificación; el texto es el nombre de la app)* |

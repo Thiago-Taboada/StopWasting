@@ -17,9 +17,10 @@ Llevan test y hay que actualizar `SPEC.md`.
   - Con dos tags, cada una tiene "Eliminar", como ahora.
   - Afecta a `TagRules` (con tests) y SPEC §2.
 
-## Por decidir
-
-- [ ] **Desbloquear una app desde la lista es inmediato.** Apagar su interruptor en Apps la libera al momento, sin tag ni espera. Propuesta: tratarlo como un cambio permisivo, que se aplica al día siguiente, igual que en Límites.
+- [ ] **Liberar una app desde la lista se aplica al día siguiente.** Bloquearla es inmediato. Volver a encender el interruptor antes de mañana cancela el cambio. Hoy es inmediato en los dos sentidos.
+- [ ] **Encender y apagar el bloqueo.** Encender es inmediato; apagar empieza mañana, "solo mañana" (vuelve solo al día siguiente) o hasta encenderlo. Se puede cancelar hasta que llega. Se usa el mismo día de confianza que en Límites, para que cambiar la hora no lo adelante.
+- [ ] **Métodos de emergencia configurables.** Quitar uno es inmediato; volver a ponerlo, al día siguiente. Siempre queda al menos uno en vigor. Con uno solo, el botón "Emergencia" del bloqueo lo abre directamente.
+- [ ] **La notificación deja de ser un permiso obligatorio.** Hoy el servicio no arranca sin ella. Es necesaria solo para el aviso de 1 minuto y para ver el bloqueo activo.
 
 ## Interfaz
 
@@ -34,3 +35,7 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [ ] Paneles de información (ⓘ) en Tags, Límites y Emergencia.
 - [ ] Barra de navegación flotante a medida, con nombres para el lector de pantalla y espacio para la barra de gestos.
 - [ ] Tema propio claro y oscuro, con Schibsted Grotesk incluida en la app.
+- [ ] Pestaña Ajustes en lugar de Límites, con Límites y Permisos como subpantallas, y tema Sistema, Claro u Oscuro.
+- [ ] Aviso 1 minuto antes de que acabe el desbloqueo, activado por defecto. No sale si el desbloqueo dura 1 minuto.
+- [ ] Fila "Batería sin restricciones": abre los ajustes de batería de Android, sin pedir ningún permiso nuevo.
+- [ ] Ajustes sin ninguna tag: el estado debe decir que falta emparejar una, porque no se bloquea nada. Sin dibujar todavía.

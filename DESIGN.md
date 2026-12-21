@@ -232,7 +232,7 @@ La escala es la de Material 3. La fuente de marca entra a través de los roles D
 - **Espaciado:** 16dp entre bloques (Tags, Uso, emergencia), 8dp en Límites y 24dp en el onboarding.
 - **Filas de apps:** 8dp arriba y abajo, icono de 40dp y 16dp entre icono y nombre.
 - **Bloqueo y emergencia:** el contexto arriba, lo principal en el centro y las salidas abajo, en la zona del pulgar.
-- La pantalla principal usa una barra de navegación inferior flotante con cuatro destinos (Apps, Tags, Límites, Uso). Cada destino tiene su título en Headline Medium arriba.
+- La pantalla principal usa una barra de navegación inferior flotante con cuatro destinos (Apps, Tags, Uso, Ajustes). Cada destino tiene su título en Headline Medium arriba.
 - **Márgenes:** 24dp horizontales en todas las pantallas.
 
 ## Elevation & Depth
@@ -258,7 +258,7 @@ Estándar de Material 3, en forma de pastilla de 40dp de alto.
 - **De texto:** texto verde sin fondo. Para acciones terciarias: "Emergencia", "He perdido mis tags" y los botones − y + de Límites.
 
 ### Navigation
-Barra inferior **mínima y flotante**: una píldora de 60dp de alto, separada 16dp de los lados y 12dp de abajo, con fondo contenedor y borde de 1dp en contorno liquen suave, sin sombra. Cuatro destinos (Apps, Tags, Límites y Uso) con icono de trazo propio (24dp, trazo 1.8) y al menos 48dp de zona táctil.
+Barra inferior **mínima y flotante**: una píldora de 60dp de alto, separada 16dp de los lados y 12dp de abajo, con fondo contenedor y borde de 1dp en contorno liquen suave, sin sombra. Cuatro destinos (Apps, Tags, Uso y Ajustes) con icono de trazo propio (24dp, trazo 1.8) y al menos 48dp de zona táctil.
 - **Activo:** icono y nombre en verde (Label Medium) y un punto de acento de 4dp debajo.
 - **Inactivos:** solo el icono, en tinta suave. Su nombre sigue disponible para el lector de pantalla.
 - **Letra grande:** el nombre activo nunca se parte; su destino se ensancha y la píldora crece en alto.
@@ -281,6 +281,16 @@ Todo escaneo desde Tags (añadir, sustituir, eliminar) ocurre en un panel inferi
 
 ### Snackbar
 Confirma lo que ocurre sin que se haya pulsado nada, como escanear una tag que se daba por perdida. Fondo tinta pino con texto en superficie (invertidos en oscuro), esquinas de 4dp, encima de la barra de navegación.
+
+### Settings
+"Ajustes" agrupa lo que se toca poco. Arriba, el estado del bloqueo: el marco de escaneo a 56dp (encendido o apagado), el estado en Title Medium, un detalle en Body Medium y el interruptor. Debajo, filas de 56dp en dos grupos con título en Title Small: **Bloqueo** y **Aplicación**. Cada fila lleva el nombre en Body Large, el valor actual en Body Medium y una flecha o un interruptor.
+- **Subpantallas:** Límites y Permisos. Sin barra de navegación, con flecha de volver sobre el título.
+- **Elegir entre opciones** (tema, cuándo apagar): panel inferior con botones de opción.
+- **Falta un permiso:** el marco se apaga, "El bloqueo no funciona", qué falta en color de error y el botón "Conceder". Sin interruptor, porque no serviría.
+
+### Pending Changes
+Lo más estricto se aplica al momento; lo más permisivo, al día siguiente. El control muestra lo que has pedido y el texto de debajo, lo que está en vigor hoy ("Hoy: 5 min", "Bloqueada hasta mañana", "Se apaga mañana"). Volver a ponerlo como estaba cancela el cambio.
+Apagar el bloqueo pide una sola confirmación. "Mantener encendido" es la acción principal y "Apagar mañana", la secundaria, las dos dichas con claridad.
 
 ### Inputs
 Campo de texto con borde de 56dp de alto, solo en la emergencia por texto. En rojo de error cuando lo escrito deja de coincidir, y con el contador "n / 200" debajo.
