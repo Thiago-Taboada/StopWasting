@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StopWasting — pantallas actuales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap" rel="stylesheet">
+<style>
+/*
+  Réplica de la app Android (Jetpack Compose + Material 3 sin tema propio).
+  1 px CSS = 1 dp. Cada .phone mide 360 x 800 dp.
+  Los nombres de las variables siguen los tokens de Material 3, para pasar el rediseño a Compose:
+  --md-* => MaterialTheme.colorScheme / typography.
+*/
+:root {
+  /* Colores: esquema base claro de Material 3 */
+  --md-primary: #6750A4;
+  --md-on-primary: #FFFFFF;
+  --md-secondary-container: #E8DEF8;
+  --md-surface: #FEF7FF;
+  --md-on-surface: #1D1B20;
+  --md-on-surface-variant: #49454F;
+  --md-outline: #79747E;
+  --md-outline-variant: #CAC4D0;
+  --md-surface-container-highest: #E6E0E9;
+  --md-error: #B3261E;
+
+  /* Tipografía de Material 3 (tamaño / interlineado / peso / tracking) */
+  --font: "Roboto", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: #2B2930;
+  color: var(--md-on-surface);
+  padding: 32px;
+}
+
+.gallery { display: flex; flex-wrap: wrap; gap: 40px; }
+.frame-label { color: #E6E0E9; font: 500 14px/20px var(--font); margin-bottom: 8px; }
+
+.phone {
+  width: 360px;
+  height: 800px;
+  background: var(--md-surface);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.status-bar {
+  height: 28px; flex: none;
+  background: #757575; color: #fff;
+  font: 500 14px/28px var(--font);
+  padding: 0 16px;
+}
+.nav-bar { height: 16px; flex: none; background: #000; display: flex; align-items: center; justify-content: center; }
+.nav-bar::after { content: ""; width: 108px; height: 4px; border-radius: 2px; background: #9E9E9E; }
+.content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+/* Tipos de texto */
+.headline-medium { font: 400 28px/36px var(--font); }
+.display-medium { font: 400 45px/52px var(--font); }
+.title-medium { font: 500 16px/24px var(--font); letter-spacing: 0.15px; }
+.title-small { font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
+.body-large { font: 400 16px/24px var(--font); letter-spacing: 0.5px; }
+.body-medium { font: 400 14px/20px var(--font); letter-spacing: 0.25px; }
+.body-small { font: 400 12px/16px var(--font); letter-spacing: 0.4px; }
+.label-large { font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
+.label-medium { font: 500 12px/16px var(--font); letter-spacing: 0.5px; }
+.label-small { font: 500 11px/16px var(--font); letter-spacing: 0.5px; }
+.mono { font-family: var(--font-mono); }
+
+/* PrimaryTabRow */
+.tabs { display: flex; height: 48px; flex: none; border-bottom: 1px solid var(--md-outline-variant); }
+.tab {
+  flex: 1; display: flex; align-items: center; justify-content: center; position: relative;
+  color: var(--md-primary); font: 500 14px/20px var(--font); letter-spacing: 0.1px;
+}
+.tab.selected::after {
+  content: ""; position: absolute; bottom: 0; height: 3px; width: var(--indicator, 32px);
+  background: var(--md-primary); border-radius: 3px 3px 0 0;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 24px; border-radius: 20px; border: none;
+  font: 500 14px/20px var(--font); letter-spacing: 0.1px;
+  background: var(--md-primary); color: var(--md-on-primary);
+}
+.btn.outlined { background: transparent; color: var(--md-on-surface-variant); border: 1px solid var(--md-outline-variant); }
+.btn.text { background: transparent; color: var(--md-primary); padding: 0 12px; }
+.btn.disabled { background: rgba(29, 27, 32, 0.12); color: rgba(29, 27, 32, 0.38); }
+
+/* Switch */
+.switch {
+  width: 52px; height: 32px; flex: none; border-radius: 16px;
+  background: var(--md-surface-container-highest); border: 2px solid var(--md-outline);
+  position: relative;
+}
+.switch::after {
+  content: ""; position: absolute; top: 6px; left: 6px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--md-outline);
+}
+.switch.on { background: var(--md-primary); border-color: var(--md-primary); }
+.switch.on::after { left: auto; right: 2px; top: 2px; width: 24px; height: 24px; background: var(--md-on-primary); }
+
+/* Campo de texto con borde */
+.text-field { height: 56px; border: 1px solid var(--md-outline); border-radius: 4px; }
+.supporting { color: var(--md-on-surface-variant); padding: 4px 16px 0; }
+
+/* Barra de progreso lineal */
+.progress { height: 4px; border-radius: 2px; background: var(--md-secondary-container); margin-top: 4px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--md-primary); border-radius: 2px; }
+
+/* Iconos de apps (marcadores, sin logos reales) */
+.app-icon {
+  width: 40px; height: 40px; flex: none; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font: 500 16px/1 var(--font);
+}
+
+.col { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.grow { flex: 1; }
+.center { align-items: center; text-align: center; }
+</style>
+</head>
+<body>
+<div class="gallery">
+
+  <!-- 1. Onboarding (sin captura: hecho a partir del código) -->
+  <div>
+    <p class="frame-label">Onboarding (desde el código)</p>
+    <section class="phone" id="onboarding">
+      <div class="status-bar">13:15</div>
+      <div class="content col" style="padding: 24px; gap: 24px;">
+        <h1 class="headline-medium">Permisos necesarios</h1>
+        <p class="body-large">StopWasting necesita estos permisos para bloquear apps. Ningún dato sale de tu teléfono.</p>
+        <div class="row">
+          <div class="col grow" style="padding-right: 16px;">
+            <p class="title-medium">Acceso de uso</p>
+            <p class="body-medium">Permite saber qué app tienes abierta para bloquearla. También se usa para tus estadísticas.</p>
+          </div>
+          <span class="body-large" style="color: var(--md-primary);">Concedido</span>
+        </div>
+        <div class="row">
+          <div class="col grow" style="padding-right: 16px;">
+            <p class="title-medium">Mostrar sobre otras apps</p>
+            <p class="body-medium">Permite mostrar la pantalla de bloqueo encima de una app bloqueada.</p>
+          </div>
+          <button class="btn">Conceder</button>
+        </div>
+        <div class="row">
+          <div class="col grow" style="padding-right: 16px;">
+            <p class="title-medium">Notificaciones</p>
+            <p class="body-medium">Android exige una notificación permanente para mantener activo el bloqueo.</p>
+          </div>
+          <button class="btn">Conceder</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 2. Pestaña Apps -->
+  <div>
+    <p class="frame-label">Apps</p>
+    <section class="phone" id="apps">
+      <div class="status-bar">13:16</div>
+      <nav class="tabs">
+        <div class="tab selected" style="--indicator: 32px;">Apps</div>
+        <div class="tab">Tags</div>
+        <div class="tab">Límites</div>
+        <div class="tab">Uso</div>
+      </nav>
+      <div class="content col">
+        <h1 class="headline-medium" style="padding: 24px;">Apps bloqueadas</h1>
+        <div class="col">
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F2C200;color:#1D1B20;">99</span><span class="body-large grow" style="padding: 0 16px;">99</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#B0287A;">A</span><span class="body-large grow" style="padding: 0 16px;">Afya</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2F2F2F;">♟</span><span class="body-large grow" style="padding: 0 16px;">Ajedrez</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#2E4A7D;">⚙</span><span class="body-large grow" style="padding: 0 16px;">Ajustes</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F08A24;">A</span><span class="body-large grow" style="padding: 0 16px;">AlgoApp</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8344E;">A</span><span class="body-large grow" style="padding: 0 16px;">AliExpress</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#1E9BD7;">a</span><span class="body-large grow" style="padding: 0 16px;">Amazon Alexa</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E6B98A;color:#1D1B20;">a</span><span class="body-large grow" style="padding: 0 16px;">Amazon compras</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8432E;">◆</span><span class="body-large grow" style="padding: 0 16px;">AnyDesk</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E3E3E3;color:#0067B8;">●</span><span class="body-large grow" style="padding: 0 16px;">Authenticator</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="body-large grow" style="padding: 0 16px;">Instagram</span><span class="switch on"></span></div>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 3. Pestaña Tags -->
+  <div>
+    <p class="frame-label">Tags</p>
+    <section class="phone" id="tags">
+      <div class="status-bar">13:16</div>
+      <nav class="tabs">
+        <div class="tab">Apps</div>
+        <div class="tab selected" style="--indicator: 32px;">Tags</div>
+        <div class="tab">Límites</div>
+        <div class="tab">Uso</div>
+      </nav>
+      <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <h1 class="headline-medium">Tags NFC</h1>
+        <div class="row" style="width: 100%;">
+          <div class="col grow">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small">04343371CF2A81</p>
+          </div>
+          <button class="btn outlined">Eliminar</button>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text">He perdido mis tags</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 4. Pestaña Límites -->
+  <div>
+    <p class="frame-label">Límites</p>
+    <section class="phone" id="limits">
+      <div class="status-bar">13:16</div>
+      <nav class="tabs">
+        <div class="tab">Apps</div>
+        <div class="tab">Tags</div>
+        <div class="tab selected" style="--indicator: 45px;">Límites</div>
+        <div class="tab">Uso</div>
+      </nav>
+      <div class="content col" style="padding: 16px; gap: 8px; align-items: flex-start;">
+        <div class="row" style="width: 100%;">
+          <span class="body-large grow">Duración del desbloqueo</span>
+          <button class="btn text">−</button><span class="body-large">10 min</span><button class="btn text">+</button>
+        </div>
+        <div class="row" style="width: 100%;">
+          <span class="body-large grow">Espera entre desbloqueos</span>
+          <button class="btn text">−</button><span class="body-large">30 min</span><button class="btn text">+</button>
+        </div>
+        <div class="row" style="width: 100%;">
+          <span class="body-large grow">Desbloqueos al día</span>
+          <button class="btn text">−</button><span class="body-large">6</span><button class="btn text">+</button>
+        </div>
+        <p class="body-medium">Los cambios que endurecen los límites se aplican enseguida. Los que los relajan, a partir de mañana.</p>
+        <p class="body-medium">Desde mañana: desbloqueo de 10 min, espera de 30 min y límite diario de 6.</p>
+        <button class="btn disabled">Guardar</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 5. Pestaña Uso -->
+  <div>
+    <p class="frame-label">Uso</p>
+    <section class="phone" id="stats">
+      <div class="status-bar">13:16</div>
+      <nav class="tabs">
+        <div class="tab">Apps</div>
+        <div class="tab">Tags</div>
+        <div class="tab">Límites</div>
+        <div class="tab selected" style="--indicator: 24px;">Uso</div>
+      </nav>
+      <div class="content col" style="padding: 24px; gap: 16px;">
+        <h1 class="headline-medium">Estadísticas</h1>
+        <p class="title-medium">Apps bloqueadas, últimos 7 días: 11 h 11 min</p>
+        <div class="col" aria-label="mar: 2 h 39 min, mié: 1 h 13 min, …">
+          <div class="row" style="height: 120px; align-items: flex-end;">
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 100%; background: var(--md-primary); border-radius: 4px;"></i></div>
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 46%; background: var(--md-primary); border-radius: 4px;"></i></div>
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 34%; background: var(--md-primary); border-radius: 4px;"></i></div>
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 80%; background: var(--md-primary); border-radius: 4px;"></i></div>
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 41%; background: var(--md-primary); border-radius: 4px;"></i></div>
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 64%; background: var(--md-primary); border-radius: 4px;"></i></div>
+            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 7%; background: var(--md-primary); border-radius: 4px;"></i></div>
+          </div>
+          <div class="row label-small">
+            <span class="grow" style="text-align: center;">mar</span><span class="grow" style="text-align: center;">mié</span><span class="grow" style="text-align: center;">jue</span><span class="grow" style="text-align: center;">vie</span><span class="grow" style="text-align: center;">sáb</span><span class="grow" style="text-align: center;">dom</span><span class="grow" style="text-align: center;">lun</span>
+          </div>
+        </div>
+        <p class="title-medium">Por app</p>
+        <div class="col">
+          <div class="row body-large"><span class="grow">Instagram</span><span>11 h 11 min</span></div>
+          <div class="progress"><i style="width: 100%;"></i></div>
+        </div>
+        <p class="title-medium">Actividad</p>
+        <div class="col body-large" style="gap: 4px;">
+          <div class="row label-medium"><span style="flex: 2;"></span><span class="grow" style="text-align: right;">7 días</span><span class="grow" style="text-align: right;">7 anteriores</span></div>
+          <div class="row"><span style="flex: 2;">Intentos bloqueados</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
+          <div class="row"><span style="flex: 2;">Desbloqueos con tag</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
+          <div class="row"><span style="flex: 2;">Emergencias</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 6. Pantalla de bloqueo -->
+  <div>
+    <p class="frame-label">Bloqueo</p>
+    <section class="phone" id="block">
+      <div class="status-bar">13:17</div>
+      <div class="content col center" style="padding: 32px; justify-content: center;">
+        <h1 class="headline-medium">App bloqueada</h1>
+        <p class="body-large" style="margin-top: 8px;">Escanea tu tag para usarla.</p>
+        <p class="body-medium" style="margin-top: 8px;">Desbloqueos hoy: 1 de 6</p>
+        <button class="btn" style="margin-top: 48px;">Ir al inicio</button>
+        <button class="btn text" style="margin-top: 8px;">Emergencia</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 7. Emergencia: elegir -->
+  <div>
+    <p class="frame-label">Emergencia · elegir</p>
+    <section class="phone" id="emergency-choose">
+      <div class="status-bar">13:17</div>
+      <div class="content col center" style="padding: 32px; gap: 16px;">
+        <h1 class="headline-medium">Desbloqueo de emergencia</h1>
+        <p class="body-large" style="text-align: left;">Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal.</p>
+        <button class="btn">Esperar 15 minutos</button>
+        <button class="btn">Escribir un texto</button>
+        <button class="btn outlined">Volver</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 8. Emergencia: esperar -->
+  <div>
+    <p class="frame-label">Emergencia · esperar</p>
+    <section class="phone" id="emergency-wait">
+      <div class="status-bar">13:21</div>
+      <div class="content col center" style="padding: 32px; gap: 16px;">
+        <h1 class="headline-medium">Desbloqueo de emergencia</h1>
+        <p class="display-medium">14:59</p>
+        <p class="body-large" style="text-align: left;">Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar.</p>
+        <button class="btn outlined">Volver</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 9. Emergencia: escribir -->
+  <div>
+    <p class="frame-label">Emergencia · escribir</p>
+    <section class="phone" id="emergency-type">
+      <div class="status-bar">13:21</div>
+      <div class="content col center" style="padding: 32px; gap: 16px;">
+        <h1 class="headline-medium">Desbloqueo de emergencia</h1>
+        <p class="body-large" style="text-align: left;">Escribe este texto. Los espacios no cuentan y no se puede pegar.</p>
+        <p class="body-large mono" style="text-align: left; letter-spacing: 0;">YX7M2 RUVXY KQ23Z UUCWE 8ERT3 PEB83 DTPGB 4XZX8 EFUZK TXUEA MATKC 47NDD YRR2H XH3RG RGJRT BU5MV FZ6UH VE6DK XNBK7 BEVZK WVGZ7 8RUDR E763V DUU8Q PPTGW YVWK7 ZR2EP D4GWV HYAHS H9P66 5X27R PVK6K F4PHE GB9MR PXCN8 K87HY S38TD MC4DM H6REU 9B9G3</p>
+        <div style="width: 100%;">
+          <div class="text-field"></div>
+          <p class="body-small supporting" style="text-align: left;">0 / 200</p>
+        </div>
+        <button class="btn outlined">Volver</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>
