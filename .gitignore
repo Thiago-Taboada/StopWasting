@@ -16,3 +16,7 @@ captures/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Configuración local de Claude Code e Impeccable
+.claude/settings.local.json
+.impeccable/config.local.json
