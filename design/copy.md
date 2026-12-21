@@ -34,7 +34,6 @@ Los títulos van en minúscula salvo la primera letra.
 | `timer_today` *(nueva)* | — | Hoy: %1$s | Bajo cada ajuste con un cambio pendiente: el valor en vigor hoy. |
 | `tags_id` *(nueva)* | — | ID %1$s | El UID deja de aparecer sin contexto. |
 | `tags_remove_a11y` *(nueva)* | — | Eliminar %1$s | Nombre accesible del botón ("Eliminar tag principal"). |
-| `tags_recovery_pending` | Podrás emparejar tags nuevas en %1$s. Si escaneas una de tus tags, se cancela. El bloqueo sigue activo mientras tanto. | Podrás emparejar tags nuevas en %1$s. Escanear una de tus tags lo cancela. | Sin la tercera frase, que repetía lo obvio. |
 | `block_title` | App bloqueada | Bloqueada | Va debajo del nombre de la app. |
 | `block_message` | Escanea tu tag para usarla. | Acerca tu tag | Titular de la pantalla. |
 | `block_cooldown` | Podrás desbloquear en %1$s. | Siguiente desbloqueo | Titular; la cuenta atrás va en el marco. |
@@ -113,3 +112,25 @@ Paneles de información, todos nuevos:
 | `tags_prompt_replace_auth` *(nueva)* | Escanea la tag que vas a sustituir. |
 
 Para la segunda parte sirve `tags_prompt_new`.
+
+## Escaneo y pérdida de tags
+
+| Clave | Texto |
+|---|---|
+| `tags_scan_title_add` | Añadir tag |
+| `tags_scan_title_replace` | Sustituir tag |
+| `tags_scan_title_remove` | Eliminar %1$s *("Eliminar tag de repuesto")* |
+| `tags_prompt_new` | Ahora acerca la tag nueva. *(con otra ya emparejada)* · Acerca la tag a la parte trasera del teléfono. *(la primera)* |
+| `tags_prompt_remove` | Escanea una de tus dos tags para confirmarlo. |
+| `tags_nfc_off` | Activa el NFC para escanear la tag. |
+| `tags_lost_confirm_title` | ¿Has perdido tus tags? |
+| `tags_lost_confirm_body` | Empezará una cuenta atrás de 24 horas. Hasta que termine, tus apps siguen bloqueadas. |
+| `tags_lost_confirm_action` | Empezar las 24 horas |
+| `tags_lost_title` | Tags perdidas |
+| `tags_recovery_pending` | Si encuentras una, escanéala y se cancela. |
+| `tags_lost_ready_title` | Han pasado 24 horas |
+| `tags_recovery_ready` | Al confirmar, tus apps quedan libres hasta que emparejes otra tag. |
+| `tags_recovery_finish` | Confirmar la pérdida |
+| `tags_lost_found` | Tag encontrada. La cuenta atrás se ha cancelado. |
+
+Sin cambios: `tags_prompt_auth` (primer paso de añadir), `tags_error_not_paired` y `tags_error_already_paired`.

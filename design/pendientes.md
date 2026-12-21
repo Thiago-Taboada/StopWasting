@@ -20,10 +20,12 @@ Llevan test y hay que actualizar `SPEC.md`.
 ## Por decidir
 
 - [ ] **Desbloquear una app desde la lista es inmediato.** Apagar su interruptor en Apps la libera al momento, sin tag ni espera. Propuesta: tratarlo como un cambio permisivo, que se aplica al día siguiente, igual que en Límites.
-- [ ] **Confirmar antes de iniciar "He perdido mis tags".** Hoy la cuenta atrás empieza al primer toque.
 
 ## Interfaz
 
+- [ ] Confirmación antes de iniciar las 24 horas de "He perdido mis tags"; hoy empiezan al primer toque.
+- [ ] Panel de escaneo en Tags para añadir, sustituir y eliminar, con el estado de NFC apagado.
+- [ ] Mientras dura la cuenta atrás, Tags muestra solo la cuenta, sin la lista ni sus botones. Escanear una tag emparejada la cancela y muestra un aviso, también cuando ya ha terminado y falta confirmar.
 - [ ] Primer uso en cinco pantallas; guardar que ya se completó para no repetirlo.
 - [ ] Emergencia por texto bloque a bloque, con avance automático y "No se puede pegar." solo al intentarlo.
 - [ ] Buscador de apps y lista dividida en "Bloqueadas" y "Todas".

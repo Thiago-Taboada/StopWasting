@@ -170,13 +170,14 @@ p { text-wrap: pretty; }
 .block-app { gap: 12px; justify-content: center; }
 .muted { color: var(--md-on-surface-variant); }
 .block-hero { flex: 1; align-items: center; justify-content: center; gap: 20px; }
-.block-hero h1, .block-hero p { text-align: center; }
+.block-hero h1, .block-hero h2, .block-hero p { text-align: center; }
 .scan-frame { width: max(136px, calc(232px / var(--fs))); height: auto; display: block; }
 .scan-frame .brackets path { fill: none; stroke-width: 3.79; stroke-linecap: round; }
 .scan-frame.ready .brackets path { stroke: var(--md-primary); }
 .scan-frame.ready .ring { fill: var(--md-outline-variant); }
 .scan-frame.waiting .brackets path { stroke: var(--md-outline-variant); }
 .scan-wait { position: relative; display: grid; place-items: center; }
+.scan-wait .scan-frame { width: 232px; } /* con texto dentro no encoge */
 .scan-wait .countdown { position: absolute; font-variant-numeric: tabular-nums; }
 .block-foot { align-items: center; gap: 12px; }
 .uses { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -242,6 +243,13 @@ p { text-wrap: pretty; }
 @keyframes scrim-in { from { background: transparent; } }
 @keyframes sheet-in { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .scrim, .sheet { animation: none; } }
+
+/* Tags: escaneo y pérdida */
+.sheet-scan { align-items: center; text-align: center; gap: 12px; padding: 8px 0; }
+.sheet .scan-frame { width: max(112px, calc(160px / var(--fs))); }
+.sheet .steps { margin-top: -4px; }
+.lost { width: 100%; flex: 1 0 auto; }
+.snackbar { flex: none; margin: 0 16px 12px; padding: 14px 16px; border-radius: 4px; background: var(--md-on-surface); color: var(--md-surface); }
 
 .col { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
@@ -522,6 +530,365 @@ p { text-wrap: pretty; }
         <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-two-info">
           <span class="sheet-handle" aria-hidden="true"></span>
           <h2 class="headline-small" id="tags-two-info">¿Qué hacer si pierdes una tag?</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">Si te queda la otra</dt><dd class="body-medium muted">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</dd></div>
+            <div class="col"><dt class="title-medium">Si no te queda ninguna</dt><dd class="body-medium muted">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tags: escaneo y pérdida (harden) -->
+  <div>
+    <p class="frame-label">Tags · sustituir, paso 1</p>
+    <section class="phone" data-state id="tags-replace-1">
+      <div class="status-bar">13:16</div>
+      <div class="content col" inert style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" inert aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-replace-1-title">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-replace-1-title">Sustituir tag</h2>
+          <div class="steps"><div class="uses-meter"><i class="on"></i><i class=""></i></div><p class="label-medium muted">Paso 1 de 2</p></div>
+          <div class="col sheet-scan">
+            <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <g class="tag-glyph"><circle cx="54" cy="54" r="11"/><circle cx="54" cy="54" r="6.5"/><circle cx="54" cy="54" r="2" class="dot"/></g>
+            </svg>
+            <p class="body-large">Escanea la tag que vas a sustituir.</p>
+          </div>
+          <button class="btn text">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags · tag equivocada</p>
+    <section class="phone" data-state id="tags-replace-error">
+      <div class="status-bar">13:16</div>
+      <div class="content col" inert style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" inert aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-replace-error-title">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-replace-error-title">Sustituir tag</h2>
+          <div class="steps"><div class="uses-meter"><i class="on"></i><i class=""></i></div><p class="label-medium muted">Paso 1 de 2</p></div>
+          <div class="col sheet-scan">
+            <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <g class="tag-glyph"><circle cx="54" cy="54" r="11"/><circle cx="54" cy="54" r="6.5"/><circle cx="54" cy="54" r="2" class="dot"/></g>
+            </svg>
+            <p class="body-large">Escanea la tag que vas a sustituir.</p>
+            <p class="body-medium error-text" role="alert">Esa tag no está emparejada.</p>
+          </div>
+          <button class="btn text">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags · sustituir, paso 2</p>
+    <section class="phone" data-state id="tags-replace-2">
+      <div class="status-bar">13:16</div>
+      <div class="content col" inert style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" inert aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-replace-2-title">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-replace-2-title">Sustituir tag</h2>
+          <div class="steps"><div class="uses-meter"><i class="on"></i><i class="on"></i></div><p class="label-medium muted">Paso 2 de 2</p></div>
+          <div class="col sheet-scan">
+            <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <g class="tag-glyph"><circle cx="54" cy="54" r="11"/><circle cx="54" cy="54" r="6.5"/><circle cx="54" cy="54" r="2" class="dot"/></g>
+            </svg>
+            <p class="body-large">Ahora acerca la tag nueva.</p>
+          </div>
+          <button class="btn text">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags · eliminar</p>
+    <section class="phone" data-state id="tags-delete">
+      <div class="status-bar">13:16</div>
+      <div class="content col" inert style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Eliminar tag principal">Eliminar</button></span>
+        </div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag de repuesto</p>
+            <p class="body-small muted">ID 049B12A2C71E80</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Eliminar tag de repuesto">Eliminar</button></span>
+        </div>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" inert aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-delete-title">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-delete-title">Eliminar tag de repuesto</h2>
+          <div class="col sheet-scan">
+            <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <g class="tag-glyph"><circle cx="54" cy="54" r="11"/><circle cx="54" cy="54" r="6.5"/><circle cx="54" cy="54" r="2" class="dot"/></g>
+            </svg>
+            <p class="body-large">Escanea una de tus dos tags para confirmarlo.</p>
+          </div>
+          <button class="btn text">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags · NFC apagado</p>
+    <section class="phone" data-state id="tags-nfc-off">
+      <div class="status-bar">13:16</div>
+      <div class="content col" inert style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" inert aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-nfc-off-title">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-nfc-off-title">Sustituir tag</h2>
+          <div class="steps"><div class="uses-meter"><i class="on"></i><i class=""></i></div><p class="label-medium muted">Paso 1 de 2</p></div>
+          <div class="col sheet-scan">
+            <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              
+            </svg>
+            <p class="body-large">Activa el NFC para escanear la tag.</p>
+          </div>
+          <button class="btn block-wide">Activar NFC</button>
+          <button class="btn text">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags perdidas · confirmar</p>
+    <section class="phone" data-state id="tags-lost-confirm">
+      <div class="status-bar">13:16</div>
+      <div class="content col" inert style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" inert aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-lost-confirm-title">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-lost-confirm-title">¿Has perdido tus tags?</h2>
+          <p class="body-large muted">Empezará una cuenta atrás de 24 horas. Hasta que termine, tus apps siguen bloqueadas.</p>
+          <button class="btn block-wide">Empezar las 24 horas</button>
+          <button class="btn text">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags perdidas · cuenta atrás</p>
+    <section class="phone" id="tags-lost-wait">
+      <div class="status-bar">13:16</div>
+      <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="col block-hero lost">
+          <div class="scan-wait">
+            <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              
+            </svg>
+            <p class="headline-large countdown num" role="timer">23<span class="colon">:</span>41<span class="colon">:</span>08</p>
+          </div>
+          <div class="col" style="gap: 8px;">
+            <h2 class="headline-small">Tags perdidas</h2>
+            <p class="body-large muted">Si encuentras una, escanéala y se cancela.</p>
+          </div>
+        </div>
+      </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-lost-wait-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-lost-wait-info">¿Qué hacer si pierdes una tag?</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">Si te queda la otra</dt><dd class="body-medium muted">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</dd></div>
+            <div class="col"><dt class="title-medium">Si no te queda ninguna</dt><dd class="body-medium muted">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags perdidas · lista para confirmar</p>
+    <section class="phone" id="tags-lost-ready">
+      <div class="status-bar">13:16</div>
+      <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="col block-hero lost">
+          <div class="scan-wait">
+            <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              
+            </svg>
+            <p class="headline-large countdown num">00<span class="colon">:</span>00<span class="colon">:</span>00</p>
+          </div>
+          <div class="col" style="gap: 8px;">
+            <h2 class="headline-small">Han pasado 24 horas</h2>
+            <p class="body-large muted">Al confirmar, tus apps quedan libres hasta que emparejes otra tag.</p>
+          </div>
+        </div>
+        <button class="btn block-wide">Confirmar la pérdida</button>
+      </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-lost-ready-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-lost-ready-info">¿Qué hacer si pierdes una tag?</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">Si te queda la otra</dt><dd class="body-medium muted">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</dd></div>
+            <div class="col"><dt class="title-medium">Si no te queda ninguna</dt><dd class="body-medium muted">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags perdidas · encontrada</p>
+    <section class="phone" id="tags-lost-found">
+      <div class="status-bar">13:16</div>
+      <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <div class="snackbar body-medium" role="status">Tag encontrada. La cuenta atrás se ha cancelado.</div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-lost-found-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-lost-found-info">¿Qué hacer si pierdes una tag?</h2>
           <dl class="col sheet-list">
             <div class="col"><dt class="title-medium">Si te queda la otra</dt><dd class="body-medium muted">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</dd></div>
             <div class="col"><dt class="title-medium">Si no te queda ninguna</dt><dd class="body-medium muted">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</dd></div>
@@ -949,7 +1316,7 @@ p { text-wrap: pretty; }
 </div>
 <script>
 // Paneles de información de la maqueta: se abren con el botón y se cierran con "Entendido", Escape o tocando fuera.
-document.querySelectorAll('.info-btn').forEach(btn => {
+document.querySelectorAll('.phone:not([data-state]) .info-btn').forEach(btn => {
   const phone = btn.closest('.phone'), scrim = phone.querySelector('.scrim');
   const setOpen = open => {
     scrim.hidden = !open;

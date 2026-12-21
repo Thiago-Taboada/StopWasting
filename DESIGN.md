@@ -273,6 +273,15 @@ Buscador en píldora de 56dp (contenedor alto, icono de lupa) encima de la lista
 ### Information Sheet
 Las reglas que se leen una vez no ocupan la pantalla: van detrás de un botón ⓘ (icono de trazo en tinta suave, 48dp) junto al título, como máximo uno por pantalla. Abre un panel inferior con esquinas superiores de 28dp, fondo contenedor, tirador, título en Headline Small, uno o dos puntos (Title Medium + una o dos frases en Body Medium) y "Entendido". Se cierra también tocando fuera o con "atrás". Cada panel responde a una sola pregunta, que es su título ("¿Qué hacer si pierdes una tag?"), y las reglas llevan un ejemplo o su porqué. Lo tienen Tags, Límites y Emergencia · elegir.
 
+### Tag Scan Sheet
+Todo escaneo desde Tags (añadir, sustituir, eliminar) ocurre en un panel inferior, sin salir de la pantalla: la acción como título, el marco de escaneo a 160dp con la tag dentro, una frase con qué escanear y "Cancelar". Si hay dos escaneos, lleva el indicador de pasos ("Paso 1 de 2"). El error sale bajo la frase y se puede volver a escanear sin tocar nada. Con el NFC apagado, el marco se apaga y aparece "Activar NFC".
+
+### Lost Tags
+"He perdido mis tags" abre un panel de confirmación. Durante las 24 horas, la pantalla Tags muestra solo el marco apagado con la cuenta atrás (Headline Large) y cómo cancelarla. Al terminar, el marco se enciende a 00:00:00 y "Confirmar la pérdida" dice lo que va a pasar.
+
+### Snackbar
+Confirma lo que ocurre sin que se haya pulsado nada, como escanear una tag que se daba por perdida. Fondo tinta pino con texto en superficie (invertidos en oscuro), esquinas de 4dp, encima de la barra de navegación.
+
 ### Inputs
 Campo de texto con borde de 56dp de alto, solo en la emergencia por texto. En rojo de error cuando lo escrito deja de coincidir, y con el contador "n / 200" debajo.
 
@@ -314,7 +323,7 @@ Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % d
 
 - **Do** dejar que las filas con controles (Límites, tags) pasen el texto a su propia línea cuando no cabe, en vez de partir palabras.
 - **Do** que toda pantalla pueda desplazarse y que los botones crezcan con su texto: con letra al 200 % nada se corta.
-- **Do** reducir el marco de escaneo cuando la letra crece; el texto manda sobre la ilustración.
+- **Do** reducir el marco de escaneo cuando la letra crece; el texto manda sobre la ilustración. Si lleva la cuenta atrás dentro, conserva su tamaño.
 - **Do** mostrar el error junto a la acción (tag incorrecta bajo "Acerca tu tag") y dar la salida (NFC apagado con "Activar NFC").
 - **Do** repartir los textos de ayuda así: si la pantalla ya lo dice, se elimina; si es una regla que se lee una vez, va en ⓘ; si cambia lo que se decide ahora (permisos, avisos con consecuencias, el valor de hoy), queda a la vista.
 
