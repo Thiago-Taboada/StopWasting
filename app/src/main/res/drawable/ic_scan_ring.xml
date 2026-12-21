@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivo de la marca, con la misma geometría que ic_launcher_foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="45dp"
+    android:viewportWidth="48"
+    android:viewportHeight="45">
+    <group
+        android:translateX="-30"
+        android:translateY="-31.5">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z" />
+    </group>
+</vector>

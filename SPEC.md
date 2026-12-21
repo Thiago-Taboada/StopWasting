@@ -32,8 +32,8 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - Al emparejar una tag se guarda su **UID**. Solo se aceptan tags emparejadas.
 - La primera tag se empareja sin más. Para **añadir o eliminar** tags cuando ya hay alguna emparejada, primero hay que escanear una tag emparejada (evita emparejar una tarjeta cualquiera para hacer trampa).
 - **Tag perdida:** con la otra tag se puede eliminar la perdida y emparejar una nueva.
-- **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna. Se inicia desde la pestaña "Tags".
-  - Escanear una tag emparejada (en esa pestaña o en la pantalla de bloqueo) la cancela.
+- **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna. Se inicia desde la sección "Tags".
+  - Escanear una tag emparejada (en esa sección o en la pantalla de bloqueo) la cancela.
   - El bloqueo sigue activo durante la espera; queda la emergencia diaria.
   - Al terminar, se olvidan las tags antiguas y se empareja una nueva como la primera vez.
   - Se mide igual que el timer: con el reloj monotónico mientras no se reinicia el teléfono.
@@ -49,7 +49,7 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - **Cambios de configuración:** los cambios que **relajan** reglas se aplican al **día siguiente**; los que las **endurecen**, al momento.
 - **Medición del tiempo:** se usa el reloj monotónico del sistema (`SystemClock.elapsedRealtime`), no la hora visible, para que no sirva de nada cambiar la hora del teléfono. Mientras no se reinicia, también el día y el cooldown se calculan a partir de ese reloj. Tras un reinicio se usa la hora del teléfono, de modo que el cooldown sigue contando.
 - **Día:** los usos se reinician a medianoche, hora local.
-- **Rangos:** duración de 1 a 30 min, cooldown de 0 a 120 min (de 5 en 5) y límite de 1 a 20 al día. Se ajustan en la pestaña "Límites".
+- **Rangos:** duración de 1 a 30 min, cooldown de 0 a 120 min (de 5 en 5) y límite de 1 a 20 al día. Se ajustan en Ajustes → Límites.
 - **Tag fuera de plazo:** si se escanea durante el cooldown o sin usos restantes, no desbloquea y la pantalla de bloqueo muestra el motivo.
 
 ## 4. Apps
@@ -70,7 +70,7 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 
 ## 6. Estadísticas
 
-Pestaña "Uso". Solo muestra las **apps bloqueadas**.
+Sección "Uso". Solo muestra las **apps bloqueadas**.
 
 - Tiempo de uso por día (gráfico de barras de los últimos 7 días) y por app.
 - Comparativa de los **últimos 7 días** con los **7 anteriores** (no la semana de calendario, para comparar periodos completos).

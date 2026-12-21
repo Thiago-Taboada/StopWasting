@@ -40,6 +40,7 @@ import io.github.thiagotaboada.stopwasting.rules.StatEventType
 import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
+import io.github.thiagotaboada.stopwasting.ui.theme.StopWastingTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -53,7 +54,7 @@ class BlockActivity : ComponentActivity() {
         blockedPackage = intent.getStringExtra(EXTRA_PACKAGE)
         onBackPressedDispatcher.addCallback(this) { goHome() }
         setContent {
-            MaterialTheme {
+            StopWastingTheme {
                 BlockScreen(blockedPackage, onGoHome = ::goHome, onUnlocked = ::finish)
             }
         }

@@ -168,12 +168,12 @@ components:
 
 StopWasting es un umbral, no un muro. La pantalla de bloqueo es una puerta cerrada con calma: no grita, no castiga y no esconde la salida. Dice qué pasa y qué se puede hacer, y deja que la tag física haga el trabajo duro. Cada superficie debe transmitir esa firmeza serena: segura de sí misma, sin dramatismo.
 
-La app todavía usa el **Material 3 por defecto de Compose** (morado, solo modo claro). El rediseño se hace primero en la maqueta `design/screens.html` y se pasa a Compose cuando está aprobado. La paleta de este documento es la **propuesta aprobada en la maqueta**: verde del icono sobre neutros vegetales, con esquema claro y oscuro.
+El diseño completo está en la maqueta `design/screens.html` y se pasa a Compose por partes (ver `design/pendientes.md`). La paleta es el verde del icono sobre neutros vegetales, con esquema claro y oscuro; en la app vive en `ui/theme/Theme.kt`.
 
 Rechazos confirmados: el **morado por defecto** de Material, y los **textos que sobreexplican** (párrafos que repiten lo obvio, típicos de lo generado por IA).
 
 **Key Characteristics:**
-- Material 3; color de marca propuesto: verde del icono y neutros vegetales.
+- Material 3; color de marca: verde del icono y neutros vegetales.
 - Superficies planas: la jerarquía sale del tono, no de sombras.
 - Mucho espacio vacío; el contenido se queda arriba o centrado.
 - Schibsted Grotesk en títulos y cifras; Roboto en todo lo demás.
@@ -181,7 +181,7 @@ Rechazos confirmados: el **morado por defecto** de Material, y los **textos que 
 
 ## Colors
 
-Verde del icono sobre neutros con un leve tinte vegetal. El verde se reserva para lo que se pulsa y lo que está activo. Hay dos esquemas, claro y oscuro, que siguen el ajuste del sistema; el oscuro sale del fondo del icono, no de invertir el claro. Los valores están en el frontmatter y en las variables de `design/screens.html`; cada par texto/fondo cumple WCAG AA. En Compose irán a un tema propio cuando se apruebe el rediseño.
+Verde del icono sobre neutros con un leve tinte vegetal. El verde se reserva para lo que se pulsa y lo que está activo. Hay dos esquemas, claro y oscuro, que siguen el ajuste del sistema; el oscuro sale del fondo del icono, no de invertir el claro. Los valores están en el frontmatter y en las variables de `design/screens.html`; cada par texto/fondo cumple WCAG AA. En la app están en `ui/theme/Theme.kt`.
 
 ### Primary
 - **Verde bosque** (#1B6B3A, claro) y **Verde señal** (#4CD478, oscuro; es el verde del icono): botones rellenos, pestaña o destino activo, botones de texto, interruptores activados, barras del gráfico y barras de progreso.

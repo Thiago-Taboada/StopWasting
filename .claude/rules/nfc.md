@@ -13,5 +13,5 @@ paths:
   - La primera tag se empareja sin más.
   - Para **añadir o eliminar** una tag con alguna ya emparejada, primero hay que escanear una tag emparejada. Así no se puede emparejar una tarjeta cualquiera para hacer trampa.
   - Máximo 2 tags y sin duplicados.
-- `TagsScreen` es la pestaña "Tags" de `MainActivity`.
+- `TagsScreen` es la sección "Tags" de `MainActivity`.
 - **Recuperación** (`RecoveryRules`, con tests): "He perdido mis tags" guarda un `ClockMark` en `TagStore`. Escanear una tag emparejada lo cancela (`TagsScreen` y `BlockActivity`). Pasadas 24 h, `finishRecovery()` borra las tags y se empareja una nueva sin autorización.

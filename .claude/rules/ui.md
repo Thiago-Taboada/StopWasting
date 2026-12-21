@@ -1,0 +1,22 @@
+---
+paths:
+  - app/src/main/java/io/github/thiagotaboada/stopwasting/ui/**
+  - app/src/main/java/io/github/thiagotaboada/stopwasting/settings/**
+  - app/src/main/java/io/github/thiagotaboada/stopwasting/MainActivity.kt
+  - app/src/main/res/**
+  - design/**
+---
+
+# Área: interfaz y tema
+
+La referencia visual es `design/screens.html` (servidor "design" de `.claude/launch.json`), el estilo está en `DESIGN.md`, los textos en `design/copy.md` y lo que falta en `design/pendientes.md`.
+
+- **Tema** (`ui/theme/Theme.kt`): `StopWastingTheme` envuelve las dos actividades. Esquemas claro y oscuro propios, sin Dynamic Color. Lee el modo de `ThemeStore` (Sistema, Claro, Oscuro) y ajusta los iconos de las barras del sistema. `themes.xml` y `colors.xml` solo evitan el destello al abrir.
+- **Fuente:** `res/font/schibsted_grotesk_semibold.ttf`, solo en los roles Display Medium y Headline. Es la de `design/fonts/` fijada en 600 y reducida a latín. Su licencia (OFL) va en `assets/licenses/` y debe acompañar siempre a la app.
+- **Navegación:** `MainScreen` (`MainActivity.kt`) guarda el destino y la subpágina de Ajustes. `FloatingNavBar` se oculta en las subpáginas.
+- **Piezas comunes** (`ui/`): `ScanFrame` (marco de la marca), `SubScreen` (página con flecha de volver y ⓘ opcional), `AppSheet` e `InfoSheet` (paneles inferiores).
+- **Iconos:** vectores propios `ic_*`, de trazo. Se tiñen desde el tema.
+- **Letra grande:** las filas con controles usan `FlowRow` con un ancho mínimo en sp para la etiqueta.
+
+## Probar en el emulador
+AVD `Medium_Phone_API_37.0`. Arrancarlo con `-no-snapshot`: su instantánea guardada se queda sin conexión con adb. No tiene NFC; los escaneos se prueban en el teléfono.

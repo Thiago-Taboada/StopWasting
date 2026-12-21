@@ -1,6 +1,6 @@
 # Pendiente de programar
 
-Comportamientos que la maqueta ya muestra y la app todavía no tiene. Se hacen cuando el diseño esté aprobado. Los textos están en [copy.md](copy.md) y el estilo en [DESIGN.md](../DESIGN.md).
+Comportamientos que la maqueta ya muestra y la app todavía no tiene. El diseño ya está aprobado. Los textos están en [copy.md](copy.md) y el estilo en [DESIGN.md](../DESIGN.md).
 
 ## Cambios de reglas
 
@@ -36,14 +36,14 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [ ] Primer uso en cinco pantallas; guardar que ya se completó para no repetirlo.
 - [ ] Emergencia por texto bloque a bloque, con avance automático y "No se puede pegar." solo al intentarlo.
 - [ ] Buscador de apps y lista dividida en "Bloqueadas" y "Todas". Una app no cambia de grupo bajo el dedo, sino al volver a abrir la pantalla.
-- [ ] "Hoy: …" en cada ajuste de Límites con un cambio pendiente.
+- [x] "Hoy: …" en cada ajuste de Límites con un cambio pendiente.
 - [ ] Pantalla de bloqueo: nombre e icono de la app, medidor de desbloqueos y los estados en espera, sin desbloqueos, tag incorrecta, NFC apagado y emergencia usada.
-- [ ] Paneles de información (ⓘ) en Tags, Límites y Emergencia.
-- [ ] Barra de navegación flotante a medida, con nombres para el lector de pantalla y espacio para la barra de gestos.
-- [ ] Tema propio claro y oscuro, con Schibsted Grotesk incluida en la app.
-- [ ] Pestaña Ajustes en lugar de Límites, con Límites y Permisos como subpantallas, y tema Sistema, Claro u Oscuro.
+- [ ] Paneles de información (ⓘ) en Tags y Emergencia. El de Límites ya está.
+- [x] Barra de navegación flotante a medida, con nombres para el lector de pantalla y espacio para la barra de gestos.
+- [x] Tema propio claro y oscuro, con Schibsted Grotesk incluida en la app.
+- [x] Pestaña Ajustes en lugar de Límites, con Límites y Permisos como subpantallas, y tema Sistema, Claro u Oscuro.
 - [ ] Aviso 1 minuto antes de que acabe el desbloqueo, activado por defecto. No sale si el desbloqueo dura 1 minuto.
-- [ ] Fila "Batería sin restricciones": abre los ajustes de batería de Android, sin pedir ningún permiso nuevo.
+- [x] Fila "Batería sin restricciones": abre los ajustes de batería de Android, sin pedir ningún permiso nuevo.
 - [ ] Ajustes sin ninguna tag: "Aún no se bloquea nada" y el botón para emparejar.
 - [ ] Pantalla Uso: selector semana y mes, barras que se eligen con el dedo, y el estado de los primeros días.
 
@@ -51,7 +51,7 @@ Llevan test y hay que actualizar `SPEC.md`.
 
 Cada parte se prueba en el teléfono antes de seguir.
 
-1. Base visual: tema, fuentes, barra flotante y Ajustes con Límites dentro.
+1. ~~Base visual: tema, fuentes, barra flotante y Ajustes con Límites dentro.~~ Hecha.
 2. Pantalla de bloqueo y emergencia.
 3. Apps y Tags, con sus reglas.
 4. Resto de Ajustes: apagar el bloqueo, métodos de emergencia y aviso de 1 minuto.

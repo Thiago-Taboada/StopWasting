@@ -1,31 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">StopWasting</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Permisos necesarios</string>
-    <string name="onboarding_intro">StopWasting necesita estos permisos para bloquear apps. Ningún dato sale de tu teléfono.</string>
+    <string name="onboarding_intro">Solo sirven para bloquear apps. Ningún dato sale de tu teléfono.</string>
     <string name="permission_usage_title">Acceso de uso</string>
-    <string name="permission_usage_description">Permite saber qué app tienes abierta para bloquearla. También se usa para tus estadísticas.</string>
+    <string name="permission_usage_description">Para saber qué app tienes abierta y para tus estadísticas.</string>
     <string name="permission_overlay_title">Mostrar sobre otras apps</string>
-    <string name="permission_overlay_description">Permite mostrar la pantalla de bloqueo encima de una app bloqueada.</string>
+    <string name="permission_overlay_description">Para mostrar la pantalla de bloqueo encima de la app.</string>
     <string name="permission_notifications_title">Notificaciones</string>
-    <string name="permission_notifications_description">Android exige una notificación permanente para mantener activo el bloqueo.</string>
+    <string name="permission_notifications_description">Para avisarte y mostrar que el bloqueo está activo.</string>
+    <string name="permission_battery_title">Batería sin restricciones</string>
+    <string name="permission_battery_description">Recomendado: algunos teléfonos cierran el bloqueo para ahorrar batería.</string>
     <string name="permission_grant">Conceder</string>
     <string name="permission_granted">Concedido</string>
 
     <!-- Selección de apps -->
-    <string name="apps_title">Apps bloqueadas</string>
+    <string name="apps_title">Apps</string>
     <string name="apps_loading">Cargando apps…</string>
 
-    <!-- Pestañas -->
-    <string name="tab_apps">Apps</string>
-    <string name="tab_tags">Tags</string>
-    <string name="tab_timer">Límites</string>
-    <string name="tab_stats">Uso</string>
+    <!-- Navegación -->
+    <string name="nav_apps">Apps</string>
+    <string name="nav_tags">Tags</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_usage">Uso</string>
 
     <!-- Estadísticas -->
-    <string name="stats_title">Estadísticas</string>
+    <string name="stats_title">Uso</string>
     <string name="stats_week_total">Apps bloqueadas, últimos 7 días: %1$s</string>
     <string name="stats_change_more">Respecto a los 7 días anteriores: +%1$d %%</string>
     <string name="stats_change_less">Respecto a los 7 días anteriores: −%1$d %%</string>
@@ -42,20 +44,23 @@
     <string name="stats_hours_minutes">%1$d h %2$d min</string>
 
     <!-- Límites -->
+    <string name="limits_title">Límites</string>
+    <string name="limits_info_title">Cuándo se aplican los cambios</string>
+    <string name="limits_info_strict" tools:ignore="Typos">Más estrictos: al momento</string>
+    <string name="limits_info_strict_body">Por ejemplo, bajar de 6 a 4 desbloqueos al día.</string>
+    <string name="limits_info_relaxed">Más permisivos: al día siguiente</string>
+    <string name="limits_info_relaxed_body">Por ejemplo, subir de 6 a 8 desbloqueos al día. Así no puedes darte más tiempo en pleno impulso.</string>
+    <string name="timer_today">Hoy: %1$s</string>
     <string name="timer_unlock">Duración del desbloqueo</string>
     <string name="timer_cooldown">Espera entre desbloqueos</string>
     <string name="timer_limit">Desbloqueos al día</string>
     <string name="timer_minutes">%1$d min</string>
-    <string name="timer_minus" translatable="false">−</string>
-    <string name="timer_plus" translatable="false">+</string>
     <string name="timer_decrease">Reducir %1$s</string>
     <string name="timer_increase">Aumentar %1$s</string>
-    <string name="timer_rule_hint">Los cambios que endurecen los límites se aplican enseguida. Los que los relajan, a partir de mañana.</string>
-    <string name="timer_pending">Desde mañana: desbloqueo de %1$d min, espera de %2$d min y límite diario de %3$d.</string>
     <string name="timer_save">Guardar</string>
 
     <!-- Tags -->
-    <string name="tags_title">Tags NFC</string>
+    <string name="tags_title">Tags</string>
     <string name="tags_empty">Aún no hay ninguna tag emparejada.</string>
     <string name="tags_main">Tag principal</string>
     <string name="tags_spare">Tag de repuesto</string>
@@ -101,4 +106,29 @@
     <!-- Servicio -->
     <string name="service_channel_name">Bloqueo activo</string>
     <string name="service_notification_text">El bloqueo está activo</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_block_on">Bloqueo activo</string>
+    <string name="settings_apps_none">Ninguna app elegida</string>
+    <plurals name="settings_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d de apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="settings_section_block">Bloqueo</string>
+    <string name="settings_section_app">Aplicación</string>
+    <string name="settings_limits_summary">%1$d al día · %2$d min · espera de %3$d min</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_permissions">Permisos</string>
+    <string name="settings_permissions_ok">Todo concedido</string>
+    <string name="settings_footer">Ningún dato sale de tu teléfono.\nStopWasting %1$s</string>
+
+    <!-- Común -->
+    <string name="back">Volver</string>
+    <string name="info_open">Información sobre %1$s</string>
+    <string name="info_close">Entendido</string>
 </resources>

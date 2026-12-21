@@ -14,7 +14,7 @@ paths:
 - La decisión de bloquear está en `rules/BlockRules.kt` (`shouldShowBlock`): dispara cuando la app de primer plano **cambia** a una bloqueada, o cuando **termina el desbloqueo** con una app bloqueada delante. Nunca durante un desbloqueo.
 - **Desbloqueo:** al escanear una tag emparejada en `BlockActivity`, `UnlockStore.startUnlock()` comprueba las reglas y guarda la sesión en una sola transacción de DataStore. Si las reglas no lo permiten, no pasa nada y la pantalla ya muestra el motivo.
 - **Reglas del timer** (`rules/UnlockRules.kt`, con tests): duración, cooldown desde el final del desbloqueo y límite diario. La sesión se mide con `elapsedRealtime` y va ligada a `Settings.Global.BOOT_COUNT`. `trustedWallMs` deriva la hora del reloj monotónico mientras dura el arranque, así que cambiar la hora no da un día nuevo ni salta el cooldown. Tras reiniciar se usa la hora del teléfono.
-- **Configuración** (`rules/TimerConfig.kt` y `timer/`): `ConfigRules.change` aplica enseguida lo que endurece (campo por campo) y deja el resto como `pending` para el día siguiente. La pestaña "Límites" (`TimerSettingsScreen`) edita un borrador y lo guarda con un botón.
+- **Configuración** (`rules/TimerConfig.kt` y `timer/`): `ConfigRules.change` aplica enseguida lo que endurece (campo por campo) y deja el resto como `pending` para el día siguiente. `LimitsScreen` (Ajustes → Límites) edita un borrador y lo guarda con un botón; cada ajuste muestra el valor de hoy si es distinto.
 - **Emergencia** (`EmergencyScreen`, `rules/EmergencyRules.kt` y `UnlockRules.startEmergency`): se abre desde la pantalla de bloqueo. Esperar 15 min (se reinicia en `onPause`) o escribir el texto aleatorio. `UnlockState.emergencyDay` limita a una al día; no suma usos y se convierte en el último desbloqueo, así que le sigue el cooldown normal.
 - `BlockActivity` se refresca cada segundo para la cuenta atrás. El *reader mode* sigue activo aunque no se pueda desbloquear, para que no se abra el visor de tags del sistema.
 - Todas las stores comparten la misma instancia de DataStore (`data/Settings.kt`).
@@ -23,6 +23,7 @@ paths:
 - Se puede abrir una actividad desde segundo plano porque la app tiene el permiso "mostrar sobre otras apps".
 
 ## Permisos (`onboarding/`)
+- `OnboardingScreen` (primer uso) y `PermissionsScreen` (Ajustes → Permisos) comparten las filas. La segunda añade "Batería sin restricciones", que solo abre los ajustes de Android y no es obligatoria.
 - `PermissionStatus.of(context)` lee los tres permisos: acceso de uso, mostrar sobre otras apps y notificaciones.
 - `MainActivity` los vuelve a leer en cada `onResume`, porque se conceden en pantallas del sistema.
 - El servicio arranca solo si están todos concedidos (`BlockerService.startIfAllowed`).

@@ -16,7 +16,7 @@ paths:
   - `UsageRules.foregroundByPackage`: suma sesiones; un resume cierra la app que estaba delante y apagar la pantalla cierra todo.
   - `UsageRules.merge`: un día guardado nunca baja.
   - `StatsRules.summarize`: últimos 7 días contra los 7 anteriores, solo apps bloqueadas.
-- `StatsScreen` es la pestaña "Uso": barras dibujadas con `Canvas` (sin librerías de gráficos), lista por app y tabla de actividad.
+- `StatsScreen` es la sección "Uso": barras dibujadas con `Canvas` (sin librerías de gráficos), lista por app y tabla de actividad.
 
 ## Pendiente
 - Trampas y caídas del servicio (paso 6), como nuevos tipos de `StatEventType`.

@@ -49,6 +49,6 @@ La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.m
 | Tags NFC | Pasos 2 y 4 hechos y probados en el teléfono (la recuperación de 24 h, solo con tests) | `nfc/`, `rules/TagRules.kt`, `rules/EmergencyRules.kt` | [.claude/rules/nfc.md](.claude/rules/nfc.md) |
 | Selección de apps | Paso 1 hecho y probado en el teléfono | `apps/` | [.claude/rules/apps.md](.claude/rules/apps.md) |
 | Estadísticas | Paso 5 hecho, sin probar | `stats/`, `data/AppDatabase.kt`, `rules/StatsRules.kt`, `app/schemas/` | [.claude/rules/stats.md](.claude/rules/stats.md) |
-| Tema y diseño | Rediseño con Impeccable en curso, solo en la maqueta HTML; la app sigue con Material por defecto | `design/` | [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [pendientes](design/pendientes.md) |
+| Interfaz y diseño | Diseño completo en la maqueta. En la app: parte 1 de 6 (tema, barra flotante, Ajustes con Límites y Permisos), probada en el teléfono | `ui/`, `settings/`, `design/` | [.claude/rules/ui.md](.claude/rules/ui.md), [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [pendientes](design/pendientes.md) |
 
 Código en `app/src/main/java/io/github/thiagotaboada/stopwasting/`.
