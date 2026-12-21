@@ -45,7 +45,8 @@ La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.m
 
 | Área | Estado | Archivos | Documento |
 |---|---|---|---|
-| Bloqueo y permisos | Paso 1 hecho y probado en el teléfono | `blocking/`, `onboarding/`, `rules/`, `MainActivity.kt` | [.claude/rules/blocking.md](.claude/rules/blocking.md) |
+| Bloqueo y permisos | Pasos 1 y 2 hechos y probados en el teléfono | `blocking/`, `onboarding/`, `rules/`, `data/`, `MainActivity.kt` | [.claude/rules/blocking.md](.claude/rules/blocking.md) |
+| Tags NFC | Paso 2 hecho y probado en el teléfono | `nfc/`, `rules/TagRules.kt` | [.claude/rules/nfc.md](.claude/rules/nfc.md) |
 | Selección de apps | Paso 1 hecho y probado en el teléfono | `apps/` | [.claude/rules/apps.md](.claude/rules/apps.md) |
 
 Código en `app/src/main/java/io/github/thiagotaboada/stopwasting/`.

@@ -30,6 +30,7 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 
 - Máximo **2 tags**: una principal y una de repuesto.
 - Al emparejar una tag se guarda su **UID**. Solo se aceptan tags emparejadas.
+- La primera tag se empareja sin más. Para **añadir o eliminar** tags cuando ya hay alguna emparejada, primero hay que escanear una tag emparejada (evita emparejar una tarjeta cualquiera para hacer trampa).
 - **Tag perdida:** con la otra tag se puede eliminar la perdida y emparejar una nueva.
 - **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna.
 

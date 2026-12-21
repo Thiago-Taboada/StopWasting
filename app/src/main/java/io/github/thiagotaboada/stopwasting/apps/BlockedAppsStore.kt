@@ -3,11 +3,9 @@ package io.github.thiagotaboada.stopwasting.apps
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import io.github.thiagotaboada.stopwasting.data.settings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-
-private val Context.settings by preferencesDataStore(name = "settings")
 
 /** Package names of the apps the user chose to block. */
 class BlockedAppsStore(private val context: Context) {

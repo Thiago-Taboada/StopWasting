@@ -5,25 +5,43 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockRulesTest {
-    private val blocked = setOf("com.instagram.android")
+    private val ig = "com.instagram.android"
+    private val blocked = setOf(ig)
+
+    private fun check(
+        current: String?,
+        previous: String?,
+        unlocked: Boolean = false,
+        wasUnlocked: Boolean = false,
+    ) = shouldShowBlock(current, previous, blocked, unlocked, wasUnlocked)
 
     @Test
     fun blocksWhenSwitchingToBlockedApp() {
-        assertTrue(shouldShowBlock("com.instagram.android", "com.launcher", blocked))
+        assertTrue(check(ig, "com.launcher"))
     }
 
     @Test
     fun doesNotRepeatWhileSameAppStaysInFront() {
-        assertFalse(shouldShowBlock("com.instagram.android", "com.instagram.android", blocked))
+        assertFalse(check(ig, ig))
     }
 
     @Test
     fun ignoresAppsNotBlocked() {
-        assertFalse(shouldShowBlock("com.whatsapp", "com.launcher", blocked))
+        assertFalse(check("com.whatsapp", "com.launcher"))
     }
 
     @Test
     fun ignoresUnknownForeground() {
-        assertFalse(shouldShowBlock(null, "com.launcher", blocked))
+        assertFalse(check(null, "com.launcher"))
+    }
+
+    @Test
+    fun allowsBlockedAppWhileUnlocked() {
+        assertFalse(check(ig, "com.launcher", unlocked = true, wasUnlocked = true))
+    }
+
+    @Test
+    fun blocksWhenUnlockEndsWithAppInFront() {
+        assertTrue(check(ig, ig, unlocked = false, wasUnlocked = true))
     }
 }

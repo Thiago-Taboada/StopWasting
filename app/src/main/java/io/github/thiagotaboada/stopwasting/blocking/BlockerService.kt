@@ -11,10 +11,13 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
 import io.github.thiagotaboada.stopwasting.onboarding.Permissions
+import io.github.thiagotaboada.stopwasting.rules.UnlockRules
+import io.github.thiagotaboada.stopwasting.rules.UnlockSession
 import io.github.thiagotaboada.stopwasting.rules.shouldShowBlock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +35,9 @@ class BlockerService : Service() {
     @Volatile
     private var blocked: Set<String> = emptySet()
 
+    @Volatile
+    private var session: UnlockSession? = null
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -43,6 +49,7 @@ class BlockerService : Service() {
         }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), type)
         scope.launch { BlockedAppsStore(this@BlockerService).blocked.collect { blocked = it } }
+        scope.launch { UnlockStore(this@BlockerService).session.collect { session = it } }
         scope.launch { watchForeground() }
     }
 
@@ -56,8 +63,11 @@ class BlockerService : Service() {
     private suspend fun watchForeground() {
         val usageStats = getSystemService(UsageStatsManager::class.java)
         val event = UsageEvents.Event()
+        val bootCount = UnlockStore.bootCount(this)
         var previous: String? = null
+        var wasUnlocked = false
         while (scope.isActive) {
+            val unlocked = UnlockRules.isActive(session, bootCount, SystemClock.elapsedRealtime())
             val now = System.currentTimeMillis()
             // The window overlaps between polls so late-logged events are not lost.
             val events = usageStats.queryEvents(now - WINDOW_MS, now)
@@ -65,12 +75,13 @@ class BlockerService : Service() {
             while (events.getNextEvent(event)) {
                 if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) current = event.packageName
             }
-            if (shouldShowBlock(current, previous, blocked)) {
+            if (shouldShowBlock(current, previous, blocked, unlocked, wasUnlocked)) {
                 startActivity(
                     Intent(this, BlockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }
             previous = current
+            wasUnlocked = unlocked
             delay(POLL_MS)
         }
     }

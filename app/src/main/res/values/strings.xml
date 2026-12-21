@@ -18,9 +18,33 @@
     <string name="apps_title">Apps bloqueadas</string>
     <string name="apps_loading">Cargando apps…</string>
 
+    <!-- Pestañas -->
+    <string name="tab_apps">Apps</string>
+    <string name="tab_tags">Tags</string>
+
+    <!-- Tags -->
+    <string name="tags_title">Tags NFC</string>
+    <string name="tags_empty">Aún no hay ninguna tag emparejada.</string>
+    <string name="tags_main">Tag principal</string>
+    <string name="tags_spare">Tag de repuesto</string>
+    <string name="tags_add">Añadir tag</string>
+    <string name="tags_remove">Eliminar</string>
+    <string name="tags_cancel">Cancelar</string>
+    <string name="tags_prompt_new">Acerca la nueva tag a la parte trasera del teléfono.</string>
+    <string name="tags_prompt_auth">Primero escanea una tag ya emparejada.</string>
+    <string name="tags_error_not_paired">Esa tag no está emparejada.</string>
+    <string name="tags_error_already_paired">Esa tag ya está emparejada.</string>
+    <string name="tags_error_limit">Ya tienes el máximo de 2 tags.</string>
+
+    <!-- NFC -->
+    <string name="nfc_disabled">El NFC está desactivado.</string>
+    <string name="nfc_open_settings">Activar NFC</string>
+
     <!-- Pantalla de bloqueo -->
     <string name="block_title">App bloqueada</string>
     <string name="block_message">Escanea tu tag para usarla.</string>
+    <string name="block_no_tags">Empareja una tag en StopWasting para poder desbloquear.</string>
+    <string name="block_wrong_tag">Esa tag no está emparejada.</string>
     <string name="block_go_home">Ir al inicio</string>
 
     <!-- Servicio -->
