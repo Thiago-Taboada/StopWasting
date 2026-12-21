@@ -185,13 +185,14 @@ p { text-wrap: pretty; }
 .uses-meter i.on { background: var(--md-primary); }
 .block-wide { width: 100%; min-height: 48px; }
 
-/* Barra de navegación inferior (Material 3) */
-.navbar { min-height: 80px; flex: none; display: flex; padding: 12px 0 16px; background: var(--md-surface-container); }
-.nav-item { text-decoration: none; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--md-on-surface-variant); font: 500 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font); letter-spacing: 0.5px; }
-.nav-item.on { color: var(--md-on-surface); }
-.nav-pill { width: 64px; height: 32px; border-radius: 999px; display: grid; place-items: center; }
-.nav-item.on .nav-pill { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-.nav-pill svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Barra de navegación: mínima y flotante. Solo iconos; el destino activo muestra su nombre y un punto de acento */
+.navbar { display: flex; flex: none; min-height: 60px; margin: 0 16px 12px; padding: 6px 0 8px; border: 1px solid var(--md-outline-variant); border-radius: 999px; background: var(--md-surface-container); }
+.nav-item { flex: 1; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 999px; color: var(--md-on-surface-variant); text-decoration: none; font: 500 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font); letter-spacing: 0.5px; }
+.nav-item.on { flex: 1 0 auto; padding: 0 4px; color: var(--md-primary); white-space: nowrap; }
+.nav-item.on::after { content: ""; width: 4px; height: 4px; border-radius: 999px; background: var(--md-primary); }
+/* El nombre de los destinos inactivos solo lo lee el lector de pantalla */
+.nav-item:not(.on) .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nav-icon svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Emergencia: misma estructura que el bloqueo */
 .emergency-screen { padding: 24px 24px 16px; gap: 16px; overflow-y: auto; }
@@ -229,12 +230,25 @@ p { text-wrap: pretty; }
 .scan-frame .ring.ring-dim { fill: var(--md-outline-variant); }
 .btn.disabled-text { color: var(--md-disabled-fg); background: transparent; cursor: default; }
 
+/* Botón de información y panel inferior (distill) */
+.row.title-row { align-items: flex-start; gap: 4px; }
+.info-btn { margin: -6px 0; color: var(--md-on-surface-variant); }
+.info-btn svg { stroke-width: 1.8; }
+.scrim { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; background: rgba(0, 0, 0, 0.4); animation: scrim-in 200ms ease-out; }
+.scrim[hidden] { display: none; }
+.sheet { width: 100%; max-height: 90%; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 32px; border-radius: 28px 28px 0 0; background: var(--md-surface-container); animation: sheet-in 260ms cubic-bezier(0.05, 0.7, 0.1, 1); }
+.sheet-handle { align-self: center; flex: none; width: 32px; height: 4px; border-radius: 999px; background: var(--md-outline); }
+.sheet-list { gap: 16px; margin-bottom: 8px; }
+@keyframes scrim-in { from { background: transparent; } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .scrim, .sheet { animation: none; } }
+
 .col { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
 .grow { flex: 1; min-width: 0; overflow-wrap: break-word; }
 /* Filas con controles: si el texto no cabe al lado, pasa a su propia línea en vez de partirse */
 .wrap-row { flex-wrap: wrap; row-gap: 4px; }
-.wrap-row > .grow { flex: 1 1 10em; }
+.wrap-row > .grow { flex: 1 1 9em; }
 .wrap-row > .controls { display: flex; align-items: center; margin-left: auto; }
 .center { align-items: center; text-align: center; }
 
@@ -296,7 +310,6 @@ p { text-wrap: pretty; }
           </div>
         </div>
         <div class="col block-foot">
-          <p class="body-small muted">Configurarlo lleva unos 2 minutos.</p>
           <button class="btn block-wide">Empezar</button>
         </div>
       </div>
@@ -360,7 +373,6 @@ p { text-wrap: pretty; }
           <p class="body-large">Acércala a la parte trasera del teléfono.</p>
         </div>
         <div class="col block-foot">
-          <p class="body-small muted">Más adelante podrás añadir una de repuesto.</p>
           <button class="btn text">Ahora no</button>
         </div>
       </div>
@@ -444,30 +456,79 @@ p { text-wrap: pretty; }
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E3E3E3;color:#0067B8;">●</span><span class="body-large grow" style="padding: 0 16px;">Authenticator</span><span class="switch"></span></div>
         </div>
       </div>
-      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
 
   <!-- 3. Pestaña Tags -->
   <div>
-    <p class="frame-label">Tags</p>
+    <p class="frame-label">Tags · una sola</p>
     <section class="phone" id="tags">
       <div class="status-bar">13:16</div>
       <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
-        <h1 class="headline-medium">Tags</h1>
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
         <div class="row wrap-row" style="width: 100%;">
-          <div class="col grow">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag principal</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Sustituir tag principal">Sustituir</button></span>
+        </div>
+        <button class="btn">Añadir tag</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
+      </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
+      <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-info">¿Qué hacer si pierdes una tag?</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">Si te queda la otra</dt><dd class="body-medium muted">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</dd></div>
+            <div class="col"><dt class="title-medium">Si no te queda ninguna</dt><dd class="body-medium muted">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Tags · con repuesto</p>
+    <section class="phone" id="tags-two">
+      <div class="status-bar">13:16</div>
+      <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
+        <div class="row title-row"><h1 class="headline-medium">Tags</h1><button class="icon-btn info-btn" aria-label="Información sobre tags" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
             <p class="title-medium">Tag principal</p>
             <p class="body-small muted">ID 04343371CF2A81</p>
           </div>
           <span class="controls"><button class="btn outlined" aria-label="Eliminar tag principal">Eliminar</button></span>
         </div>
-        <button class="btn">Añadir tag</button>
+        <div class="row wrap-row" style="width: 100%;">
+          <div class="col grow" style="flex-basis: 12em;">
+            <p class="title-medium">Tag de repuesto</p>
+            <p class="body-small muted">ID 049B12A2C71E80</p>
+          </div>
+          <span class="controls"><button class="btn outlined" aria-label="Eliminar tag de repuesto">Eliminar</button></span>
+        </div>
         <button class="btn text text-flush">He perdido mis tags</button>
       </div>
-      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
       <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tags-two-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="tags-two-info">¿Qué hacer si pierdes una tag?</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">Si te queda la otra</dt><dd class="body-medium muted">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</dd></div>
+            <div class="col"><dt class="title-medium">Si no te queda ninguna</dt><dd class="body-medium muted">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -477,7 +538,7 @@ p { text-wrap: pretty; }
     <section class="phone" id="limits">
       <div class="status-bar">13:16</div>
       <div class="content col" style="padding: 24px; gap: 8px; align-items: flex-start;">
-        <h1 class="headline-medium" style="margin-bottom: 8px;">Límites</h1>
+        <div class="row title-row" style="margin-bottom: 8px;"><h1 class="headline-medium">Límites</h1><button class="icon-btn info-btn" aria-label="Información sobre límites" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
         <div class="row wrap-row" style="width: 100%;">
           <span class="col grow"><span class="body-large">Duración del desbloqueo</span><span class="body-small muted num">Hoy: 5 min</span></span>
           <span class="controls"><button class="icon-btn" aria-label="Reducir duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">10 min</span><button class="icon-btn" aria-label="Aumentar duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span>
@@ -490,11 +551,21 @@ p { text-wrap: pretty; }
           <span class="body-large grow">Desbloqueos al día</span>
           <span class="controls"><button class="icon-btn" aria-label="Reducir desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">6</span><button class="icon-btn" aria-label="Aumentar desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span>
         </div>
-        <p class="body-medium muted" style="margin-top: 8px;">Endurecer se aplica ya; relajar, mañana.</p>
-        <button class="btn disabled">Guardar</button>
+        <button class="btn disabled" style="margin-top: 8px;">Guardar</button>
       </div>
-      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
       <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="limits-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="limits-info">Cuándo se aplican los cambios</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">Más estrictos: al momento</dt><dd class="body-medium muted">Por ejemplo, bajar de 6 a 4 desbloqueos al día.</dd></div>
+            <div class="col"><dt class="title-medium">Más permisivos: al día siguiente</dt><dd class="body-medium muted">Por ejemplo, subir de 6 a 8 desbloqueos al día. Así no puedes darte más tiempo en pleno impulso.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -536,7 +607,7 @@ p { text-wrap: pretty; }
           <div class="row"><span style="flex: 2;">Emergencias</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
         </div>
       </div>
-      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
@@ -559,11 +630,11 @@ p { text-wrap: pretty; }
               
             </svg>
           <p class="title-medium">Sin tags</p>
-          <p class="body-medium muted">Sin una tag emparejada no puedes desbloquear tus apps.</p>
+          <p class="body-medium muted">El bloqueo empieza cuando emparejas una tag.</p>
           <button class="btn">Emparejar tag</button>
         </div>
       </div>
-      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
@@ -580,7 +651,7 @@ p { text-wrap: pretty; }
           <p class="body-medium muted">Aparecerán cuando uses tus apps bloqueadas.</p>
         </div>
       </div>
-      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="nav-label">Límites</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
@@ -733,7 +804,6 @@ p { text-wrap: pretty; }
           </svg>
           <div class="col" style="gap: 8px;">
             <h1 class="headline-large">Activa el NFC</h1>
-            <p class="body-large muted">Sin NFC no se puede leer la tag.</p>
           </div>
           <button class="btn">Activar NFC</button>
         </div>
@@ -798,8 +868,8 @@ p { text-wrap: pretty; }
     <section class="phone" id="emergency-choose">
       <div class="status-bar">13:17</div>
       <div class="content col emergency-screen">
-        <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="body-large muted">5 minutos de uso, una vez al día. No gasta desbloqueos y después empieza la espera.</p>
+        <div class="row title-row"><h1 class="headline-medium">Desbloqueo de emergencia</h1><button class="icon-btn info-btn" aria-label="Información sobre desbloqueo de emergencia" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        <p class="body-large muted">5 min · 1 vez al día</p>
         <div class="grow"></div>
         <div class="col block-foot">
           <button class="btn block-wide">Esperar 15 minutos</button>
@@ -808,6 +878,17 @@ p { text-wrap: pretty; }
         </div>
       </div>
       <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="emergency-choose-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="emergency-choose-info">Cómo funciona</h2>
+          <dl class="col sheet-list">
+            <div class="col"><dt class="title-medium">No gasta desbloqueos</dt><dd class="body-medium muted">Sirve aunque no te queden o estés en espera.</dd></div>
+            <div class="col"><dt class="title-medium">Después toca esperar</dt><dd class="body-medium muted">Al terminar empieza la espera normal.</dd></div>
+          </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -847,7 +928,6 @@ p { text-wrap: pretty; }
       <div class="status-bar">13:21</div>
       <div class="content col emergency-screen">
         <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="body-medium muted">Escribe cada bloque. No se puede pegar.</p>
         <div class="col chunk">
           <p class="label-medium muted">Bloque 9 de 40</p>
           <p class="chunk-current" aria-label="Bloque actual: E F U Z K"><span class="done">EF</span>UZK</p>
@@ -867,5 +947,19 @@ p { text-wrap: pretty; }
   </div>
 
 </div>
+<script>
+// Paneles de información de la maqueta: se abren con el botón y se cierran con "Entendido", Escape o tocando fuera.
+document.querySelectorAll('.info-btn').forEach(btn => {
+  const phone = btn.closest('.phone'), scrim = phone.querySelector('.scrim');
+  const setOpen = open => {
+    scrim.hidden = !open;
+    [...phone.children].forEach(el => { if (el !== scrim) el.inert = open; });
+    (open ? scrim.querySelector('[data-close]') : btn).focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => setOpen(true));
+  scrim.addEventListener('click', e => { if (e.target === scrim || e.target.closest('[data-close]')) setOpen(false); });
+  scrim.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+});
+</script>
 </body>
 </html>

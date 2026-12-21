@@ -99,6 +99,7 @@ typography:
     lineHeight: "24sp"
 rounded:
   xs: "4dp"
+  sheet: "28dp"
   full: "999dp"
 spacing:
   xs: "4dp"
@@ -142,12 +143,12 @@ components:
     rounded: "{rounded.full}"
   nav-bar:
     backgroundColor: "{colors.dew-container}"
-    height: "80dp"
-  nav-indicator:
-    backgroundColor: "{colors.sage-container}"
-    textColor: "{colors.on-sage-container}"
+    textColor: "{colors.moss-ink}"
     rounded: "{rounded.full}"
-    size: "64dp x 32dp"
+    height: "60dp"
+  nav-item-active:
+    textColor: "{colors.forest-green}"
+    typography: "{typography.label-medium}"
   icon-button:
     textColor: "{colors.forest-green}"
     rounded: "{rounded.full}"
@@ -231,7 +232,7 @@ La escala es la de Material 3. La fuente de marca entra a través de los roles D
 - **Espaciado:** 16dp entre bloques (Tags, Uso, emergencia), 8dp en Límites y 24dp en el onboarding.
 - **Filas de apps:** 8dp arriba y abajo, icono de 40dp y 16dp entre icono y nombre.
 - **Bloqueo y emergencia:** el contexto arriba, lo principal en el centro y las salidas abajo, en la zona del pulgar.
-- La pantalla principal usa una barra de navegación inferior con cuatro destinos (Apps, Tags, Límites, Uso). Cada destino tiene su título en Headline Medium arriba.
+- La pantalla principal usa una barra de navegación inferior flotante con cuatro destinos (Apps, Tags, Límites, Uso). Cada destino tiene su título en Headline Medium arriba.
 - **Márgenes:** 24dp horizontales en todas las pantallas.
 
 ## Elevation & Depth
@@ -243,7 +244,7 @@ Plano. No hay sombras en ninguna pantalla. La separación se consigue con el sep
 
 ## Shapes
 
-- **Pastilla** (radio completo): botones, botones de icono, interruptores, indicador de la barra de navegación, segmentos del medidor y barras de progreso.
+- **Pastilla** (radio completo): botones, botones de icono, interruptores, la barra de navegación, segmentos del medidor y barras de progreso.
 - **Esquinas mínimas** (4dp): el campo de texto y las barras del gráfico.
 - Los iconos de apps llegan del sistema con la forma que ponga cada launcher.
 
@@ -257,13 +258,20 @@ Estándar de Material 3, en forma de pastilla de 40dp de alto.
 - **De texto:** texto verde sin fondo. Para acciones terciarias: "Emergencia", "He perdido mis tags" y los botones − y + de Límites.
 
 ### Navigation
-Barra de navegación inferior de Material 3 (80dp, fondo contenedor) con cuatro destinos: Apps, Tags, Límites y Uso. Cada uno con icono de trazo propio (24dp, trazo 1.8) y nombre en Label Medium. El activo lleva una píldora de 64×32dp en contenedor salvia; el icono de Tags es el marco de escaneo de la marca.
+Barra inferior **mínima y flotante**: una píldora de 60dp de alto, separada 16dp de los lados y 12dp de abajo, con fondo contenedor y borde de 1dp en contorno liquen suave, sin sombra. Cuatro destinos (Apps, Tags, Límites y Uso) con icono de trazo propio (24dp, trazo 1.8) y al menos 48dp de zona táctil.
+- **Activo:** icono y nombre en verde (Label Medium) y un punto de acento de 4dp debajo.
+- **Inactivos:** solo el icono, en tinta suave. Su nombre sigue disponible para el lector de pantalla.
+- **Letra grande:** el nombre activo nunca se parte; su destino se ensancha y la píldora crece en alto.
+- El icono de Tags es el marco de escaneo de la marca.
 
 ### Switch
 El interruptor de Material 3, en las filas de la pestaña Apps. Apagado: fondo contenedor alto, borde contorno y círculo pequeño. Encendido: fondo verde y círculo en contraste, grande.
 
 ### Search
 Buscador en píldora de 56dp (contenedor alto, icono de lupa) encima de la lista de apps. La lista se divide en "Bloqueadas" (primero) y "Todas", con títulos en Title Small.
+
+### Information Sheet
+Las reglas que se leen una vez no ocupan la pantalla: van detrás de un botón ⓘ (icono de trazo en tinta suave, 48dp) junto al título, como máximo uno por pantalla. Abre un panel inferior con esquinas superiores de 28dp, fondo contenedor, tirador, título en Headline Small, uno o dos puntos (Title Medium + una o dos frases en Body Medium) y "Entendido". Se cierra también tocando fuera o con "atrás". Cada panel responde a una sola pregunta, que es su título ("¿Qué hacer si pierdes una tag?"), y las reglas llevan un ejemplo o su porqué. Lo tienen Tags, Límites y Emergencia · elegir.
 
 ### Inputs
 Campo de texto con borde de 56dp de alto, solo en la emergencia por texto. En rojo de error cuando lo escrito deja de coincidir, y con el contador "n / 200" debajo.
@@ -278,7 +286,7 @@ De arriba abajo: la app bloqueada (icono de 32dp, nombre en Title Medium y "Bloq
 - **Medidor de usos:** un segmento de 6dp por desbloqueo del límite diario (verde los usados, contenedor alto los libres) y el texto "n de m desbloqueos hoy", para no depender del color.
 - **Salidas:** "Ir al inicio" como botón con borde a todo el ancho (48dp) y "Emergencia" como botón de texto.
 - **Tag incorrecta:** el estado "lista para escanear" con "Esa tag no está emparejada." en color de error bajo el titular.
-- **NFC apagado:** marco y círculo apagados, "Activa el NFC", "Sin NFC no se puede leer la tag." y el botón relleno "Activar NFC".
+- **NFC apagado:** marco y círculo apagados, "Activa el NFC" y el botón relleno "Activar NFC".
 - **Sin desbloqueos:** marco y círculo tachado apagados, "Sin desbloqueos hoy" y "Vuelven mañana.", el medidor lleno y, si la emergencia ya se usó, su botón desactivado como "Emergencia usada hoy".
 La espera de emergencia reutiliza el marco en espera con su propia cuenta atrás.
 
@@ -308,9 +316,11 @@ Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % d
 - **Do** que toda pantalla pueda desplazarse y que los botones crezcan con su texto: con letra al 200 % nada se corta.
 - **Do** reducir el marco de escaneo cuando la letra crece; el texto manda sobre la ilustración.
 - **Do** mostrar el error junto a la acción (tag incorrecta bajo "Acerca tu tag") y dar la salida (NFC apagado con "Activar NFC").
+- **Do** repartir los textos de ayuda así: si la pantalla ya lo dice, se elimina; si es una regla que se lee una vez, va en ⓘ; si cambia lo que se decide ahora (permisos, avisos con consecuencias, el valor de hoy), queda a la vista.
 
 ### Don't:
 - **Don't** usar el morado por defecto de Material (#6750A4) como color de marca en el rediseño.
+- **Don't** esconder en ⓘ un aviso que evita perder algo, como que la espera de emergencia se reinicia al salir.
 - **Don't** escribir textos que sobreexplican: una frase corta que diga qué pasa y qué se puede hacer, nada de párrafos que repiten lo obvio.
 - **Don't** añadir sombras para separar contenido.
 - **Don't** fijar tamaños de letra a mano fuera de la escala de Material.

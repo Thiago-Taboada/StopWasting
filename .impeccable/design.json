@@ -444,9 +444,9 @@
       "name": "Barra de navegación",
       "kind": "nav",
       "refersTo": "nav-bar",
-      "description": "Navegación inferior entre Apps, Tags, Límites y Uso.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-on\" href=\"#\"><span class=\"ds-pill\"><svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/></svg></span>Apps</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-pill\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 20v-8M12 20V5M19 20v-5\"/></svg></span>Uso</a></nav>",
-      "css": ".ds-nav { display: flex; width: 360px; height: 80px; padding: 12px 0 16px; box-sizing: border-box; background: #E9F1E9; font-family: Roboto, system-ui, sans-serif; } .ds-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #3F4D43; font: 500 12px/16px Roboto, system-ui, sans-serif; text-decoration: none; } .ds-nav-item.ds-on { color: #142019; } .ds-pill { width: 64px; height: 32px; border-radius: 999px; display: grid; place-items: center; } .ds-on .ds-pill { background: #D1E8D3; color: #0C1F12; } .ds-pill svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-nav-item:hover .ds-pill { background: rgba(63,77,67,0.08); } .ds-nav-item:focus-visible { outline: 3px solid #1B6B3A; outline-offset: 2px; }"
+      "description": "Navegación inferior mínima y flotante; solo el destino activo muestra su nombre.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-on\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/></svg>Apps</a><a class=\"ds-nav-item\" href=\"#\" aria-label=\"Tags\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></a><a class=\"ds-nav-item\" href=\"#\" aria-label=\"Límites\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2.5M9 2.5h6\"/></svg></a><a class=\"ds-nav-item\" href=\"#\" aria-label=\"Uso\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 20v-8M12 20V5M19 20v-5\"/></svg></a></nav>",
+      "css": ".ds-nav { display: flex; box-sizing: border-box; width: 328px; min-height: 60px; padding: 6px 0 8px; border: 1px solid #BFCCC2; border-radius: 999px; background: #E9F1E9; } .ds-nav-item { flex: 1; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 999px; color: #3F4D43; font: 500 12px/16px Roboto, system-ui, sans-serif; letter-spacing: 0.5px; text-decoration: none; } .ds-nav-item.ds-on { color: #1B6B3A; } .ds-nav-item.ds-on::after { content: \"\"; width: 4px; height: 4px; border-radius: 999px; background: #1B6B3A; } .ds-nav-item svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-nav-item:hover, .ds-nav-item:active { color: #1B6B3A; } .ds-nav-item:focus-visible { outline: 3px solid #1B6B3A; outline-offset: 2px; }"
     },
     {
       "name": "Interruptor",
@@ -511,10 +511,16 @@
       "**Do** mantener las superficies planas, sin sombras (The Flat Threshold Rule).",
       "**Do** un solo acento para todo lo que se puede pulsar (The One Accent Rule).",
       "**Do** usar la escala de Material, con Headline Medium (Schibsted Grotesk, 28sp) para el título de cada pantalla y Roboto para el resto.",
-      "**Do** espaciar en múltiplos de 8dp (8, 16, 24, 32)."
+      "**Do** espaciar en múltiplos de 8dp (8, 16, 24, 32).",
+      "**Do** dejar que las filas con controles (Límites, tags) pasen el texto a su propia línea cuando no cabe, en vez de partir palabras.",
+      "**Do** que toda pantalla pueda desplazarse y que los botones crezcan con su texto: con letra al 200 % nada se corta.",
+      "**Do** reducir el marco de escaneo cuando la letra crece; el texto manda sobre la ilustración.",
+      "**Do** mostrar el error junto a la acción (tag incorrecta bajo \"Acerca tu tag\") y dar la salida (NFC apagado con \"Activar NFC\").",
+      "**Do** repartir los textos de ayuda así: si la pantalla ya lo dice, se elimina; si es una regla que se lee una vez, va en ⓘ; si cambia lo que se decide ahora (permisos, avisos con consecuencias, el valor de hoy), queda a la vista."
     ],
     "donts": [
       "**Don't** usar el morado por defecto de Material (#6750A4) como color de marca en el rediseño.",
+      "**Don't** esconder en ⓘ un aviso que evita perder algo, como que la espera de emergencia se reinicia al salir.",
       "**Don't** escribir textos que sobreexplican: una frase corta que diga qué pasa y qué se puede hacer, nada de párrafos que repiten lo obvio.",
       "**Don't** añadir sombras para separar contenido.",
       "**Don't** fijar tamaños de letra a mano fuera de la escala de Material.",

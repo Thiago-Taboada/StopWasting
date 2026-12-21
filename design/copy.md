@@ -30,7 +30,6 @@ Los títulos van en minúscula salvo la primera letra.
 | `stats_change_more` | Respecto a los 7 días anteriores: +%1$d %% | +%1$d %% frente a los 7 días anteriores | La cifra primero. |
 | `stats_change_less` | Respecto a los 7 días anteriores: −%1$d %% | −%1$d %% frente a los 7 días anteriores | La cifra primero. |
 | `stats_unlocks` | Desbloqueos con tag | Desbloqueos | Las emergencias ya tienen su fila; cabe en una línea. |
-| `timer_rule_hint` | Los cambios que endurecen los límites se aplican enseguida. Los que los relajan, a partir de mañana. | Endurecer se aplica ya; relajar, mañana. | Una línea; el detalle se ve en cada fila. |
 | `timer_pending` | Desde mañana: desbloqueo de %1$d min, espera de %2$d min y límite diario de %3$d. | *(se elimina)* | Lo sustituye `timer_today` en cada fila. |
 | `timer_today` *(nueva)* | — | Hoy: %1$s | Bajo cada ajuste con un cambio pendiente: el valor en vigor hoy. |
 | `tags_id` *(nueva)* | — | ID %1$s | El UID deja de aparecer sin contexto. |
@@ -40,10 +39,8 @@ Los títulos van en minúscula salvo la primera letra.
 | `block_message` | Escanea tu tag para usarla. | Acerca tu tag | Titular de la pantalla. |
 | `block_cooldown` | Podrás desbloquear en %1$s. | Siguiente desbloqueo | Titular; la cuenta atrás va en el marco. |
 | `block_uses_today` | Desbloqueos hoy: %1$d de %2$d | %1$d de %2$d desbloqueos hoy | La cifra primero, como en el medidor. |
-| `emergency_intro` | Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal. | 5 minutos de uso, una vez al día. No gasta desbloqueos y después empieza la espera. | Lo que da primero, después las condiciones. |
 | `emergency_used_today` | Ya has usado el desbloqueo de emergencia hoy. | Ya la usaste hoy. Vuelve a estar disponible mañana. | Dice cuándo vuelve. |
 | `emergency_wait_hint` | Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar. | Si sales o apagas la pantalla, vuelve a empezar. | Una frase. |
-| `emergency_type_hint` | Escribe este texto. Los espacios no cuentan y no se puede pegar. | Escribe cada bloque. No se puede pegar. | Ahora se escribe por bloques. |
 | `emergency_block` *(nueva)* | — | Bloque %1$d de %2$d | Progreso de la emergencia por texto. |
 | `nav_apps`, `nav_tags`, `nav_limits`, `nav_stats` | `tab_apps`… | Apps · Tags · Límites · Uso | Renombrar las claves `tab_*`, que ya no son pestañas. |
 | `timer_minus`, `timer_plus` | − · + | *(se eliminan)* | Ahora son iconos; `timer_decrease` y `timer_increase` quedan como nombre accesible. |
@@ -56,13 +53,11 @@ Textos nuevos:
 |---|---|
 | `welcome_title` | Tu tag es la llave |
 | `welcome_body` | Las apps que elijas solo se abren escaneando una tag NFC. Si la dejas lejos, tendrás que levantarte a por ella. |
-| `welcome_time` | Configurarlo lleva unos 2 minutos. |
 | `welcome_start` | Empezar |
 | `onboarding_step` | Paso %1$d de %2$d |
 | `onboarding_continue` | Continuar |
 | `first_tag_title` | Empareja tu tag |
 | `first_tag_hint` | Acércala a la parte trasera del teléfono. |
-| `first_tag_spare` | Más adelante podrás añadir una de repuesto. |
 | `first_tag_skip` | Ahora no |
 | `first_apps_title` | Elige qué bloquear |
 | `first_apps_confirm` | Bloquear %1$d apps (plural: "Bloquear 1 app") |
@@ -70,7 +65,7 @@ Textos nuevos:
 | `first_done_body` | En otra habitación. Cuando abras una app bloqueada, te la pedirá. |
 | `first_done_finish` | Hecho |
 | `tags_empty_title` | Sin tags |
-| `tags_empty` | Sin una tag emparejada no puedes desbloquear tus apps. *(sustituye a "Aún no hay ninguna tag emparejada.")* |
+| `tags_empty` | El bloqueo empieza cuando emparejas una tag. *(sustituye a "Aún no hay ninguna tag emparejada.")* |
 | `tags_empty_action` | Emparejar tag |
 | `stats_empty_title` | Aún no hay datos |
 | `stats_no_usage` | Aparecerán cuando uses tus apps bloqueadas. *(sustituye al texto actual)* |
@@ -86,5 +81,35 @@ Textos nuevos:
 | `apps_blocked_section` | Bloqueadas |
 | `apps_all_section` | Todas |
 | `block_nfc_title` | Activa el NFC *(sustituye a `nfc_disabled` en la pantalla de bloqueo)* |
-| `block_nfc_body` | Sin NFC no se puede leer la tag. |
 | `nfc_open_settings` | Activar NFC *(sin cambios)* |
+
+## Menos texto a la vista (distill)
+
+| Clave | Texto |
+|---|---|
+| `timer_rule_hint` | *(se elimina; lo sustituye el panel de Límites)* |
+| `emergency_type_hint` | *(se elimina)* |
+| `emergency_no_paste` *(nueva)* | No se puede pegar. *(solo al intentarlo, bajo el campo)* |
+| `emergency_intro` | 5 min · 1 vez al día |
+| `info_open_a11y` *(nueva)* | Información sobre %1$s |
+| `info_close` *(nueva)* | Entendido |
+
+Paneles de información, todos nuevos:
+
+| Panel | Título | Puntos |
+|---|---|---|
+| Tags | ¿Qué hacer si pierdes una tag? | **Si te queda la otra.** Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda. · **Si no te queda ninguna.** Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras. |
+| Límites | Cuándo se aplican los cambios | **Más estrictos: al momento.** Por ejemplo, bajar de 6 a 4 desbloqueos al día. · **Más permisivos: al día siguiente.** Por ejemplo, subir de 6 a 8 desbloqueos al día. Así no puedes darte más tiempo en pleno impulso. |
+| Emergencia | Cómo funciona | **No gasta desbloqueos:** Sirve aunque no te queden o estés en espera. · **Después toca esperar:** Al terminar empieza la espera normal. |
+
+`block_no_tags` *(se elimina)*: sin tags no hay bloqueo, así que ese mensaje no llega a mostrarse.
+
+## Sustituir la última tag
+
+| Clave | Texto |
+|---|---|
+| `tags_replace` *(nueva)* | Sustituir |
+| `tags_replace_a11y` *(nueva)* | Sustituir %1$s |
+| `tags_prompt_replace_auth` *(nueva)* | Escanea la tag que vas a sustituir. |
+
+Para la segunda parte sirve `tags_prompt_new`.
