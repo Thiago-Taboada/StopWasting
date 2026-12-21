@@ -25,6 +25,9 @@ private const val READER_FLAGS = NfcAdapter.FLAG_READER_NFC_A or
     NfcAdapter.FLAG_READER_NFC_V or
     NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK
 
+// Time the tag must be away from the phone before it can be read again.
+private const val IGNORE_DEBOUNCE_MS = 1_000
+
 /**
  * Reads tag UIDs while the screen is in front and [enabled] is true. Reader mode only works in a
  * resumed activity, so it is turned on at every resume and off at every pause.
@@ -38,7 +41,12 @@ fun NfcScanEffect(enabled: Boolean, onTag: (String) -> Unit) {
         if (enabled && adapter != null) {
             adapter.enableReaderMode(
                 activity,
-                { tag -> activity.runOnUiThread { currentOnTag(tag.id.toHex()) } },
+                { tag ->
+                    // While the tag stays near the phone, Android would read it again and, once
+                    // this screen closes, open its own "new tag scanned" screen. This stops both.
+                    adapter.ignore(tag, IGNORE_DEBOUNCE_MS, null, null)
+                    activity.runOnUiThread { currentOnTag(tag.id.toHex()) }
+                },
                 READER_FLAGS,
                 null,
             )
