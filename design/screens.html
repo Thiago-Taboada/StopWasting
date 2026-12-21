@@ -37,6 +37,9 @@
 
   /* Tipografía de Material 3 (tamaño / interlineado / peso / tracking) */
   --font: "Roboto", "Segoe UI", system-ui, sans-serif;
+  /* Tamaño de letra del sistema (harden). --fs-l crece menos, como el escalado no lineal de Android 14. */
+  --fs: 1;
+  --fs-l: calc(1 + (var(--fs) - 1) * 0.4);
   /* Fuente de marca para títulos y cifras grandes (elegida en typeset). */
   --font-display: "Schibsted Grotesk", "Roboto", system-ui, sans-serif;
   --display-weight: 600;
@@ -99,21 +102,21 @@ body {
 }
 .nav-bar { height: 16px; flex: none; background: #000; display: flex; align-items: center; justify-content: center; }
 .nav-bar::after { content: ""; width: 108px; height: 4px; border-radius: 2px; background: #9E9E9E; }
-.content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
 
 /* Tipos de texto */
-.headline-large { font: var(--display-weight) 32px/40px var(--font-display); letter-spacing: -0.01em; }
-.headline-medium { font: var(--display-weight) 28px/36px var(--font-display); letter-spacing: -0.005em; }
-.headline-small { font: var(--display-weight) 24px/32px var(--font-display); }
-.display-medium { font: var(--display-weight) 45px/52px var(--font-display); letter-spacing: -0.01em; }
-.title-medium { font: 500 16px/24px var(--font); letter-spacing: 0.15px; }
-.title-small { font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
-.body-large { font: 400 16px/24px var(--font); letter-spacing: 0.5px; }
-.body-medium { font: 400 14px/20px var(--font); letter-spacing: 0.25px; }
-.body-small { font: 400 12px/16px var(--font); letter-spacing: 0.4px; }
-.label-large { font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
-.label-medium { font: 500 12px/16px var(--font); letter-spacing: 0.5px; }
-.label-small { font: 500 11px/16px var(--font); letter-spacing: 0.5px; }
+.headline-large { font: var(--display-weight) calc(32px * var(--fs-l))/calc(40px * var(--fs-l)) var(--font-display); letter-spacing: -0.01em; }
+.headline-medium { font: var(--display-weight) calc(28px * var(--fs-l))/calc(36px * var(--fs-l)) var(--font-display); letter-spacing: -0.005em; }
+.headline-small { font: var(--display-weight) calc(24px * var(--fs-l))/calc(32px * var(--fs-l)) var(--font-display); }
+.display-medium { font: var(--display-weight) calc(45px * var(--fs-l))/calc(52px * var(--fs-l)) var(--font-display); letter-spacing: -0.01em; }
+.title-medium { font: 500 calc(16px * var(--fs))/calc(24px * var(--fs)) var(--font); letter-spacing: 0.15px; }
+.title-small { font: 500 calc(14px * var(--fs))/calc(20px * var(--fs)) var(--font); letter-spacing: 0.1px; }
+.body-large { font: 400 calc(16px * var(--fs))/calc(24px * var(--fs)) var(--font); letter-spacing: 0.5px; }
+.body-medium { font: 400 calc(14px * var(--fs))/calc(20px * var(--fs)) var(--font); letter-spacing: 0.25px; }
+.body-small { font: 400 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font); letter-spacing: 0.4px; }
+.label-large { font: 500 calc(14px * var(--fs))/calc(20px * var(--fs)) var(--font); letter-spacing: 0.1px; }
+.label-medium { font: 500 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font); letter-spacing: 0.5px; }
+.label-small { font: 500 calc(11px * var(--fs))/calc(16px * var(--fs)) var(--font); letter-spacing: 0.5px; }
 .mono { font-family: var(--font-mono); }
 .num { font-variant-numeric: tabular-nums; }
 h1, .headline-large, .headline-medium, .headline-small { text-wrap: balance; }
@@ -124,9 +127,9 @@ p { text-wrap: pretty; }
 
 /* Botones */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 40px; padding: 0 24px; border-radius: 20px; border: none;
-  font: 500 14px/20px var(--font); letter-spacing: 0.1px;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 40px; padding: 8px 24px; border-radius: 20px; border: none;
+  font: 500 calc(14px * var(--fs))/calc(20px * var(--fs)) var(--font); letter-spacing: 0.1px;
   background: var(--md-primary); color: var(--md-on-primary);
 }
 .btn.outlined { background: transparent; color: var(--md-on-surface-variant); border: 1px solid var(--md-outline-variant); }
@@ -163,12 +166,12 @@ p { text-wrap: pretty; }
 }
 
 /* Pantalla de bloqueo: la app arriba, la tag en el centro, las salidas abajo en la zona del pulgar */
-.block-screen { padding: 24px 24px 16px; }
+.block-screen { padding: 24px 24px 16px; overflow-y: auto; }
 .block-app { gap: 12px; justify-content: center; }
 .muted { color: var(--md-on-surface-variant); }
 .block-hero { flex: 1; align-items: center; justify-content: center; gap: 20px; }
 .block-hero h1, .block-hero p { text-align: center; }
-.scan-frame { width: 232px; height: auto; display: block; }
+.scan-frame { width: max(136px, calc(232px / var(--fs))); height: auto; display: block; }
 .scan-frame .brackets path { fill: none; stroke-width: 3.79; stroke-linecap: round; }
 .scan-frame.ready .brackets path { stroke: var(--md-primary); }
 .scan-frame.ready .ring { fill: var(--md-outline-variant); }
@@ -180,30 +183,30 @@ p { text-wrap: pretty; }
 .uses-meter { display: flex; gap: 6px; width: 100%; }
 .uses-meter i { flex: 1; height: 6px; border-radius: 999px; background: var(--md-surface-container-highest); }
 .uses-meter i.on { background: var(--md-primary); }
-.block-wide { width: 100%; height: 48px; }
+.block-wide { width: 100%; min-height: 48px; }
 
 /* Barra de navegación inferior (Material 3) */
-.navbar { height: 80px; flex: none; display: flex; padding: 12px 0 16px; background: var(--md-surface-container); }
-.nav-item { text-decoration: none; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--md-on-surface-variant); font: 500 12px/16px var(--font); letter-spacing: 0.5px; }
+.navbar { min-height: 80px; flex: none; display: flex; padding: 12px 0 16px; background: var(--md-surface-container); }
+.nav-item { text-decoration: none; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--md-on-surface-variant); font: 500 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font); letter-spacing: 0.5px; }
 .nav-item.on { color: var(--md-on-surface); }
 .nav-pill { width: 64px; height: 32px; border-radius: 999px; display: grid; place-items: center; }
 .nav-item.on .nav-pill { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .nav-pill svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Emergencia: misma estructura que el bloqueo */
-.emergency-screen { padding: 24px 24px 16px; gap: 16px; }
+.emergency-screen { padding: 24px 24px 16px; gap: 16px; overflow-y: auto; }
 .chunk { gap: 4px; margin-top: 8px; }
-.chunk-current { font: 400 45px/52px var(--font-mono); letter-spacing: 0.08em; }
+.chunk-current { font: 400 calc(45px * var(--fs-l))/calc(52px * var(--fs-l)) var(--font-mono); letter-spacing: 0.08em; }
 .chunk-current .done { color: var(--md-primary); }
-.chunk-next { font: 400 16px/24px var(--font-mono); letter-spacing: 0.08em; }
-.text-field.typed { display: flex; align-items: center; padding: 0 16px; border: 2px solid var(--md-primary); font: 400 16px/24px var(--font); letter-spacing: 0.08em; }
+.chunk-next { font: 400 calc(16px * var(--fs))/calc(24px * var(--fs)) var(--font-mono); letter-spacing: 0.08em; }
+.text-field.typed { display: flex; align-items: center; padding: 0 16px; border: 2px solid var(--md-primary); font: 400 calc(16px * var(--fs))/calc(24px * var(--fs)) var(--font); letter-spacing: 0.08em; }
 .caret { width: 2px; height: 24px; margin-left: 1px; background: var(--md-primary); }
 .keyboard { height: 248px; flex: none; margin: 0 -24px -16px; display: grid; place-items: center; background: var(--md-surface-container-highest); }
 
 /* Botón de icono (48dp de zona táctil) */
 .icon-btn { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: none; border-radius: 999px; background: transparent; color: var(--md-primary); cursor: pointer; }
 .icon-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.stepper-value { min-width: 64px; text-align: center; }
+.stepper-value { min-width: 4em; text-align: center; }
 .text-flush { margin-left: -12px; }
 .countdown .colon { margin: 0 -0.12em; }
 
@@ -228,8 +231,18 @@ p { text-wrap: pretty; }
 
 .col { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
-.grow { flex: 1; }
+.grow { flex: 1; min-width: 0; overflow-wrap: break-word; }
+/* Filas con controles: si el texto no cabe al lado, pasa a su propia línea en vez de partirse */
+.wrap-row { flex-wrap: wrap; row-gap: 4px; }
+.wrap-row > .grow { flex: 1 1 10em; }
+.wrap-row > .controls { display: flex; align-items: center; margin-left: auto; }
 .center { align-items: center; text-align: center; }
+
+/* Buscador de apps */
+.search { display: flex; align-items: center; gap: 12px; min-height: 56px; margin: 0 24px 8px; padding: 0 16px; border-radius: 999px; background: var(--md-surface-container-highest); color: var(--md-on-surface-variant); }
+.search svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.list-label { padding: 8px 24px 0; }
+.error-text { color: var(--md-error); }
 </style>
 </head>
 <body>
@@ -239,6 +252,25 @@ p { text-wrap: pretty; }
   this.setAttribute('aria-pressed', dark);
   this.textContent = dark ? 'Tema: oscuro' : 'Tema: claro';
 ">Tema: claro</button>
+<button class="theme-toggle" style="right: 140px;" type="button" onclick="
+  const steps = [1, 1.3, 2];
+  const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
+  const next = steps[(steps.indexOf(cur) + 1) % steps.length];
+  document.documentElement.style.setProperty('--fs', next);
+  this.textContent = 'Letra: ' + Math.round(next * 100) + '%';
+">Letra: 100%</button>
+<button class="theme-toggle" style="right: 280px;" type="button" onclick="
+  const on = !document.body.dataset.long;
+  document.querySelectorAll('.phone :is(p, h1, h2, span, button, a)').forEach(el => {
+    el.childNodes.forEach(n => {
+      if (n.nodeType !== 3 || !/[a-záéíóúñ]{3}/i.test(n.textContent)) return;
+      if (on) { n.orig = n.textContent; n.textContent = n.textContent + ' ' + 'x'.repeat(Math.ceil(n.textContent.trim().length * 0.4)); }
+      else if (n.orig) { n.textContent = n.orig; }
+    });
+  });
+  document.body.dataset.long = on ? '1' : '';
+  this.textContent = on ? 'Textos: +40%' : 'Textos: normal';
+">Textos: normal</button>
 <div class="gallery">
 
   <!-- 0. Primer uso (onboard): bienvenida → permisos → tag → apps → listo -->
@@ -391,7 +423,14 @@ p { text-wrap: pretty; }
     <section class="phone" id="apps">
       <div class="status-bar">13:16</div>
       <div class="content col">
-        <h1 class="headline-medium" style="padding: 24px;">Apps</h1>
+        <h1 class="headline-medium" style="padding: 24px 24px 16px;">Apps</h1>
+        <div class="search body-large" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar apps</div>
+        <p class="title-small muted list-label">Bloqueadas</p>
+        <div class="col">
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="body-large grow" style="padding: 0 16px;">Instagram</span><span class="switch on"></span></div>
+          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#0F79AF;">P</span><span class="body-large grow" style="padding: 0 16px;">Prime Video: películas y series en streaming</span><span class="switch on"></span></div>
+        </div>
+        <p class="title-small muted list-label">Todas</p>
         <div class="col">
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F2C200;color:#1D1B20;">99</span><span class="body-large grow" style="padding: 0 16px;">99</span><span class="switch"></span></div>
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#B0287A;">A</span><span class="body-large grow" style="padding: 0 16px;">Afya</span><span class="switch"></span></div>
@@ -403,7 +442,6 @@ p { text-wrap: pretty; }
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E6B98A;color:#1D1B20;">a</span><span class="body-large grow" style="padding: 0 16px;">Amazon compras</span><span class="switch"></span></div>
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E8432E;">◆</span><span class="body-large grow" style="padding: 0 16px;">AnyDesk</span><span class="switch"></span></div>
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#E3E3E3;color:#0067B8;">●</span><span class="body-large grow" style="padding: 0 16px;">Authenticator</span><span class="switch"></span></div>
-          <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="body-large grow" style="padding: 0 16px;">Instagram</span><span class="switch on"></span></div>
         </div>
       </div>
       <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
@@ -418,12 +456,12 @@ p { text-wrap: pretty; }
       <div class="status-bar">13:16</div>
       <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
         <h1 class="headline-medium">Tags</h1>
-        <div class="row" style="width: 100%;">
+        <div class="row wrap-row" style="width: 100%;">
           <div class="col grow">
             <p class="title-medium">Tag principal</p>
             <p class="body-small muted">ID 04343371CF2A81</p>
           </div>
-          <button class="btn outlined" aria-label="Eliminar tag principal">Eliminar</button>
+          <span class="controls"><button class="btn outlined" aria-label="Eliminar tag principal">Eliminar</button></span>
         </div>
         <button class="btn">Añadir tag</button>
         <button class="btn text text-flush">He perdido mis tags</button>
@@ -440,17 +478,17 @@ p { text-wrap: pretty; }
       <div class="status-bar">13:16</div>
       <div class="content col" style="padding: 24px; gap: 8px; align-items: flex-start;">
         <h1 class="headline-medium" style="margin-bottom: 8px;">Límites</h1>
-        <div class="row" style="width: 100%;">
+        <div class="row wrap-row" style="width: 100%;">
           <span class="col grow"><span class="body-large">Duración del desbloqueo</span><span class="body-small muted num">Hoy: 5 min</span></span>
-          <button class="icon-btn" aria-label="Reducir duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">10 min</span><button class="icon-btn" aria-label="Aumentar duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          <span class="controls"><button class="icon-btn" aria-label="Reducir duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">10 min</span><button class="icon-btn" aria-label="Aumentar duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span>
         </div>
-        <div class="row" style="width: 100%;">
+        <div class="row wrap-row" style="width: 100%;">
           <span class="body-large grow">Espera entre desbloqueos</span>
-          <button class="icon-btn" aria-label="Reducir espera entre desbloqueos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">30 min</span><button class="icon-btn" aria-label="Aumentar espera entre desbloqueos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          <span class="controls"><button class="icon-btn" aria-label="Reducir espera entre desbloqueos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">30 min</span><button class="icon-btn" aria-label="Aumentar espera entre desbloqueos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span>
         </div>
-        <div class="row" style="width: 100%;">
+        <div class="row wrap-row" style="width: 100%;">
           <span class="body-large grow">Desbloqueos al día</span>
-          <button class="icon-btn" aria-label="Reducir desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">6</span><button class="icon-btn" aria-label="Aumentar desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          <span class="controls"><button class="icon-btn" aria-label="Reducir desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">6</span><button class="icon-btn" aria-label="Aumentar desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span>
         </div>
         <p class="body-medium muted" style="margin-top: 8px;">Endurecer se aplica ya; relajar, mañana.</p>
         <button class="btn disabled">Guardar</button>
@@ -617,6 +655,92 @@ p { text-wrap: pretty; }
           <div class="uses" aria-label="2 de 6 desbloqueos usados hoy">
             <div class="uses-meter"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
             <p class="label-large num">2 de 6 desbloqueos hoy</p>
+          </div>
+          <button class="btn outlined block-wide">Ir al inicio</button>
+          <button class="btn text">Emergencia</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- Estados de error -->
+  <!-- 6d. Bloqueo: se escaneó una tag que no está emparejada -->
+  <div>
+    <p class="frame-label">Bloqueo · tag incorrecta</p>
+    <section class="phone" id="block-wrong">
+      <div class="status-bar">13:17</div>
+      <div class="content col block-screen">
+        <header class="row block-app">
+          <span class="app-icon" style="background:#C2185B; width:32px; height:32px; border-radius:10px; font-size:14px;">I</span>
+          <span class="col">
+            <span class="title-medium">Instagram</span>
+            <span class="body-small muted">Bloqueada</span>
+          </span>
+        </header>
+        <div class="col block-hero">
+          <svg class="scan-frame ready" viewBox="30 31.5 48 45" role="img" aria-label="Marco de escaneo">
+            <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+            </g>
+            <path class="ring" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/>
+              <path class="ring" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/>
+          </svg>
+          <div class="col" style="gap: 8px;">
+            <h1 class="headline-large">Acerca tu tag</h1>
+            <p class="body-large error-text" role="alert">Esa tag no está emparejada.</p>
+          </div>
+        </div>
+        <div class="col block-foot">
+          <div class="uses" aria-label="1 de 6 desbloqueos usados hoy">
+            <div class="uses-meter"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+            <p class="label-large num">1 de 6 desbloqueos hoy</p>
+          </div>
+          <button class="btn outlined block-wide">Ir al inicio</button>
+          <button class="btn text">Emergencia</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 6e. Bloqueo: el NFC está apagado -->
+  <div>
+    <p class="frame-label">Bloqueo · NFC apagado</p>
+    <section class="phone" id="block-nfc">
+      <div class="status-bar">13:17</div>
+      <div class="content col block-screen">
+        <header class="row block-app">
+          <span class="app-icon" style="background:#C2185B; width:32px; height:32px; border-radius:10px; font-size:14px;">I</span>
+          <span class="col">
+            <span class="title-medium">Instagram</span>
+            <span class="body-small muted">Bloqueada</span>
+          </span>
+        </header>
+        <div class="col block-hero">
+          <svg class="scan-frame waiting" viewBox="30 31.5 48 45" role="img" aria-label="Marco de escaneo">
+            <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+            </g>
+            <path class="ring ring-dim" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/>
+              <path class="ring ring-dim" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/>
+          </svg>
+          <div class="col" style="gap: 8px;">
+            <h1 class="headline-large">Activa el NFC</h1>
+            <p class="body-large muted">Sin NFC no se puede leer la tag.</p>
+          </div>
+          <button class="btn">Activar NFC</button>
+        </div>
+        <div class="col block-foot">
+          <div class="uses" aria-label="1 de 6 desbloqueos usados hoy">
+            <div class="uses-meter"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+            <p class="label-large num">1 de 6 desbloqueos hoy</p>
           </div>
           <button class="btn outlined block-wide">Ir al inicio</button>
           <button class="btn text">Emergencia</button>

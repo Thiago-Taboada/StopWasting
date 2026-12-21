@@ -262,6 +262,9 @@ Barra de navegación inferior de Material 3 (80dp, fondo contenedor) con cuatro 
 ### Switch
 El interruptor de Material 3, en las filas de la pestaña Apps. Apagado: fondo contenedor alto, borde contorno y círculo pequeño. Encendido: fondo verde y círculo en contraste, grande.
 
+### Search
+Buscador en píldora de 56dp (contenedor alto, icono de lupa) encima de la lista de apps. La lista se divide en "Bloqueadas" (primero) y "Todas", con títulos en Title Small.
+
 ### Inputs
 Campo de texto con borde de 56dp de alto, solo en la emergencia por texto. En rojo de error cuando lo escrito deja de coincidir, y con el contador "n / 200" debajo.
 
@@ -274,6 +277,8 @@ De arriba abajo: la app bloqueada (icono de 32dp, nombre en Title Medium y "Bloq
 - **En espera:** marco en contorno suave, sin círculo, con la cuenta atrás en Display Medium dentro, y "Siguiente desbloqueo" debajo.
 - **Medidor de usos:** un segmento de 6dp por desbloqueo del límite diario (verde los usados, contenedor alto los libres) y el texto "n de m desbloqueos hoy", para no depender del color.
 - **Salidas:** "Ir al inicio" como botón con borde a todo el ancho (48dp) y "Emergencia" como botón de texto.
+- **Tag incorrecta:** el estado "lista para escanear" con "Esa tag no está emparejada." en color de error bajo el titular.
+- **NFC apagado:** marco y círculo apagados, "Activa el NFC", "Sin NFC no se puede leer la tag." y el botón relleno "Activar NFC".
 - **Sin desbloqueos:** marco y círculo tachado apagados, "Sin desbloqueos hoy" y "Vuelven mañana.", el medidor lleno y, si la emergencia ya se usó, su botón desactivado como "Emergencia usada hoy".
 La espera de emergencia reutiliza el marco en espera con su propia cuenta atrás.
 
@@ -298,6 +303,11 @@ Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % d
 - **Do** un solo acento para todo lo que se puede pulsar (The One Accent Rule).
 - **Do** usar la escala de Material, con Headline Medium (Schibsted Grotesk, 28sp) para el título de cada pantalla y Roboto para el resto.
 - **Do** espaciar en múltiplos de 8dp (8, 16, 24, 32).
+
+- **Do** dejar que las filas con controles (Límites, tags) pasen el texto a su propia línea cuando no cabe, en vez de partir palabras.
+- **Do** que toda pantalla pueda desplazarse y que los botones crezcan con su texto: con letra al 200 % nada se corta.
+- **Do** reducir el marco de escaneo cuando la letra crece; el texto manda sobre la ilustración.
+- **Do** mostrar el error junto a la acción (tag incorrecta bajo "Acerca tu tag") y dar la salida (NFC apagado con "Activar NFC").
 
 ### Don't:
 - **Don't** usar el morado por defecto de Material (#6750A4) como color de marca en el rediseño.

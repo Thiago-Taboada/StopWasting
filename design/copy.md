@@ -77,3 +77,14 @@ Textos nuevos:
 | `block_limit_title` | Sin desbloqueos hoy *(sustituye a `block_limit_reached`)* |
 | `block_limit_body` | Vuelven mañana. |
 | `block_emergency_used` | Emergencia usada hoy |
+
+## Robustez (harden)
+
+| Clave | Texto |
+|---|---|
+| `apps_search` | Buscar apps |
+| `apps_blocked_section` | Bloqueadas |
+| `apps_all_section` | Todas |
+| `block_nfc_title` | Activa el NFC *(sustituye a `nfc_disabled` en la pantalla de bloqueo)* |
+| `block_nfc_body` | Sin NFC no se puede leer la tag. |
+| `nfc_open_settings` | Activar NFC *(sin cambios)* |
