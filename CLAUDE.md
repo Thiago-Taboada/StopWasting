@@ -1,7 +1,48 @@
 # StopWasting — Reglas del proyecto
 
+Reglas permanentes que aplican a todo el trabajo en este proyecto. Tienen prioridad sobre cualquier comportamiento por defecto.
+
 La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.md). Léela antes de trabajar en el proyecto.
 
-## Reglas
+## Git
+- **No** hago commits sin que el usuario lo pida explícitamente.
+- **No** creo, cambio ni borro ramas sin que el usuario lo pida explícitamente.
+- **No** hago push, merge, rebase ni ninguna operación que modifique el historial sin que el usuario lo pida explícitamente.
+- Los commits **no llevan coautor**: nunca añadir `Co-Authored-By` ni otra atribución a Claude en commits o PRs.
+- Después de cada cambio, **avisar al usuario** con un resumen corto y objetivo para que lo revise y haga el commit.
 
-<!-- Pendiente: el usuario indicará las reglas. -->
+## Stack: app Android local, sin backend
+- **Kotlin + Jetpack Compose**, solo Android. `minSdk 30` (Android 11).
+- **Sin backend y sin permiso `INTERNET`.** Si algo llegara a necesitar red, avisar antes de añadirlo.
+- Persistencia local: **Room** para eventos y estadísticas, **DataStore** para la configuración. No usar SharedPreferences.
+- **Cada permiso nuevo de Android se discute con el usuario antes de añadirlo**, por sus implicaciones en Google Play.
+- Nada de analítica, anuncios ni librerías de terceros que envíen datos.
+
+## Convenciones de código
+- **Código en inglés** (identificadores, nombres de clases y archivos). Los comentarios pueden ir en español.
+- Las **reglas de negocio** (desbloqueo, cooldown, límite diario, penalizaciones, emergencia, cambios aplicados al día siguiente) van en **Kotlin puro, sin dependencias de Android**. Los servicios de Android y la interfaz solo las usan, nunca las reimplementan.
+- Los **textos de la interfaz**, en español y siempre en `strings.xml`, nunca escritos directamente en el código.
+- **Un solo módulo** de Gradle mientras no haga falta otra cosa.
+
+## Tests
+- **Tests unitarios (JUnit) obligatorios para las reglas de negocio**: cada regla nueva o modificada lleva su test.
+- La interfaz y los servicios de Android no se testean salvo que se pida.
+
+## Verificación
+- Antes de dar una tarea por terminada, dejar **en verde**:
+  - `gradlew assembleDebug`
+  - `gradlew test`
+  - `gradlew lint`, sin warnings nuevos.
+- Lo que no se puede comprobar sin el teléfono real (NFC, bloqueo, ubicación, permisos) se indica **explícitamente** al usuario para que lo pruebe.
+
+## Documentación incremental
+- `SPEC.md`: qué hace la app. Se actualiza cuando cambia una decisión de diseño.
+- `CLAUDE.md`: reglas y mapa del proyecto.
+- Cuando exista un área, crear su documento en `.claude/rules/`, con frontmatter `paths:` para que solo se cargue al trabajar en sus archivos, y añadir su fila al mapa.
+- Antes de trabajar en un área, leer su documento en lugar de recorrer todo el repo. Al cambiarla de forma relevante, actualizar el documento y el mapa.
+
+## Mapa del proyecto
+
+| Área | Estado | Archivos | Documento |
+|---|---|---|---|
+| *(aún no hay código)* | | | |
