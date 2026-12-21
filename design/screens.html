@@ -4,34 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StopWasting — pantallas actuales</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap" rel="stylesheet">
 <style>
+/* Fuentes alojadas en design/fonts (OFL). */
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/roboto-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/roboto-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Roboto Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/roboto-mono-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Roboto Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/roboto-mono-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /*
-  Réplica de la app Android (Jetpack Compose + Material 3 sin tema propio).
+  Réplica de la app Android (Jetpack Compose + Material 3 con StopWastingTheme).
   1 px CSS = 1 dp. Cada .phone mide 360 x 800 dp.
   Los nombres de las variables siguen los tokens de Material 3, para pasar el rediseño a Compose:
   --md-* => MaterialTheme.colorScheme / typography.
 */
 :root {
-  /* Colores: esquema base claro de Material 3 */
-  --md-primary: #6750A4;
+  /* Colores: propuesta de rediseño, tema claro (colorize). Aún no está en la app. */
+  --md-primary: #1B6B3A;
   --md-on-primary: #FFFFFF;
-  --md-secondary-container: #E8DEF8;
-  --md-surface: #FEF7FF;
-  --md-on-surface: #1D1B20;
-  --md-on-surface-variant: #49454F;
-  --md-outline: #79747E;
-  --md-outline-variant: #CAC4D0;
-  --md-surface-container-highest: #E6E0E9;
-  --md-error: #B3261E;
+  --md-secondary-container: #D1E8D3;
+  --md-surface: #F6FBF5;
+  --md-on-surface: #142019;
+  --md-on-surface-variant: #3F4D43;
+  --md-outline: #6F7E73;
+  --md-outline-variant: #BFCCC2;
+  --md-surface-container-highest: #DDE7DE;
+  --md-error: #BA1A1A;
+  --md-surface-container: #E9F1E9;
+  --md-on-secondary-container: #0C1F12;
+  --md-disabled-bg: rgba(20, 32, 25, 0.12);
+  --md-disabled-fg: rgba(20, 32, 25, 0.38);
 
   /* Tipografía de Material 3 (tamaño / interlineado / peso / tracking) */
   --font: "Roboto", "Segoe UI", system-ui, sans-serif;
+  /* Fuente de marca para títulos y cifras grandes (elegida en typeset). */
+  --font-display: "Schibsted Grotesk", "Roboto", system-ui, sans-serif;
+  --display-weight: 600;
   --font-mono: "Roboto Mono", ui-monospace, monospace;
 }
 
+/* Tema oscuro: parte del fondo del icono (#032311), no es el claro invertido. */
+:root[data-theme="dark"] {
+  --md-primary: #4CD478;
+  --md-on-primary: #00391B;
+  --md-secondary-container: #374B3C;
+  --md-surface: #032311;
+  --md-on-surface: #DCEFE0;
+  --md-on-surface-variant: #A9C3AF;
+  --md-outline: #73907A;
+  --md-outline-variant: #2C4A35;
+  --md-surface-container-highest: #1C452D;
+  --md-error: #FFB4AB;
+  --md-surface-container: #0B301B;
+  --md-on-secondary-container: #D1E8D3;
+  --md-disabled-bg: rgba(220, 239, 224, 0.12);
+  --md-disabled-fg: rgba(220, 239, 224, 0.38);
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Interruptor de tema de la maqueta (no forma parte de la app). */
+.theme-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 10;
+  height: 40px; padding: 0 20px; border-radius: 20px; border: 1px solid #938F99;
+  background: #1D1B20; color: #E6E0E9; font: 500 14px/20px var(--font); cursor: pointer;
+}
 
 body {
   font-family: var(--font);
@@ -44,6 +81,7 @@ body {
 .frame-label { color: #E6E0E9; font: 500 14px/20px var(--font); margin-bottom: 8px; }
 
 .phone {
+  color: var(--md-on-surface);
   width: 360px;
   height: 800px;
   background: var(--md-surface);
@@ -64,8 +102,10 @@ body {
 .content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 
 /* Tipos de texto */
-.headline-medium { font: 400 28px/36px var(--font); }
-.display-medium { font: 400 45px/52px var(--font); }
+.headline-large { font: var(--display-weight) 32px/40px var(--font-display); letter-spacing: -0.01em; }
+.headline-medium { font: var(--display-weight) 28px/36px var(--font-display); letter-spacing: -0.005em; }
+.headline-small { font: var(--display-weight) 24px/32px var(--font-display); }
+.display-medium { font: var(--display-weight) 45px/52px var(--font-display); letter-spacing: -0.01em; }
 .title-medium { font: 500 16px/24px var(--font); letter-spacing: 0.15px; }
 .title-small { font: 500 14px/20px var(--font); letter-spacing: 0.1px; }
 .body-large { font: 400 16px/24px var(--font); letter-spacing: 0.5px; }
@@ -75,17 +115,12 @@ body {
 .label-medium { font: 500 12px/16px var(--font); letter-spacing: 0.5px; }
 .label-small { font: 500 11px/16px var(--font); letter-spacing: 0.5px; }
 .mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+h1, .headline-large, .headline-medium, .headline-small { text-wrap: balance; }
+p { text-wrap: pretty; }
+/* Texto claro sobre fondo oscuro: un poco más de aire */
+:root[data-theme="dark"] .body-large, :root[data-theme="dark"] .body-medium { letter-spacing: 0.04em; }
 
-/* PrimaryTabRow */
-.tabs { display: flex; height: 48px; flex: none; border-bottom: 1px solid var(--md-outline-variant); }
-.tab {
-  flex: 1; display: flex; align-items: center; justify-content: center; position: relative;
-  color: var(--md-primary); font: 500 14px/20px var(--font); letter-spacing: 0.1px;
-}
-.tab.selected::after {
-  content: ""; position: absolute; bottom: 0; height: 3px; width: var(--indicator, 32px);
-  background: var(--md-primary); border-radius: 3px 3px 0 0;
-}
 
 /* Botones */
 .btn {
@@ -96,11 +131,11 @@ body {
 }
 .btn.outlined { background: transparent; color: var(--md-on-surface-variant); border: 1px solid var(--md-outline-variant); }
 .btn.text { background: transparent; color: var(--md-primary); padding: 0 12px; }
-.btn.disabled { background: rgba(29, 27, 32, 0.12); color: rgba(29, 27, 32, 0.38); }
+.btn.disabled { background: var(--md-disabled-bg); color: var(--md-disabled-fg); }
 
 /* Switch */
 .switch {
-  width: 52px; height: 32px; flex: none; border-radius: 16px;
+  width: 52px; height: 32px; flex: none; border-radius: 999px;
   background: var(--md-surface-container-highest); border: 2px solid var(--md-outline);
   position: relative;
 }
@@ -113,11 +148,12 @@ body {
 
 /* Campo de texto con borde */
 .text-field { height: 56px; border: 1px solid var(--md-outline); border-radius: 4px; }
+.section-title { margin-top: 8px; }
 .supporting { color: var(--md-on-surface-variant); padding: 4px 16px 0; }
 
 /* Barra de progreso lineal */
-.progress { height: 4px; border-radius: 2px; background: var(--md-secondary-container); margin-top: 4px; overflow: hidden; }
-.progress > i { display: block; height: 100%; background: var(--md-primary); border-radius: 2px; }
+.progress { height: 4px; border-radius: 999px; background: var(--md-secondary-container); margin-top: 4px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--md-primary); border-radius: 999px; }
 
 /* Iconos de apps (marcadores, sin logos reales) */
 .app-icon {
@@ -126,6 +162,59 @@ body {
   color: #fff; font: 500 16px/1 var(--font);
 }
 
+/* Pantalla de bloqueo: la app arriba, la tag en el centro, las salidas abajo en la zona del pulgar */
+.block-screen { padding: 24px 24px 16px; }
+.block-app { gap: 12px; justify-content: center; }
+.muted { color: var(--md-on-surface-variant); }
+.block-hero { flex: 1; align-items: center; justify-content: center; gap: 20px; }
+.block-hero h1, .block-hero p { text-align: center; }
+.scan-frame { width: 232px; height: auto; display: block; }
+.scan-frame .brackets path { fill: none; stroke-width: 3.79; stroke-linecap: round; }
+.scan-frame.ready .brackets path { stroke: var(--md-primary); }
+.scan-frame.ready .ring { fill: var(--md-outline-variant); }
+.scan-frame.waiting .brackets path { stroke: var(--md-outline-variant); }
+.scan-wait { position: relative; display: grid; place-items: center; }
+.scan-wait .countdown { position: absolute; font-variant-numeric: tabular-nums; }
+.block-foot { align-items: center; gap: 12px; }
+.uses { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 8px; }
+.uses-meter { display: flex; gap: 6px; width: 100%; }
+.uses-meter i { flex: 1; height: 6px; border-radius: 999px; background: var(--md-surface-container-highest); }
+.uses-meter i.on { background: var(--md-primary); }
+.block-wide { width: 100%; height: 48px; }
+
+/* Barra de navegación inferior (Material 3) */
+.navbar { height: 80px; flex: none; display: flex; padding: 12px 0 16px; background: var(--md-surface-container); }
+.nav-item { text-decoration: none; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--md-on-surface-variant); font: 500 12px/16px var(--font); letter-spacing: 0.5px; }
+.nav-item.on { color: var(--md-on-surface); }
+.nav-pill { width: 64px; height: 32px; border-radius: 999px; display: grid; place-items: center; }
+.nav-item.on .nav-pill { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.nav-pill svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Emergencia: misma estructura que el bloqueo */
+.emergency-screen { padding: 24px 24px 16px; gap: 16px; }
+.chunk { gap: 4px; margin-top: 8px; }
+.chunk-current { font: 400 45px/52px var(--font-mono); letter-spacing: 0.08em; }
+.chunk-current .done { color: var(--md-primary); }
+.chunk-next { font: 400 16px/24px var(--font-mono); letter-spacing: 0.08em; }
+.text-field.typed { display: flex; align-items: center; padding: 0 16px; border: 2px solid var(--md-primary); font: 400 16px/24px var(--font); letter-spacing: 0.08em; }
+.caret { width: 2px; height: 24px; margin-left: 1px; background: var(--md-primary); }
+.keyboard { height: 248px; flex: none; margin: 0 -24px -16px; display: grid; place-items: center; background: var(--md-surface-container-highest); }
+
+/* Botón de icono (48dp de zona táctil) */
+.icon-btn { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: none; border-radius: 999px; background: transparent; color: var(--md-primary); cursor: pointer; }
+.icon-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.stepper-value { min-width: 64px; text-align: center; }
+.text-flush { margin-left: -12px; }
+.countdown .colon { margin: 0 -0.12em; }
+
+/* Estados de interacción */
+.btn, .icon-btn, .nav-item, .switch { cursor: pointer; transition: background-color 120ms ease-out; }
+.btn.text:hover, .icon-btn:hover, .btn.outlined:hover { background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+.btn:not(.text):not(.outlined):not(.disabled):hover { background: color-mix(in srgb, var(--md-primary) 92%, var(--md-on-primary)); }
+.btn:active, .icon-btn:active { background: color-mix(in srgb, var(--md-primary) 14%, transparent); }
+.btn:focus-visible, .icon-btn:focus-visible, .nav-item:focus-visible, .switch:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+.btn.disabled { cursor: default; }
+
 .col { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
 .grow { flex: 1; }
@@ -133,6 +222,12 @@ body {
 </style>
 </head>
 <body>
+<button class="theme-toggle" type="button" aria-pressed="false" onclick="
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  this.setAttribute('aria-pressed', dark);
+  this.textContent = dark ? 'Tema: oscuro' : 'Tema: claro';
+">Tema: claro</button>
 <div class="gallery">
 
   <!-- 1. Onboarding (sin captura: hecho a partir del código) -->
@@ -174,12 +269,6 @@ body {
     <p class="frame-label">Apps</p>
     <section class="phone" id="apps">
       <div class="status-bar">13:16</div>
-      <nav class="tabs">
-        <div class="tab selected" style="--indicator: 32px;">Apps</div>
-        <div class="tab">Tags</div>
-        <div class="tab">Límites</div>
-        <div class="tab">Uso</div>
-      </nav>
       <div class="content col">
         <h1 class="headline-medium" style="padding: 24px;">Apps bloqueadas</h1>
         <div class="col">
@@ -196,6 +285,7 @@ body {
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#C2185B;">I</span><span class="body-large grow" style="padding: 0 16px;">Instagram</span><span class="switch on"></span></div>
         </div>
       </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
@@ -205,12 +295,6 @@ body {
     <p class="frame-label">Tags</p>
     <section class="phone" id="tags">
       <div class="status-bar">13:16</div>
-      <nav class="tabs">
-        <div class="tab">Apps</div>
-        <div class="tab selected" style="--indicator: 32px;">Tags</div>
-        <div class="tab">Límites</div>
-        <div class="tab">Uso</div>
-      </nav>
       <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
         <h1 class="headline-medium">Tags NFC</h1>
         <div class="row" style="width: 100%;">
@@ -221,8 +305,9 @@ body {
           <button class="btn outlined">Eliminar</button>
         </div>
         <button class="btn">Añadir tag</button>
-        <button class="btn text">He perdido mis tags</button>
+        <button class="btn text text-flush">He perdido mis tags</button>
       </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
@@ -232,29 +317,25 @@ body {
     <p class="frame-label">Límites</p>
     <section class="phone" id="limits">
       <div class="status-bar">13:16</div>
-      <nav class="tabs">
-        <div class="tab">Apps</div>
-        <div class="tab">Tags</div>
-        <div class="tab selected" style="--indicator: 45px;">Límites</div>
-        <div class="tab">Uso</div>
-      </nav>
-      <div class="content col" style="padding: 16px; gap: 8px; align-items: flex-start;">
+      <div class="content col" style="padding: 24px; gap: 8px; align-items: flex-start;">
+        <h1 class="headline-medium" style="margin-bottom: 8px;">Límites</h1>
         <div class="row" style="width: 100%;">
           <span class="body-large grow">Duración del desbloqueo</span>
-          <button class="btn text">−</button><span class="body-large">10 min</span><button class="btn text">+</button>
+          <button class="icon-btn" aria-label="Reducir duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">10 min</span><button class="icon-btn" aria-label="Aumentar duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
         </div>
         <div class="row" style="width: 100%;">
           <span class="body-large grow">Espera entre desbloqueos</span>
-          <button class="btn text">−</button><span class="body-large">30 min</span><button class="btn text">+</button>
+          <button class="icon-btn" aria-label="Reducir espera entre desbloqueos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">30 min</span><button class="icon-btn" aria-label="Aumentar espera entre desbloqueos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
         </div>
         <div class="row" style="width: 100%;">
           <span class="body-large grow">Desbloqueos al día</span>
-          <button class="btn text">−</button><span class="body-large">6</span><button class="btn text">+</button>
+          <button class="icon-btn" aria-label="Reducir desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">6</span><button class="icon-btn" aria-label="Aumentar desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
         </div>
         <p class="body-medium">Los cambios que endurecen los límites se aplican enseguida. Los que los relajan, a partir de mañana.</p>
         <p class="body-medium">Desde mañana: desbloqueo de 10 min, espera de 30 min y límite diario de 6.</p>
         <button class="btn disabled">Guardar</button>
       </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
@@ -264,15 +345,12 @@ body {
     <p class="frame-label">Uso</p>
     <section class="phone" id="stats">
       <div class="status-bar">13:16</div>
-      <nav class="tabs">
-        <div class="tab">Apps</div>
-        <div class="tab">Tags</div>
-        <div class="tab">Límites</div>
-        <div class="tab selected" style="--indicator: 24px;">Uso</div>
-      </nav>
       <div class="content col" style="padding: 24px; gap: 16px;">
         <h1 class="headline-medium">Estadísticas</h1>
-        <p class="title-medium">Apps bloqueadas, últimos 7 días: 11 h 11 min</p>
+        <div class="col" style="gap: 2px;">
+          <p class="body-medium muted">Apps bloqueadas · últimos 7 días</p>
+          <p class="headline-small num">11 h 11 min</p>
+        </div>
         <div class="col" aria-label="mar: 2 h 39 min, mié: 1 h 13 min, …">
           <div class="row" style="height: 120px; align-items: flex-end;">
             <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 100%; background: var(--md-primary); border-radius: 4px;"></i></div>
@@ -287,12 +365,12 @@ body {
             <span class="grow" style="text-align: center;">mar</span><span class="grow" style="text-align: center;">mié</span><span class="grow" style="text-align: center;">jue</span><span class="grow" style="text-align: center;">vie</span><span class="grow" style="text-align: center;">sáb</span><span class="grow" style="text-align: center;">dom</span><span class="grow" style="text-align: center;">lun</span>
           </div>
         </div>
-        <p class="title-medium">Por app</p>
+        <h2 class="title-small muted section-title">Por app</h2>
         <div class="col">
-          <div class="row body-large"><span class="grow">Instagram</span><span>11 h 11 min</span></div>
+          <div class="row body-large"><span class="grow">Instagram</span><span class="num">11 h 11 min</span></div>
           <div class="progress"><i style="width: 100%;"></i></div>
         </div>
-        <p class="title-medium">Actividad</p>
+        <h2 class="title-small muted section-title">Actividad</h2>
         <div class="col body-large" style="gap: 4px;">
           <div class="row label-medium"><span style="flex: 2;"></span><span class="grow" style="text-align: right;">7 días</span><span class="grow" style="text-align: right;">7 anteriores</span></div>
           <div class="row"><span style="flex: 2;">Intentos bloqueados</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
@@ -300,21 +378,85 @@ body {
           <div class="row"><span style="flex: 2;">Emergencias</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
         </div>
       </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
       <div class="nav-bar"></div>
     </section>
   </div>
 
-  <!-- 6. Pantalla de bloqueo -->
+  <!-- 6. Pantalla de bloqueo (bolder): la tag es la protagonista, la salida queda abajo -->
   <div>
-    <p class="frame-label">Bloqueo</p>
+    <p class="frame-label">Bloqueo · lista para escanear</p>
     <section class="phone" id="block">
       <div class="status-bar">13:17</div>
-      <div class="content col center" style="padding: 32px; justify-content: center;">
-        <h1 class="headline-medium">App bloqueada</h1>
-        <p class="body-large" style="margin-top: 8px;">Escanea tu tag para usarla.</p>
-        <p class="body-medium" style="margin-top: 8px;">Desbloqueos hoy: 1 de 6</p>
-        <button class="btn" style="margin-top: 48px;">Ir al inicio</button>
-        <button class="btn text" style="margin-top: 8px;">Emergencia</button>
+      <div class="content col block-screen">
+        <header class="row block-app">
+          <span class="app-icon" style="background:#C2185B; width:32px; height:32px; border-radius:10px; font-size:14px;">I</span>
+          <span class="col">
+            <span class="title-medium">Instagram</span>
+            <span class="body-small muted">Bloqueada</span>
+          </span>
+        </header>
+        <div class="col block-hero">
+          <svg class="scan-frame ready" viewBox="30 31.5 48 45" role="img" aria-label="Marco de escaneo">
+            <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+            </g>
+            <path class="ring" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/>
+              <path class="ring" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/>
+          </svg>
+          <h1 class="headline-large">Acerca tu tag</h1>
+        </div>
+        <div class="col block-foot">
+          <div class="uses" aria-label="1 de 6 desbloqueos usados hoy">
+            <div class="uses-meter"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+            <p class="label-large num">1 de 6 desbloqueos hoy</p>
+          </div>
+          <button class="btn outlined block-wide">Ir al inicio</button>
+          <button class="btn text">Emergencia</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 6b. Pantalla de bloqueo en espera (cooldown) -->
+  <div>
+    <p class="frame-label">Bloqueo · en espera</p>
+    <section class="phone" id="block-cooldown">
+      <div class="status-bar">13:42</div>
+      <div class="content col block-screen">
+        <header class="row block-app">
+          <span class="app-icon" style="background:#C2185B; width:32px; height:32px; border-radius:10px; font-size:14px;">I</span>
+          <span class="col">
+            <span class="title-medium">Instagram</span>
+            <span class="body-small muted">Bloqueada</span>
+          </span>
+        </header>
+        <div class="col block-hero">
+          <div class="scan-wait">
+            <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+            </svg>
+            <p class="display-medium countdown num">23<span class="colon">:</span>41</p>
+          </div>
+          <h1 class="headline-large">Siguiente desbloqueo</h1>
+        </div>
+        <div class="col block-foot">
+          <div class="uses" aria-label="2 de 6 desbloqueos usados hoy">
+            <div class="uses-meter"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+            <p class="label-large num">2 de 6 desbloqueos hoy</p>
+          </div>
+          <button class="btn outlined block-wide">Ir al inicio</button>
+          <button class="btn text">Emergencia</button>
+        </div>
       </div>
       <div class="nav-bar"></div>
     </section>
@@ -325,12 +467,15 @@ body {
     <p class="frame-label">Emergencia · elegir</p>
     <section class="phone" id="emergency-choose">
       <div class="status-bar">13:17</div>
-      <div class="content col center" style="padding: 32px; gap: 16px;">
+      <div class="content col emergency-screen">
         <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="body-large" style="text-align: left;">Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal.</p>
-        <button class="btn">Esperar 15 minutos</button>
-        <button class="btn">Escribir un texto</button>
-        <button class="btn outlined">Volver</button>
+        <p class="body-large muted">Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal.</p>
+        <div class="grow"></div>
+        <div class="col block-foot">
+          <button class="btn block-wide">Esperar 15 minutos</button>
+          <button class="btn block-wide">Escribir un texto</button>
+          <button class="btn text">Volver</button>
+        </div>
       </div>
       <div class="nav-bar"></div>
     </section>
@@ -341,11 +486,25 @@ body {
     <p class="frame-label">Emergencia · esperar</p>
     <section class="phone" id="emergency-wait">
       <div class="status-bar">13:21</div>
-      <div class="content col center" style="padding: 32px; gap: 16px;">
+      <div class="content col emergency-screen">
         <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="display-medium">14:59</p>
-        <p class="body-large" style="text-align: left;">Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar.</p>
-        <button class="btn outlined">Volver</button>
+        <div class="col block-hero">
+          <div class="scan-wait">
+            <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+            </svg>
+            <p class="display-medium countdown num">14<span class="colon">:</span>59</p>
+          </div>
+          <p class="body-large muted" style="text-align: center;">Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar.</p>
+        </div>
+        <div class="col block-foot">
+          <button class="btn outlined block-wide">Volver</button>
+        </div>
       </div>
       <div class="nav-bar"></div>
     </section>
@@ -356,15 +515,22 @@ body {
     <p class="frame-label">Emergencia · escribir</p>
     <section class="phone" id="emergency-type">
       <div class="status-bar">13:21</div>
-      <div class="content col center" style="padding: 32px; gap: 16px;">
+      <div class="content col emergency-screen">
         <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="body-large" style="text-align: left;">Escribe este texto. Los espacios no cuentan y no se puede pegar.</p>
-        <p class="body-large mono" style="text-align: left; letter-spacing: 0;">YX7M2 RUVXY KQ23Z UUCWE 8ERT3 PEB83 DTPGB 4XZX8 EFUZK TXUEA MATKC 47NDD YRR2H XH3RG RGJRT BU5MV FZ6UH VE6DK XNBK7 BEVZK WVGZ7 8RUDR E763V DUU8Q PPTGW YVWK7 ZR2EP D4GWV HYAHS H9P66 5X27R PVK6K F4PHE GB9MR PXCN8 K87HY S38TD MC4DM H6REU 9B9G3</p>
-        <div style="width: 100%;">
-          <div class="text-field"></div>
-          <p class="body-small supporting" style="text-align: left;">0 / 200</p>
+        <p class="body-medium muted">Escribe este texto. Los espacios no cuentan y no se puede pegar.</p>
+        <div class="col chunk">
+          <p class="label-medium muted">Bloque 9 de 40</p>
+          <p class="chunk-current" aria-label="Bloque actual: E F U Z K"><span class="done">EF</span>UZK</p>
+          <p class="chunk-next muted">TXUEA&nbsp;&nbsp;MATKC</p>
         </div>
-        <button class="btn outlined">Volver</button>
+        <div>
+          <div class="text-field typed"><span class="mono">EF</span><span class="caret"></span></div>
+          <div class="progress" style="margin-top: 8px;"><i style="width: 21%;"></i></div>
+          <p class="body-small supporting num" style="padding-left: 0;">42 / 200</p>
+        </div>
+        <div class="grow"></div>
+        <button class="btn text" style="align-self: center;">Volver</button>
+        <div class="keyboard body-small muted">Teclado del sistema</div>
       </div>
       <div class="nav-bar"></div>
     </section>

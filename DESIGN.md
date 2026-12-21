@@ -13,11 +13,13 @@ colors:
   moss-ink: "#3F4D43"
   lichen-outline: "#6F7E73"
   lichen-outline-soft: "#BFCCC2"
+  dew-container: "#E9F1E9"
   dew-container-highest: "#DDE7DE"
   error: "#BA1A1A"
   signal-green: "#4CD478"
   on-signal-green: "#00391B"
   canopy-surface: "#032311"
+  canopy-container: "#0B301B"
   canopy-container-highest: "#1C452D"
   mist-ink: "#DCEFE0"
   fern-ink: "#A9C3AF"
@@ -25,16 +27,28 @@ colors:
   error-dark: "#FFB4AB"
 typography:
   display-medium:
-    fontFamily: "Roboto, sans-serif"
+    fontFamily: "Schibsted Grotesk, Roboto, sans-serif"
     fontSize: "45sp"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: "52sp"
-    letterSpacing: "0sp"
+    letterSpacing: "-0.01em"
+  headline-large:
+    fontFamily: "Schibsted Grotesk, Roboto, sans-serif"
+    fontSize: "32sp"
+    fontWeight: 600
+    lineHeight: "40sp"
+    letterSpacing: "-0.01em"
   headline-medium:
-    fontFamily: "Roboto, sans-serif"
+    fontFamily: "Schibsted Grotesk, Roboto, sans-serif"
     fontSize: "28sp"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: "36sp"
+    letterSpacing: "-0.005em"
+  headline-small:
+    fontFamily: "Schibsted Grotesk, Roboto, sans-serif"
+    fontSize: "24sp"
+    fontWeight: 600
+    lineHeight: "32sp"
     letterSpacing: "0sp"
   title-medium:
     fontFamily: "Roboto, sans-serif"
@@ -79,7 +93,7 @@ typography:
     lineHeight: "16sp"
     letterSpacing: "0.5sp"
   mono:
-    fontFamily: "monospace"
+    fontFamily: "Roboto Mono, monospace"
     fontSize: "16sp"
     fontWeight: 400
     lineHeight: "24sp"
@@ -126,6 +140,18 @@ components:
   switch-on:
     backgroundColor: "{colors.forest-green}"
     rounded: "{rounded.full}"
+  nav-bar:
+    backgroundColor: "{colors.dew-container}"
+    height: "80dp"
+  nav-indicator:
+    backgroundColor: "{colors.sage-container}"
+    textColor: "{colors.on-sage-container}"
+    rounded: "{rounded.full}"
+    size: "64dp x 32dp"
+  icon-button:
+    textColor: "{colors.forest-green}"
+    rounded: "{rounded.full}"
+    size: "48dp"
   text-field-outlined:
     rounded: "{rounded.xs}"
     height: "56dp"
@@ -139,20 +165,20 @@ components:
 
 StopWasting es un umbral, no un muro. La pantalla de bloqueo es una puerta cerrada con calma: no grita, no castiga y no esconde la salida. Dice qué pasa y qué se puede hacer, y deja que la tag física haga el trabajo duro. Cada superficie debe transmitir esa firmeza serena: segura de sí misma, sin dramatismo.
 
-El sistema es Material 3 con un **tema propio de color** sacado del icono (verde sobre neutros vegetales, con esquema claro y oscuro), Roboto y componentes estándar. El rediseño está en marcha: el color ya es propio; la composición de las pantallas todavía es la de Material por defecto.
+La app todavía usa el **Material 3 por defecto de Compose** (morado, solo modo claro). El rediseño se hace primero en la maqueta `design/screens.html` y se pasa a Compose cuando está aprobado. La paleta de este documento es la **propuesta aprobada en la maqueta**: verde del icono sobre neutros vegetales, con esquema claro y oscuro.
 
 Rechazos confirmados: el **morado por defecto** de Material, y los **textos que sobreexplican** (párrafos que repiten lo obvio, típicos de lo generado por IA).
 
 **Key Characteristics:**
-- Material 3 con el color de marca: verde del icono y neutros vegetales.
+- Material 3; color de marca propuesto: verde del icono y neutros vegetales.
 - Superficies planas: la jerarquía sale del tono, no de sombras.
 - Mucho espacio vacío; el contenido se queda arriba o centrado.
-- Una sola fuente (Roboto) y la escala tipográfica de Material.
+- Schibsted Grotesk en títulos y cifras; Roboto en todo lo demás.
 - Claro y oscuro según el sistema; el oscuro usa el fondo del icono.
 
 ## Colors
 
-Verde del icono sobre neutros con un leve tinte vegetal. El verde se reserva para lo que se pulsa y lo que está activo. Hay dos esquemas, claro y oscuro, que siguen el ajuste del sistema; el oscuro sale del fondo del icono, no de invertir el claro. Los valores están en `ui/theme/Theme.kt` y en el frontmatter; cada par texto/fondo cumple WCAG AA.
+Verde del icono sobre neutros con un leve tinte vegetal. El verde se reserva para lo que se pulsa y lo que está activo. Hay dos esquemas, claro y oscuro, que siguen el ajuste del sistema; el oscuro sale del fondo del icono, no de invertir el claro. Los valores están en el frontmatter y en las variables de `design/screens.html`; cada par texto/fondo cumple WCAG AA. En Compose irán a un tema propio cuando se apruebe el rediseño.
 
 ### Primary
 - **Verde bosque** (#1B6B3A, claro) y **Verde señal** (#4CD478, oscuro; es el verde del icono): botones rellenos, pestaña o destino activo, botones de texto, interruptores activados, barras del gráfico y barras de progreso.
@@ -167,7 +193,8 @@ Verde del icono sobre neutros con un leve tinte vegetal. El verde se reserva par
 - **Tinta musgo** (#3F4D43, claro) y **Tinta helecho** (#A9C3AF, oscuro): textos secundarios y texto de los botones con borde.
 - **Contorno liquen** (#6F7E73, claro / #73907A, oscuro): bordes de campos e interruptores apagados.
 - **Contorno liquen suave** (#BFCCC2, claro): separadores y borde de los botones con borde.
-- **Contenedor alto** (#DDE7DE, claro / #1C452D, oscuro): fondo del interruptor apagado.
+- **Contenedor** (#E9F1E9, claro / #0B301B, oscuro): fondo de la barra de navegación.
+- **Contenedor alto** (#DDE7DE, claro / #1C452D, oscuro): fondo del interruptor apagado y segmentos vacíos del medidor de usos.
 - **Error** (#BA1A1A, claro / #FFB4AB, oscuro): mensajes de error de tags y campo de texto con error.
 
 ### Named Rules
@@ -177,29 +204,35 @@ Verde del icono sobre neutros con un leve tinte vegetal. El verde se reserva par
 
 ## Typography
 
-**Body Font:** Roboto (la del sistema). **Mono:** la monoespaciada del sistema, solo para el texto aleatorio de emergencia.
+**Display Font:** Schibsted Grotesk (OFL, archivos en `design/fonts/`), solo para títulos de pantalla y cifras grandes. Es una grotesca sobria y firme: da identidad sin dramatismo.
+**Body Font:** Roboto, la del sistema, para texto, etiquetas y controles.
+**Mono:** Roboto Mono, solo para el texto aleatorio de emergencia, que es un dato que hay que copiar letra a letra.
 
-La escala es la de Material 3 sin cambios. No hay fuente de marca.
+La escala es la de Material 3. La fuente de marca entra a través de los roles Display y Headline; el resto de roles no cambian.
 
 ### Hierarchy
-- **Display Medium** (400, 45sp/52sp): solo la cuenta atrás de emergencia.
-- **Headline Medium** (400, 28sp/36sp): el título de cada pantalla ("Apps bloqueadas", "App bloqueada"…).
-- **Title Medium** (500, 16sp/24sp): subtítulos de sección y nombres de tags y permisos.
-- **Body Large** (400, 16sp/24sp): texto principal, filas de apps y valores.
-- **Body Medium** (400, 14sp/20sp): explicaciones y contador de desbloqueos.
-- **Body Small** (400, 12sp/16sp): el UID de la tag y el contador del campo de texto.
-- **Label Large** (500, 14sp/20sp): botones y pestañas.
-- **Label Medium / Small** (500, 12sp y 11sp): cabeceras de la tabla de actividad y días del gráfico.
+- **Display Medium** (Schibsted 600, 45sp/52sp): cuentas atrás (bloqueo en espera y emergencia).
+- **Headline Large** (Schibsted 600, 32sp/40sp): el titular de la pantalla de bloqueo ("Acerca tu tag", "Siguiente desbloqueo").
+- **Headline Medium** (Schibsted 600, 28sp/36sp): el título de cada pantalla.
+- **Headline Small** (Schibsted 600, 24sp/32sp): la cifra principal de Uso ("11 h 11 min").
+- **Title Medium** (Roboto 500, 16sp/24sp): nombres de tags, permisos y de la app bloqueada.
+- **Title Small** (Roboto 500, 14sp/20sp, tinta suave): títulos de sección dentro de una pantalla ("Por app", "Actividad").
+- **Body Large** (Roboto 400, 16sp/24sp): texto principal, filas de apps y valores.
+- **Body Medium** (Roboto 400, 14sp/20sp): explicaciones y etiquetas de cifras.
+- **Body Small** (Roboto 400, 12sp/16sp): el UID de la tag, "Bloqueada" y el contador del campo de texto.
+- **Label Large / Medium / Small** (Roboto 500, 14, 12 y 11sp): botones, barra de navegación, cabeceras de tabla y días del gráfico.
+
+### Named Rules
+**The Tabular Rule.** Toda cifra que cambia (tiempos, contadores, valores de Límites) usa números tabulares, para que no baile al actualizarse.
 
 ## Layout
 
 - Una columna a todo el ancho, sin rejilla.
-- **Márgenes:** 24dp en las pestañas Apps, Tags, Uso y en el onboarding; 16dp en Límites; 32dp en bloqueo y emergencia.
 - **Espaciado:** 16dp entre bloques (Tags, Uso, emergencia), 8dp en Límites y 24dp en el onboarding.
 - **Filas de apps:** 8dp arriba y abajo, icono de 40dp y 16dp entre icono y nombre.
-- **Bloqueo:** contenido centrado vertical y horizontalmente.
-- **Emergencia:** contenido arriba y centrado en horizontal.
-- La pantalla principal usa cuatro pestañas fijas (Apps, Tags, Límites, Uso) en una barra de pestañas superior de 48dp.
+- **Bloqueo y emergencia:** el contexto arriba, lo principal en el centro y las salidas abajo, en la zona del pulgar.
+- La pantalla principal usa una barra de navegación inferior con cuatro destinos (Apps, Tags, Límites, Uso). Cada destino tiene su título en Headline Medium arriba.
+- **Márgenes:** 24dp horizontales en todas las pantallas.
 
 ## Elevation & Depth
 
@@ -210,8 +243,8 @@ Plano. No hay sombras en ninguna pantalla. La separación se consigue con el sep
 
 ## Shapes
 
-- **Pastilla** (radio completo): botones e interruptores.
-- **Esquinas mínimas** (4dp): el campo de texto, las barras del gráfico y las barras de progreso.
+- **Pastilla** (radio completo): botones, botones de icono, interruptores, indicador de la barra de navegación, segmentos del medidor y barras de progreso.
+- **Esquinas mínimas** (4dp): el campo de texto y las barras del gráfico.
 - Los iconos de apps llegan del sistema con la forma que ponga cada launcher.
 
 ## Components
@@ -224,7 +257,7 @@ Estándar de Material 3, en forma de pastilla de 40dp de alto.
 - **De texto:** texto verde sin fondo. Para acciones terciarias: "Emergencia", "He perdido mis tags" y los botones − y + de Límites.
 
 ### Navigation
-Barra de pestañas superior (`PrimaryTabRow`), con cuatro pestañas de texto en verde. La activa lleva un indicador de 3dp del ancho del texto.
+Barra de navegación inferior de Material 3 (80dp, fondo contenedor) con cuatro destinos: Apps, Tags, Límites y Uso. Cada uno con icono de trazo propio (24dp, trazo 1.8) y nombre en Label Medium. El activo lleva una píldora de 64×32dp en contenedor salvia; el icono de Tags es el marco de escaneo de la marca.
 
 ### Switch
 El interruptor de Material 3, en las filas de la pestaña Apps. Apagado: fondo contenedor alto, borde contorno y círculo pequeño. Encendido: fondo verde y círculo en contraste, grande.
@@ -233,7 +266,18 @@ El interruptor de Material 3, en las filas de la pestaña Apps. Apagado: fondo c
 Campo de texto con borde de 56dp de alto, solo en la emergencia por texto. En rojo de error cuando lo escrito deja de coincidir, y con el contador "n / 200" debajo.
 
 ### Stepper (Límites)
-Fila con el nombre del ajuste a la izquierda y, a la derecha, el botón −, el valor y el botón +.
+Fila con el nombre del ajuste a la izquierda y, a la derecha, botones de icono − y + (48dp de zona táctil, iconos dibujados, nunca glifos de texto) alrededor del valor. El valor ocupa una columna fija de 64dp con cifras tabulares, para que los tres ajustes queden alineados.
+
+### Signature: pantalla de bloqueo
+De arriba abajo: la app bloqueada (icono de 32dp, nombre en Title Medium y "Bloqueada" en Body Small), el **marco de escaneo** del icono a 232dp en el centro y, abajo en la zona del pulgar, el medidor de usos y las salidas.
+- **Lista para escanear:** marco en verde con el círculo tachado del icono dentro (contorno suave) y "Acerca tu tag" en Headline Large.
+- **En espera:** marco en contorno suave, sin círculo, con la cuenta atrás en Display Medium dentro, y "Siguiente desbloqueo" debajo.
+- **Medidor de usos:** un segmento de 6dp por desbloqueo del límite diario (verde los usados, contenedor alto los libres) y el texto "n de m desbloqueos hoy", para no depender del color.
+- **Salidas:** "Ir al inicio" como botón con borde a todo el ancho (48dp) y "Emergencia" como botón de texto.
+La espera de emergencia reutiliza el marco en espera con su propia cuenta atrás.
+
+### Signature: emergencia por texto
+Se escribe bloque a bloque: "Bloque n de 40" en Label Medium, el bloque actual en Roboto Mono a 45sp (lo ya escrito en verde) y los dos siguientes debajo en tinta suave. El campo de texto y una barra de progreso quedan justo encima del teclado.
 
 ### Signature: gráfico de uso
 Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % del ancho de cada columna. Debajo, el día abreviado en Label Small. Va acompañado de una lista por app con barras de progreso lineales y de una tabla de actividad de tres columnas.
@@ -241,11 +285,11 @@ Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % d
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar los componentes de Material 3 y los roles de color de `StopWastingTheme` en lugar de valores sueltos.
+- **Do** usar los componentes de Material 3 y los roles de color del tema en lugar de valores sueltos.
 - **Do** comprobar cada pantalla en claro y en oscuro.
 - **Do** mantener las superficies planas, sin sombras (The Flat Threshold Rule).
 - **Do** un solo acento para todo lo que se puede pulsar (The One Accent Rule).
-- **Do** usar la escala de Material, con Headline Medium (28sp) para el título de cada pantalla.
+- **Do** usar la escala de Material, con Headline Medium (Schibsted Grotesk, 28sp) para el título de cada pantalla y Roboto para el resto.
 - **Do** espaciar en múltiplos de 8dp (8, 16, 24, 32).
 
 ### Don't:
@@ -253,3 +297,4 @@ Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % d
 - **Don't** escribir textos que sobreexplican: una frase corta que diga qué pasa y qué se puede hacer, nada de párrafos que repiten lo obvio.
 - **Don't** añadir sombras para separar contenido.
 - **Don't** fijar tamaños de letra a mano fuera de la escala de Material.
+- **Don't** usar Schibsted Grotesk en texto corrido, botones o etiquetas.
