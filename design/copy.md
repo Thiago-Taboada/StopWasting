@@ -166,3 +166,24 @@ La barra pasa a ser Apps · Tags · Uso · Ajustes: `nav_limits` se sustituye po
 | `permission_battery_description` | Recomendado: algunos teléfonos cierran el bloqueo para ahorrar batería. |
 | `apps_blocked_until_tomorrow` | Bloqueada hasta mañana |
 | `notice_one_minute` | Queda 1 minuto *(título de la notificación; el texto es el nombre de la app)* |
+
+## Uso (shape)
+
+Sustituye a `stats_week_total`, `stats_change_*`, `stats_activity`, `stats_this_week`, `stats_last_week`, `stats_blocked_attempts`, `stats_unlocks` y `stats_emergencies`.
+
+| Clave | Texto |
+|---|---|
+| `stats_period_week` / `_month` | Semana / Mes |
+| `stats_average` | Media al día en apps bloqueadas |
+| `stats_less` / `stats_more` / `stats_same` | %1$s menos que %2$s / %1$s más que %2$s / Igual que %2$s |
+| `stats_previous_week` / `_month` | la semana anterior / el mes anterior |
+| `stats_no_comparison` | La comparación llegará con la segunda semana. |
+| `stats_average_line` | media |
+| `stats_today` | Hoy |
+| `stats_resisted` | Resististe %1$d de %2$d veces *(plural)* |
+| `stats_resisted_previous` | %1$d de %2$d %3$s |
+| `stats_unlocked_tag` / `_both` | Las otras %1$d, con la tag. / Las otras %1$d: %2$d con la tag y %3$d por emergencia. *(singular: "La otra, con la tag.")* |
+| `stats_apps` | Por app, media al día |
+| `stats_hours` | Cuándo lo intentas |
+| `stats_hours_peak` | Sobre todo de %1$d a %2$d h |
+| `stats_hours_range` / `_count` | De %1$d a %2$d h / %1$d intentos *(plural)* |

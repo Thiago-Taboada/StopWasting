@@ -14,12 +14,14 @@ colors:
   lichen-outline: "#6F7E73"
   lichen-outline-soft: "#BFCCC2"
   dew-container: "#E9F1E9"
+  chart-rest: "#58946E"
   dew-container-highest: "#DDE7DE"
   error: "#BA1A1A"
   signal-green: "#4CD478"
   on-signal-green: "#00391B"
   canopy-surface: "#032311"
   canopy-container: "#0B301B"
+  chart-rest-dark: "#2F7A4A"
   canopy-container-highest: "#1C452D"
   mist-ink: "#DCEFE0"
   fern-ink: "#A9C3AF"
@@ -213,9 +215,9 @@ La escala es la de Material 3. La fuente de marca entra a través de los roles D
 
 ### Hierarchy
 - **Display Medium** (Schibsted 600, 45sp/52sp): cuentas atrás (bloqueo en espera y emergencia).
-- **Headline Large** (Schibsted 600, 32sp/40sp): el titular de la pantalla de bloqueo ("Acerca tu tag", "Siguiente desbloqueo").
+- **Headline Large** (Schibsted 600, 32sp/40sp): el titular de la pantalla de bloqueo ("Acerca tu tag", "Siguiente desbloqueo") y la media de Uso.
 - **Headline Medium** (Schibsted 600, 28sp/36sp): el título de cada pantalla.
-- **Headline Small** (Schibsted 600, 24sp/32sp): la cifra principal de Uso ("11 h 11 min").
+- **Headline Small** (Schibsted 600, 24sp/32sp): "Resististe 18 de 24 veces" y los títulos de los paneles.
 - **Title Medium** (Roboto 500, 16sp/24sp): nombres de tags, permisos y de la app bloqueada.
 - **Title Small** (Roboto 500, 14sp/20sp, tinta suave): títulos de sección dentro de una pantalla ("Por app", "Actividad").
 - **Body Large** (Roboto 400, 16sp/24sp): texto principal, filas de apps y valores.
@@ -318,8 +320,15 @@ Bienvenida, permisos, tag, apps y listo. Los tres pasos centrales llevan un indi
 ### Empty States
 Centrados, a 96dp del título: un motivo de la marca (el marco de escaneo apagado, o el icono de la sección en contorno), el estado en Title Medium, una frase en Body Medium y, si hay algo que hacer, un botón relleno. Ejemplos: "Sin tags" con "Emparejar tag", y "Aún no hay datos" sin acción.
 
-### Signature: gráfico de uso
-Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % del ancho de cada columna. Debajo, el día abreviado en Label Small. Va acompañado de una lista por app con barras de progreso lineales y de una tabla de actividad de tres columnas.
+### Signature: Uso
+La pantalla responde a cuatro preguntas, en este orden: ¿voy mejor?, ¿qué días?, ¿cuántas veces resistí?, ¿con qué app y a qué hora? El selector "Semana / Mes" (segmentos en pastilla, el elegido relleno en verde) cambia todo lo de abajo a la vez.
+- **Media al día:** la cifra en Headline Large y la diferencia con el periodo anterior escrita con palabras ("19 min menos que la semana anterior"). Nunca en rojo ni con iconos de premio.
+- **Barras por día:** 128dp de alto, 24dp de ancho como máximo, 4dp de radio arriba y base recta. Un solo tono: la barra elegida en el acento y el resto en un verde más apagado (`chart-rest`, contraste 3:1 con el fondo). La media es una línea discontinua en tinta suave con su nombre.
+- **Leer un valor:** al abrir está elegido hoy. Se toca, se desliza el dedo o se usan las flechas, y el día y su tiempo aparecen encima del gráfico. Para el lector de pantalla es un control deslizante que dice "Viernes: 2 h 24 min".
+- **"Resististe n de m veces":** Headline Small, una barra de 12dp en dos partes y debajo cómo fueron los desbloqueos.
+- **Por app:** icono, nombre, media al día, barra de 6dp proporcional a la primera y su diferencia.
+- **Cuándo lo intentas:** la franja con más intentos en una frase y 12 barras de 2 horas, con el mismo comportamiento.
+- **Primeros días:** sin selector, sin comparación y sin horas hasta que haya datos suficientes.
 
 ## Do's and Don'ts
 

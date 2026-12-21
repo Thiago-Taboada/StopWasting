@@ -22,6 +22,11 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [ ] **Métodos de emergencia configurables.** Quitar uno es inmediato; volver a ponerlo, al día siguiente. Siempre queda al menos uno en vigor. Con uno solo, el botón "Emergencia" del bloqueo lo abre directamente.
 - [ ] **La notificación deja de ser un permiso obligatorio.** Hoy el servicio no arranca sin ella. Es necesaria solo para el aviso de 1 minuto y para ver el bloqueo activo.
 
+- [ ] **Uso compara medias de días completos.** Hoy no cuenta en la media ni en la comparación, porque a mediodía siempre parecería que vas mejor. Semana: últimos 7 días contra los 7 anteriores. Mes: 30 contra 30. Si el periodo anterior no está entero, no se compara. Actualizar SPEC §6.
+- [ ] **Veces que resististe.** Intentos menos desbloqueos (con tag y de emergencia), nunca por debajo de cero.
+  - Abrir la misma app varias veces en menos de 5 minutos cuenta como un solo intento; hoy cada apertura suma uno. Se agrupa al calcular, sin cambiar lo que se guarda.
+- [ ] **Hora con más intentos.** Franjas de 2 horas, con la hora que ya se guarda en cada evento. Se muestra a partir de 10 intentos.
+
 ## Interfaz
 
 - [ ] Confirmación antes de iniciar las 24 horas de "He perdido mis tags"; hoy empiezan al primer toque.
@@ -39,3 +44,4 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [ ] Aviso 1 minuto antes de que acabe el desbloqueo, activado por defecto. No sale si el desbloqueo dura 1 minuto.
 - [ ] Fila "Batería sin restricciones": abre los ajustes de batería de Android, sin pedir ningún permiso nuevo.
 - [ ] Ajustes sin ninguna tag: el estado debe decir que falta emparejar una, porque no se bloquea nada. Sin dibujar todavía.
+- [ ] Pantalla Uso: selector semana y mes, barras que se eligen con el dedo, y el estado de los primeros días.

@@ -32,6 +32,7 @@
   --md-error: #BA1A1A;
   --md-surface-container: #E9F1E9;
   --md-on-secondary-container: #0C1F12;
+  --chart-rest: #58946E;
   --md-disabled-bg: rgba(20, 32, 25, 0.12);
   --md-disabled-fg: rgba(20, 32, 25, 0.38);
 
@@ -60,6 +61,7 @@
   --md-error: #FFB4AB;
   --md-surface-container: #0B301B;
   --md-on-secondary-container: #D1E8D3;
+  --chart-rest: #2F7A4A;
   --md-disabled-bg: rgba(220, 239, 224, 0.12);
   --md-disabled-fg: rgba(220, 239, 224, 0.38);
 }
@@ -102,7 +104,7 @@ body {
 }
 .nav-bar { height: 16px; flex: none; background: #000; display: flex; align-items: center; justify-content: center; }
 .nav-bar::after { content: ""; width: 108px; height: 4px; border-radius: 2px; background: #9E9E9E; }
-.content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.content { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; }
 
 /* Tipos de texto */
 .headline-large { font: var(--display-weight) calc(32px * var(--fs-l))/calc(40px * var(--fs-l)) var(--font-display); letter-spacing: -0.01em; }
@@ -270,6 +272,38 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
 .back-btn { margin: -8px 0 4px -12px; color: var(--md-on-surface); }
 .back-btn svg { stroke-linejoin: round; }
 .granted { color: var(--md-primary); }
+
+/* Uso: un solo tono; la barra elegida (hoy al abrir) usa el acento y el resto un verde más apagado */
+.usage { padding: 24px 24px 16px; gap: 28px; }
+.usage > * { flex: none; }
+.usage-head { flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.segmented { display: flex; padding: 4px; border-radius: 999px; background: var(--md-surface-container-highest); }
+.segmented button { min-height: 40px; padding: 4px 16px; border: none; border-radius: 999px; background: transparent; color: var(--md-on-surface-variant); font: 500 calc(14px * var(--fs))/calc(20px * var(--fs)) var(--font); letter-spacing: 0.1px; cursor: pointer; }
+.segmented button[aria-checked="true"] { background: var(--md-primary); color: var(--md-on-primary); }
+.segmented button:focus-visible, .plot:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+.plot .avg.high span { bottom: auto; top: 4px; } /* línea muy arriba: el nombre va debajo */
+.usage-block { gap: 12px; }
+.usage-lead { gap: 2px; }
+.plot { position: relative; display: flex; align-items: flex-end; height: 128px; border-bottom: 1px solid var(--md-outline-variant); cursor: pointer; touch-action: pan-y; }
+.plot.short { height: 72px; }
+.plot .slot { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.plot .bar { width: calc(100% - 2px); max-width: 24px; border-radius: 4px 4px 0 0; background: var(--chart-rest); }
+.plot .bar.thin { border-radius: 2px 2px 0 0; }
+.plot .on .bar { background: var(--md-primary); }
+.plot .avg { position: absolute; left: 0; right: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--md-on-surface-variant) 0 6px, transparent 6px 10px); pointer-events: none; }
+.plot .avg span { position: absolute; right: 0; bottom: 3px; padding: 0 2px; background: var(--md-surface); color: var(--md-on-surface-variant); }
+.axis { display: flex; margin-top: 4px; color: var(--md-on-surface-variant); }
+.axis span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
+.axis .on { color: var(--md-on-surface); font-weight: 700; }
+.axis.ends { justify-content: space-between; } .axis.ends span { flex: none; }
+.readout { justify-content: space-between; flex-wrap: wrap; gap: 0 12px; }
+.share { display: flex; gap: 2px; height: 12px; }
+.share i { border-radius: 4px; background: var(--md-surface-container-highest); }
+.share i:first-child { background: var(--md-primary); }
+.app-use { gap: 16px; align-items: center; }
+.app-use .track { height: 6px; margin: 6px 0 4px; }
+.app-use .track i { display: block; height: 100%; min-width: 6px; border-radius: 4px; background: var(--md-primary); }
+.app-use .top { flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
 
 .col { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
@@ -923,42 +957,30 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
 
   <!-- 5. Pestaña Uso -->
   <div>
-    <p class="frame-label">Uso</p>
+    <p class="frame-label">Uso · semana</p>
     <section class="phone" id="stats">
       <div class="status-bar">13:16</div>
-      <div class="content col" style="padding: 24px; gap: 16px;">
-        <h1 class="headline-medium">Uso</h1>
-        <div class="col" style="gap: 2px;">
-          <p class="body-medium muted">Apps bloqueadas · últimos 7 días</p>
-          <p class="headline-small num">11 h 11 min</p>
-        </div>
-        <div class="col" aria-label="mar: 2 h 39 min, mié: 1 h 13 min, …">
-          <div class="row" style="height: 120px; align-items: flex-end;">
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 100%; background: var(--md-primary); border-radius: 4px;"></i></div>
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 46%; background: var(--md-primary); border-radius: 4px;"></i></div>
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 34%; background: var(--md-primary); border-radius: 4px;"></i></div>
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 80%; background: var(--md-primary); border-radius: 4px;"></i></div>
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 41%; background: var(--md-primary); border-radius: 4px;"></i></div>
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 64%; background: var(--md-primary); border-radius: 4px;"></i></div>
-            <div class="grow row" style="height: 100%; align-items: flex-end; justify-content: center;"><i style="width: 60%; height: 7%; background: var(--md-primary); border-radius: 4px;"></i></div>
-          </div>
-          <div class="row label-small">
-            <span class="grow" style="text-align: center;">mar</span><span class="grow" style="text-align: center;">mié</span><span class="grow" style="text-align: center;">jue</span><span class="grow" style="text-align: center;">vie</span><span class="grow" style="text-align: center;">sáb</span><span class="grow" style="text-align: center;">dom</span><span class="grow" style="text-align: center;">lun</span>
-          </div>
-        </div>
-        <h2 class="title-small muted section-title">Por app</h2>
-        <div class="col">
-          <div class="row body-large"><span class="grow">Instagram</span><span class="num">11 h 11 min</span></div>
-          <div class="progress"><i style="width: 100%;"></i></div>
-        </div>
-        <h2 class="title-small muted section-title">Actividad</h2>
-        <div class="col body-large" style="gap: 4px;">
-          <div class="row label-medium"><span style="flex: 2;"></span><span class="grow" style="text-align: right;">7 días</span><span class="grow" style="text-align: right;">7 anteriores</span></div>
-          <div class="row"><span style="flex: 2;">Intentos bloqueados</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
-          <div class="row"><span style="flex: 2;">Desbloqueos</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
-          <div class="row"><span style="flex: 2;">Emergencias</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
-        </div>
-      </div>
+      <div class="content col usage" data-usage="week"></div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></span><span class="nav-label">Ajustes</span></a></nav>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Uso · mes</p>
+    <section class="phone" id="stats-month">
+      <div class="status-bar">13:16</div>
+      <div class="content col usage" data-usage="month"></div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></span><span class="nav-label">Ajustes</span></a></nav>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Uso · primeros días</p>
+    <section class="phone" id="stats-early">
+      <div class="status-bar">13:16</div>
+      <div class="content col usage" data-usage="early"></div>
       <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="nav-label">Apps</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-label">Tags</span></a><a href="#" class="nav-item on" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span><span class="nav-label">Uso</span></a><a href="#" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></span><span class="nav-label">Ajustes</span></a></nav>
       <div class="nav-bar"></div>
     </section>
@@ -1561,6 +1583,85 @@ const paint = () => {
 };
 methods.forEach(m => m.sw.addEventListener('click', () => { m.want = !m.want; if (!m.want) m.now = false; paint(); }));
 st.querySelectorAll('.content .set-row > .switch').forEach(b => b.addEventListener('click', () => setSwitch(b, !b.classList.contains('on'))));
+
+// ===== Uso (datos de ejemplo) =====
+const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const TODAY = new Date(2026, 11, 21), APPS = [['Instagram', 'I', '#C2185B'], ['TikTok', 'T', '#111111'], ['Prime Video', 'P', '#0F79AF']];
+const week = [181, 83, 61, 144, 74, 115, 13]; // minutos por día; el último es hoy
+const month = [142, 168, 95, 120, 203, 188, 110, 97, 134, 151, 126, 176, 214, 139, 88, 119, 145, 160, 131, 197, 172, 104, 113, ...week];
+const USAGE = {
+  week: { mins: week, prev: 129, prevName: 'la semana anterior', apps: [[66, 87], [34, 26], [10, 16]], tries: 24, tag: 5, emergency: 1, before: '14 de 25 la semana anterior', hours: [1, 0, 0, 0, 1, 1, 2, 3, 2, 2, 4, 8] },
+  month: { mins: month, prev: 118, prevName: 'el mes anterior', apps: [[82, 74], [39, 30], [15, 14]], tries: 98, tag: 24, emergency: 3, before: '58 de 90 el mes anterior', hours: [5, 1, 0, 1, 4, 5, 8, 10, 9, 11, 17, 27] },
+  early: { mins: [118, 92, 13], prev: null, apps: [[70, null], [35, null]], tries: 6, tag: 2, emergency: 0, hours: null },
+};
+const fmt = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const diff = (now, before, name) => { const d = now - before, t = name ? ` que ${name}` : ''; return d === 0 ? `Igual${t}` : `${fmt(Math.abs(d))} ${d > 0 ? 'más' : 'menos'}${t}`; };
+const dayName = (i, n) => { const d = new Date(TODAY); d.setDate(d.getDate() - (n - 1 - i)); return i === n - 1 ? 'Hoy' : n - 1 - i < 7 ? DAYS[d.getDay()].replace(/^./, c => c.toUpperCase()) : `${d.getDate()} ${d.toLocaleDateString('es', { month: 'short' })}`; };
+
+// Barras que se eligen tocando, deslizando el dedo o con las flechas. El valor se lee encima, nunca solo en el gráfico.
+function bars({ values, start, label, name, value, axis, avg, short }) {
+  const max = Math.max(...values), plot = el('div', 'plot' + (short ? ' short' : '')), out = el('div', 'row readout');
+  const slots = values.map(v => { const b = el('i', 'bar' + (values.length > 12 ? ' thin' : '')); b.style.height = v ? `max(3px, ${v / max * 100}%)` : '0'; const sl = el('span', 'slot', b); plot.append(sl); return sl; });
+  if (avg) { const l = el('span', avg / max > 0.7 ? 'avg high' : 'avg', el('span', 'label-small', 'media')); l.style.bottom = `${avg / max * 100}%`; plot.append(l); }
+  let cur;
+  const pick = i => {
+    cur = Math.max(0, Math.min(values.length - 1, i));
+    slots.forEach((x, k) => x.classList.toggle('on', k === cur));
+    axis.items?.forEach((x, k) => x.classList.toggle('on', k === cur));
+    out.replaceChildren(el('span', 'body-medium muted', name(cur)), el('span', 'title-medium num', value(values[cur])));
+    plot.setAttribute('aria-valuenow', cur); plot.setAttribute('aria-valuetext', `${name(cur)}: ${value(values[cur])}`);
+  };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': values.length - 1 }).forEach(([k, v]) => plot.setAttribute(k, v));
+  const at = e => { const r = plot.getBoundingClientRect(); pick(Math.floor((e.clientX - r.left) / r.width * values.length)); };
+  plot.addEventListener('pointerdown', at);
+  plot.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) at(e); });
+  plot.addEventListener('keydown', e => { const n = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: values.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); pick(n); } });
+  pick(start);
+  return el('div', 'col', out, plot, axis.node);
+}
+
+function usage(root, key) {
+  const u = USAGE[key], n = u.mins.length, full = u.mins.slice(0, -1), avg = Math.round(full.reduce((a, b) => a + b) / full.length); // hoy no cuenta en la media: aún no ha terminado
+  const head = el('div', 'row usage-head', el('h1', 'headline-medium', 'Uso')), seg = el('div', 'segmented');
+  seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Periodo');
+  [['week', 'Semana'], ['month', 'Mes']].forEach(([k, t]) => {
+    const b = el('button', '', t), on = key === k;
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', on);
+    b.onclick = () => { usage(root, k); root.querySelector('[aria-checked="true"]').focus(); };
+    seg.append(b);
+  });
+  if (key !== 'early') head.append(seg);
+
+  const lead = el('div', 'col usage-lead', el('p', 'body-medium muted', 'Media al día en apps bloqueadas'), el('p', 'headline-large num', fmt(avg)),
+    el('p', 'body-medium', u.prev ? diff(avg, u.prev, u.prevName) : 'La comparación llegará con la segunda semana.'));
+  let axis;
+  if (n <= 7) { const items = u.mins.map((_, i) => { const d = new Date(TODAY); d.setDate(d.getDate() - (n - 1 - i)); return el('span', '', DAYS[d.getDay()].slice(0, 3)); }); axis = { items, node: el('div', 'axis label-small', ...items) }; }
+  else axis = { node: el('div', 'axis ends label-small', el('span', '', dayName(0, n)), el('span', '', 'Hoy')) };
+  const chart = bars({ values: u.mins, start: n - 1, label: 'Tiempo por día', name: i => dayName(i, n), value: fmt, axis, avg });
+
+  const used = u.tag + u.emergency, kept = u.tries - used, share = el('div', 'share', el('i'), el('i'));
+  share.children[0].style.flex = kept; share.children[1].style.flex = used; share.setAttribute('aria-hidden', 'true');
+  const resist = el('div', 'col usage-block', el('div', 'col usage-lead', el('h2', 'headline-small num', `Resististe ${kept} de ${u.tries} veces`), ...(u.before ? [el('p', 'body-medium muted num', u.before)] : [])), share,
+    el('p', 'body-medium muted num', u.emergency ? `Las otras ${used}: ${u.tag} con la tag y ${u.emergency} por emergencia.` : `Las otras ${used}, con la tag.`));
+
+  const top = Math.max(...u.apps.map(a => a[0]));
+  const apps = el('div', 'col', ...u.apps.map(([m, before], i) => {
+    const [name, letter, color] = APPS[i], icon = el('span', 'app-icon', letter), fill = el('i'); icon.style.background = color; fill.style.width = `${m / top * 100}%`;
+    const body = el('span', 'col grow', el('span', 'row top', el('span', 'body-large', name), el('span', 'body-large num', fmt(m))), el('span', 'track', fill), ...(before === null ? [] : [el('span', 'body-small muted num', diff(m, before))]));
+    return el('div', 'row app-use', icon, body);
+  }));
+  apps.style.gap = '16px';
+  const blocks = [head, lead, chart, resist, el('div', 'col usage-block', el('h2', 'title-small muted', 'Por app, media al día'), apps)];
+
+  if (u.hours) {
+    const peak = u.hours.indexOf(Math.max(...u.hours)), hh = i => `${i * 2} a ${i * 2 + 2} h`;
+    blocks.push(el('div', 'col usage-block', el('div', 'col usage-lead', el('h2', 'title-small muted', 'Cuándo lo intentas'), el('p', 'title-medium num', `Sobre todo de ${hh(peak)}`)),
+      bars({ values: u.hours, start: peak, short: true, label: 'Intentos por hora', name: i => `De ${hh(i)}`, value: v => v === 1 ? '1 intento' : `${v} intentos`, axis: { node: el('div', 'axis ends label-small num', ...['0 h', '6 h', '12 h', '18 h', '24 h'].map(t => el('span', '', t))) } })));
+  }
+  root.replaceChildren(...blocks);
+}
+document.querySelectorAll('[data-usage]').forEach(r => usage(r, r.dataset.usage));
 </script>
 </body>
 </html>
