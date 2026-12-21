@@ -274,10 +274,17 @@ De arriba abajo: la app bloqueada (icono de 32dp, nombre en Title Medium y "Bloq
 - **En espera:** marco en contorno suave, sin círculo, con la cuenta atrás en Display Medium dentro, y "Siguiente desbloqueo" debajo.
 - **Medidor de usos:** un segmento de 6dp por desbloqueo del límite diario (verde los usados, contenedor alto los libres) y el texto "n de m desbloqueos hoy", para no depender del color.
 - **Salidas:** "Ir al inicio" como botón con borde a todo el ancho (48dp) y "Emergencia" como botón de texto.
+- **Sin desbloqueos:** marco y círculo tachado apagados, "Sin desbloqueos hoy" y "Vuelven mañana.", el medidor lleno y, si la emergencia ya se usó, su botón desactivado como "Emergencia usada hoy".
 La espera de emergencia reutiliza el marco en espera con su propia cuenta atrás.
 
 ### Signature: emergencia por texto
 Se escribe bloque a bloque: "Bloque n de 40" en Label Medium, el bloque actual en Roboto Mono a 45sp (lo ya escrito en verde) y los dos siguientes debajo en tinta suave. El campo de texto y una barra de progreso quedan justo encima del teclado.
+
+### Primer uso
+Bienvenida, permisos, tag, apps y listo. Los tres pasos centrales llevan un indicador de 3 segmentos (el mismo que el medidor de usos) con "Paso n de 3". Cada pantalla tiene una sola acción principal a todo el ancho, abajo. La bienvenida y la pantalla final reutilizan el marco de escaneo; el paso de la tag muestra una tag dibujada dentro del marco. El paso de la tag se puede saltar ("Ahora no"); los permisos no.
+
+### Empty States
+Centrados, a 96dp del título: un motivo de la marca (el marco de escaneo apagado, o el icono de la sección en contorno), el estado en Title Medium, una frase en Body Medium y, si hay algo que hacer, un botón relleno. Ejemplos: "Sin tags" con "Emparejar tag", y "Aún no hay datos" sin acción.
 
 ### Signature: gráfico de uso
 Siete barras verticales verdes de 120dp de alto, con esquinas de 4dp y un 60 % del ancho de cada columna. Debajo, el día abreviado en Label Small. Va acompañado de una lista por app con barras de progreso lineales y de una tabla de actividad de tres columnas.

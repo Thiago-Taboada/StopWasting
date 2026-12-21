@@ -215,6 +215,17 @@ p { text-wrap: pretty; }
 .btn:focus-visible, .icon-btn:focus-visible, .nav-item:focus-visible, .switch:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
 .btn.disabled { cursor: default; }
 
+/* Primer uso y pantallas vacías */
+.steps { display: flex; flex-direction: column; gap: 8px; }
+.steps .uses-meter { width: 96px; }
+.tag-glyph circle { fill: none; stroke: var(--md-primary); stroke-width: 1.6; }
+.tag-glyph .dot { fill: var(--md-primary); stroke: none; }
+.empty { align-items: center; text-align: center; gap: 12px; margin-top: 96px; padding: 0 16px; }
+.empty .scan-frame { width: 120px; }
+.empty-icon { width: 48px; height: 48px; fill: none; stroke: var(--md-outline); stroke-width: 1.6; stroke-linecap: round; }
+.scan-frame .ring.ring-dim { fill: var(--md-outline-variant); }
+.btn.disabled-text { color: var(--md-disabled-fg); background: transparent; cursor: default; }
+
 .col { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
 .grow { flex: 1; }
@@ -230,34 +241,144 @@ p { text-wrap: pretty; }
 ">Tema: claro</button>
 <div class="gallery">
 
-  <!-- 1. Onboarding (sin captura: hecho a partir del código) -->
+  <!-- 0. Primer uso (onboard): bienvenida → permisos → tag → apps → listo -->
   <div>
-    <p class="frame-label">Onboarding (desde el código)</p>
+    <p class="frame-label">Primer uso · bienvenida</p>
+    <section class="phone" id="welcome">
+      <div class="status-bar">13:14</div>
+      <div class="content col block-screen">
+        <div class="col block-hero">
+          <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <path class="ring" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/>
+              <path class="ring" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/>
+            </svg>
+          <div class="col" style="gap: 12px; text-align: center;">
+            <h1 class="headline-large">Tu tag es la llave</h1>
+            <p class="body-large muted">Las apps que elijas solo se abren escaneando una tag NFC. Si la dejas lejos, tendrás que levantarte a por ella.</p>
+          </div>
+        </div>
+        <div class="col block-foot">
+          <p class="body-small muted">Configurarlo lleva unos 2 minutos.</p>
+          <button class="btn block-wide">Empezar</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Primer uso · permisos</p>
     <section class="phone" id="onboarding">
       <div class="status-bar">13:15</div>
-      <div class="content col" style="padding: 24px; gap: 24px;">
-        <h1 class="headline-medium">Permisos necesarios</h1>
-        <p class="body-large">StopWasting necesita estos permisos para bloquear apps. Ningún dato sale de tu teléfono.</p>
+      <div class="content col" style="padding: 24px 24px 16px; gap: 24px;">
+        <div class="steps"><div class="uses-meter"><i class="on"></i><i class=""></i><i class=""></i></div><p class="label-medium muted">Paso 1 de 3</p></div>
+        <h1 class="headline-medium" style="margin-top: -8px;">Permisos necesarios</h1>
+        <p class="body-large">Solo sirven para bloquear apps. Ningún dato sale de tu teléfono.</p>
         <div class="row">
           <div class="col grow" style="padding-right: 16px;">
             <p class="title-medium">Acceso de uso</p>
-            <p class="body-medium">Permite saber qué app tienes abierta para bloquearla. También se usa para tus estadísticas.</p>
+            <p class="body-medium">Para saber qué app tienes abierta y para tus estadísticas.</p>
           </div>
           <span class="body-large" style="color: var(--md-primary);">Concedido</span>
         </div>
         <div class="row">
           <div class="col grow" style="padding-right: 16px;">
             <p class="title-medium">Mostrar sobre otras apps</p>
-            <p class="body-medium">Permite mostrar la pantalla de bloqueo encima de una app bloqueada.</p>
+            <p class="body-medium">Para mostrar la pantalla de bloqueo encima de la app.</p>
           </div>
           <button class="btn">Conceder</button>
         </div>
         <div class="row">
           <div class="col grow" style="padding-right: 16px;">
             <p class="title-medium">Notificaciones</p>
-            <p class="body-medium">Android exige una notificación permanente para mantener activo el bloqueo.</p>
+            <p class="body-medium">Android la exige para que el bloqueo siga activo.</p>
           </div>
           <button class="btn">Conceder</button>
+        </div>
+        <div class="grow"></div>
+        <button class="btn block-wide disabled">Continuar</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Primer uso · tag</p>
+    <section class="phone" id="first-tag">
+      <div class="status-bar">13:16</div>
+      <div class="content col block-screen">
+        <div class="steps"><div class="uses-meter"><i class="on"></i><i class="on"></i><i class=""></i></div><p class="label-medium muted">Paso 2 de 3</p></div>
+        <h1 class="headline-medium" style="margin-top: 16px;">Empareja tu tag</h1>
+        <div class="col block-hero">
+          <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <g class="tag-glyph"><circle cx="54" cy="54" r="11"/><circle cx="54" cy="54" r="6.5"/><circle cx="54" cy="54" r="2" class="dot"/></g>
+            </svg>
+          <p class="body-large">Acércala a la parte trasera del teléfono.</p>
+        </div>
+        <div class="col block-foot">
+          <p class="body-small muted">Más adelante podrás añadir una de repuesto.</p>
+          <button class="btn text">Ahora no</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Primer uso · apps</p>
+    <section class="phone" id="first-apps">
+      <div class="status-bar">13:17</div>
+      <div class="content col block-screen" style="padding-bottom: 16px;">
+        <div class="steps"><div class="uses-meter"><i class="on"></i><i class="on"></i><i class="on"></i></div><p class="label-medium muted">Paso 3 de 3</p></div>
+        <h1 class="headline-medium" style="margin-top: 16px;">Elige qué bloquear</h1>
+        <div class="col grow" style="margin-top: 8px; overflow: hidden;">
+          <div class="row" style="padding: 8px 0;"><span class="app-icon" style="background:#C2185B;">I</span><span class="body-large grow" style="padding: 0 16px;">Instagram</span><span class="switch on"></span></div>
+          <div class="row" style="padding: 8px 0;"><span class="app-icon" style="background:#111111;">T</span><span class="body-large grow" style="padding: 0 16px;">TikTok</span><span class="switch on"></span></div>
+          <div class="row" style="padding: 8px 0;"><span class="app-icon" style="background:#1E88E5;">f</span><span class="body-large grow" style="padding: 0 16px;">Facebook</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 0;"><span class="app-icon" style="background:#E53935;">Y</span><span class="body-large grow" style="padding: 0 16px;">YouTube</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 0;"><span class="app-icon" style="background:#2E7D32;">W</span><span class="body-large grow" style="padding: 0 16px;">WhatsApp</span><span class="switch"></span></div>
+          <div class="row" style="padding: 8px 0;"><span class="app-icon" style="background:#000000;">X</span><span class="body-large grow" style="padding: 0 16px;">X</span><span class="switch"></span></div>
+        </div>
+        <button class="btn block-wide">Bloquear 2 apps</button>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Primer uso · listo</p>
+    <section class="phone" id="first-done">
+      <div class="status-bar">13:18</div>
+      <div class="content col block-screen">
+        <div class="col block-hero">
+          <svg class="scan-frame ready" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <g class="tag-glyph"><circle cx="54" cy="54" r="11"/><circle cx="54" cy="54" r="6.5"/><circle cx="54" cy="54" r="2" class="dot"/></g>
+            </svg>
+          <div class="col" style="gap: 12px; text-align: center;">
+            <h1 class="headline-large">Guarda la tag lejos</h1>
+            <p class="body-large muted">En otra habitación. Cuando abras una app bloqueada, te la pedirá.</p>
+          </div>
+        </div>
+        <div class="col block-foot">
+          <button class="btn block-wide">Hecho</button>
         </div>
       </div>
       <div class="nav-bar"></div>
@@ -270,7 +391,7 @@ p { text-wrap: pretty; }
     <section class="phone" id="apps">
       <div class="status-bar">13:16</div>
       <div class="content col">
-        <h1 class="headline-medium" style="padding: 24px;">Apps bloqueadas</h1>
+        <h1 class="headline-medium" style="padding: 24px;">Apps</h1>
         <div class="col">
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#F2C200;color:#1D1B20;">99</span><span class="body-large grow" style="padding: 0 16px;">99</span><span class="switch"></span></div>
           <div class="row" style="padding: 8px 24px;"><span class="app-icon" style="background:#B0287A;">A</span><span class="body-large grow" style="padding: 0 16px;">Afya</span><span class="switch"></span></div>
@@ -296,13 +417,13 @@ p { text-wrap: pretty; }
     <section class="phone" id="tags">
       <div class="status-bar">13:16</div>
       <div class="content col" style="padding: 24px; gap: 16px; align-items: flex-start;">
-        <h1 class="headline-medium">Tags NFC</h1>
+        <h1 class="headline-medium">Tags</h1>
         <div class="row" style="width: 100%;">
           <div class="col grow">
             <p class="title-medium">Tag principal</p>
-            <p class="body-small">04343371CF2A81</p>
+            <p class="body-small muted">ID 04343371CF2A81</p>
           </div>
-          <button class="btn outlined">Eliminar</button>
+          <button class="btn outlined" aria-label="Eliminar tag principal">Eliminar</button>
         </div>
         <button class="btn">Añadir tag</button>
         <button class="btn text text-flush">He perdido mis tags</button>
@@ -320,7 +441,7 @@ p { text-wrap: pretty; }
       <div class="content col" style="padding: 24px; gap: 8px; align-items: flex-start;">
         <h1 class="headline-medium" style="margin-bottom: 8px;">Límites</h1>
         <div class="row" style="width: 100%;">
-          <span class="body-large grow">Duración del desbloqueo</span>
+          <span class="col grow"><span class="body-large">Duración del desbloqueo</span><span class="body-small muted num">Hoy: 5 min</span></span>
           <button class="icon-btn" aria-label="Reducir duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">10 min</span><button class="icon-btn" aria-label="Aumentar duración del desbloqueo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
         </div>
         <div class="row" style="width: 100%;">
@@ -331,8 +452,7 @@ p { text-wrap: pretty; }
           <span class="body-large grow">Desbloqueos al día</span>
           <button class="icon-btn" aria-label="Reducir desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="body-large num stepper-value">6</span><button class="icon-btn" aria-label="Aumentar desbloqueos al día"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
         </div>
-        <p class="body-medium">Los cambios que endurecen los límites se aplican enseguida. Los que los relajan, a partir de mañana.</p>
-        <p class="body-medium">Desde mañana: desbloqueo de 10 min, espera de 30 min y límite diario de 6.</p>
+        <p class="body-medium muted" style="margin-top: 8px;">Endurecer se aplica ya; relajar, mañana.</p>
         <button class="btn disabled">Guardar</button>
       </div>
       <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
@@ -346,7 +466,7 @@ p { text-wrap: pretty; }
     <section class="phone" id="stats">
       <div class="status-bar">13:16</div>
       <div class="content col" style="padding: 24px; gap: 16px;">
-        <h1 class="headline-medium">Estadísticas</h1>
+        <h1 class="headline-medium">Uso</h1>
         <div class="col" style="gap: 2px;">
           <p class="body-medium muted">Apps bloqueadas · últimos 7 días</p>
           <p class="headline-small num">11 h 11 min</p>
@@ -374,8 +494,52 @@ p { text-wrap: pretty; }
         <div class="col body-large" style="gap: 4px;">
           <div class="row label-medium"><span style="flex: 2;"></span><span class="grow" style="text-align: right;">7 días</span><span class="grow" style="text-align: right;">7 anteriores</span></div>
           <div class="row"><span style="flex: 2;">Intentos bloqueados</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
-          <div class="row"><span style="flex: 2;">Desbloqueos con tag</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
+          <div class="row"><span style="flex: 2;">Desbloqueos</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
           <div class="row"><span style="flex: 2;">Emergencias</span><span class="grow" style="text-align: right;">0</span><span class="grow" style="text-align: right;">0</span></div>
+        </div>
+      </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- 5b. Pantallas vacías -->
+  <div>
+    <p class="frame-label">Tags · sin tags</p>
+    <section class="phone" id="tags-empty">
+      <div class="status-bar">13:16</div>
+      <div class="content col" style="padding: 24px; gap: 16px;">
+        <h1 class="headline-medium">Tags</h1>
+        <div class="col empty">
+          <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true" style="width:120px">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              
+            </svg>
+          <p class="title-medium">Sin tags</p>
+          <p class="body-medium muted">Sin una tag emparejada no puedes desbloquear tus apps.</p>
+          <button class="btn">Emparejar tag</button>
+        </div>
+      </div>
+      <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Uso · sin datos</p>
+    <section class="phone" id="stats-empty">
+      <div class="status-bar">13:16</div>
+      <div class="content col" style="padding: 24px; gap: 16px;">
+        <h1 class="headline-medium">Uso</h1>
+        <div class="col empty">
+          <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>
+          <p class="title-medium">Aún no hay datos</p>
+          <p class="body-medium muted">Aparecerán cuando uses tus apps bloqueadas.</p>
         </div>
       </div>
       <nav class="navbar" aria-label="Secciones"><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Apps</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Tags</a><a href="#" class="nav-item"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>Límites</a><a href="#" class="nav-item on" aria-current="page"><span class="nav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></span>Uso</a></nav>
@@ -462,6 +626,48 @@ p { text-wrap: pretty; }
     </section>
   </div>
 
+  <!-- 6c. Bloqueo sin desbloqueos -->
+  <div>
+    <p class="frame-label">Bloqueo · sin desbloqueos</p>
+    <section class="phone" id="block-limit">
+      <div class="status-bar">21:05</div>
+      <div class="content col block-screen">
+        <header class="row block-app">
+          <span class="app-icon" style="background:#C2185B; width:32px; height:32px; border-radius:10px; font-size:14px;">I</span>
+          <span class="col">
+            <span class="title-medium">Instagram</span>
+            <span class="body-small muted">Bloqueada</span>
+          </span>
+        </header>
+        <div class="col block-hero">
+          <svg class="scan-frame waiting" viewBox="30 31.5 48 45" aria-hidden="true">
+              <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+              </g>
+              <path class="ring ring-dim" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/>
+              <path class="ring ring-dim" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/>
+            </svg>
+          <div class="col" style="gap: 8px;">
+            <h1 class="headline-large">Sin desbloqueos hoy</h1>
+            <p class="body-large muted">Vuelven mañana.</p>
+          </div>
+        </div>
+        <div class="col block-foot">
+          <div class="uses" aria-label="6 de 6 desbloqueos usados hoy">
+            <div class="uses-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <p class="label-large num">6 de 6 desbloqueos hoy</p>
+          </div>
+          <button class="btn outlined block-wide">Ir al inicio</button>
+          <button class="btn text disabled-text" disabled>Emergencia usada hoy</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
   <!-- 7. Emergencia: elegir -->
   <div>
     <p class="frame-label">Emergencia · elegir</p>
@@ -469,7 +675,7 @@ p { text-wrap: pretty; }
       <div class="status-bar">13:17</div>
       <div class="content col emergency-screen">
         <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="body-large muted">Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal.</p>
+        <p class="body-large muted">5 minutos de uso, una vez al día. No gasta desbloqueos y después empieza la espera.</p>
         <div class="grow"></div>
         <div class="col block-foot">
           <button class="btn block-wide">Esperar 15 minutos</button>
@@ -500,7 +706,7 @@ p { text-wrap: pretty; }
             </svg>
             <p class="display-medium countdown num">14<span class="colon">:</span>59</p>
           </div>
-          <p class="body-large muted" style="text-align: center;">Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar.</p>
+          <p class="body-large muted" style="text-align: center;">Si sales o apagas la pantalla, vuelve a empezar.</p>
         </div>
         <div class="col block-foot">
           <button class="btn outlined block-wide">Volver</button>
@@ -517,7 +723,7 @@ p { text-wrap: pretty; }
       <div class="status-bar">13:21</div>
       <div class="content col emergency-screen">
         <h1 class="headline-medium">Desbloqueo de emergencia</h1>
-        <p class="body-medium muted">Escribe este texto. Los espacios no cuentan y no se puede pegar.</p>
+        <p class="body-medium muted">Escribe cada bloque. No se puede pegar.</p>
         <div class="col chunk">
           <p class="label-medium muted">Bloque 9 de 40</p>
           <p class="chunk-current" aria-label="Bloque actual: E F U Z K"><span class="done">EF</span>UZK</p>
