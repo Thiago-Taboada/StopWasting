@@ -32,7 +32,11 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - Al emparejar una tag se guarda su **UID**. Solo se aceptan tags emparejadas.
 - La primera tag se empareja sin más. Para **añadir o eliminar** tags cuando ya hay alguna emparejada, primero hay que escanear una tag emparejada (evita emparejar una tarjeta cualquiera para hacer trampa).
 - **Tag perdida:** con la otra tag se puede eliminar la perdida y emparejar una nueva.
-- **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna.
+- **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna. Se inicia desde la pestaña "Tags".
+  - Escanear una tag emparejada (en esa pestaña o en la pantalla de bloqueo) la cancela.
+  - El bloqueo sigue activo durante la espera; queda la emergencia diaria.
+  - Al terminar, se olvidan las tags antiguas y se empareja una nueva como la primera vez.
+  - Se mide igual que el timer: con el reloj monotónico mientras no se reinicia el teléfono.
 
 ## 3. Timer
 
@@ -96,8 +100,8 @@ Filosofía: **fricción, no cárcel**. No se usa administrador de dispositivo.
 ## 8. Desbloqueo de emergencia
 
 - **Dos vías**, a elegir:
-  - Esperar **15 min** con la pantalla abierta (si sales, el contador se reinicia).
-  - Escribir un **texto largo aleatorio**, con el pegado desactivado.
+  - Esperar **15 min** con la pantalla abierta (si sales o la apagas, el contador se reinicia; la pantalla no se apaga sola mientras tanto).
+  - Escribir un **texto largo aleatorio**, con el pegado desactivado: 200 caracteres de mayúsculas y números, sin caracteres que se confundan (0/O, 1/I/L) y mostrados en grupos de 5. No cuentan los espacios ni las mayúsculas. Se rechaza cualquier cambio que añada más de un carácter a la vez.
 - Da **5 min** de uso.
 - Máximo **1 al día**, como uso **extra** que no consume los usos normales.
 - **Ignora el cooldown**; al terminar, empieza un cooldown normal.

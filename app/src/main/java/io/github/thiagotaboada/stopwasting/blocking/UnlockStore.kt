@@ -3,6 +3,7 @@ package io.github.thiagotaboada.stopwasting.blocking
 import android.content.Context
 import android.os.SystemClock
 import android.provider.Settings
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -32,16 +33,32 @@ class UnlockStore(private val context: Context) {
             val now = now(context)
             val config = ConfigRules.effective(TimerConfigStore.read(prefs), UnlockRules.today(state, now))
             val next = UnlockRules.start(state, config, now) ?: return@edit
-            val session = next.last!!
-            prefs[bootKey] = session.bootCount
-            prefs[startElapsedKey] = session.startElapsedMs
-            prefs[startWallKey] = session.startWallMs
-            prefs[durationKey] = session.durationMs
-            prefs[dayKey] = next.day
-            prefs[usesKey] = next.usesOnDay
+            write(prefs, next)
             started = true
         }
         return started
+    }
+
+    /** Starts the emergency unlock if it wasn't used today. Returns whether it started. */
+    suspend fun startEmergency(): Boolean {
+        var started = false
+        context.settings.edit { prefs ->
+            val next = UnlockRules.startEmergency(read(prefs), now(context)) ?: return@edit
+            write(prefs, next)
+            started = true
+        }
+        return started
+    }
+
+    private fun write(prefs: MutablePreferences, state: UnlockState) {
+        val session = state.last!!
+        prefs[bootKey] = session.bootCount
+        prefs[startElapsedKey] = session.startElapsedMs
+        prefs[startWallKey] = session.startWallMs
+        prefs[durationKey] = session.durationMs
+        prefs[dayKey] = state.day
+        prefs[usesKey] = state.usesOnDay
+        state.emergencyDay?.let { prefs[emergencyDayKey] = it }
     }
 
     companion object {
@@ -51,6 +68,7 @@ class UnlockStore(private val context: Context) {
         private val durationKey = longPreferencesKey("unlock_duration")
         private val dayKey = longPreferencesKey("uses_day")
         private val usesKey = intPreferencesKey("uses_count")
+        private val emergencyDayKey = longPreferencesKey("emergency_day")
 
         fun read(prefs: Preferences): UnlockState {
             val boot = prefs[bootKey]
@@ -62,7 +80,7 @@ class UnlockStore(private val context: Context) {
             } else {
                 null
             }
-            return UnlockState(last, prefs[dayKey] ?: 0, prefs[usesKey] ?: 0)
+            return UnlockState(last, prefs[dayKey] ?: 0, prefs[usesKey] ?: 0, prefs[emergencyDayKey])
         }
 
         fun bootCount(context: Context): Int =

@@ -1,5 +1,6 @@
 package io.github.thiagotaboada.stopwasting.nfc
 
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +10,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,9 +25,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.thiagotaboada.stopwasting.R
+import io.github.thiagotaboada.stopwasting.blocking.UnlockStore
+import io.github.thiagotaboada.stopwasting.rules.RecoveryRules
 import io.github.thiagotaboada.stopwasting.rules.TagError
 import io.github.thiagotaboada.stopwasting.rules.TagFlow
 import io.github.thiagotaboada.stopwasting.rules.TagRules
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
@@ -34,9 +40,22 @@ fun TagsScreen(modifier: Modifier = Modifier) {
     val paired by store.paired.collectAsState(initial = emptyList())
     var flow by remember { mutableStateOf<TagFlow>(TagFlow.Idle) }
     var error by remember { mutableStateOf<TagError?>(null) }
+    val recovery by store.recovery.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
 
-    NfcScanEffect(enabled = flow != TagFlow.Idle) { uid ->
+    // Ticks once a second while the recovery countdown is running.
+    var now by remember { mutableStateOf(UnlockStore.now(context)) }
+    LaunchedEffect(recovery) {
+        while (recovery != null) {
+            now = UnlockStore.now(context)
+            delay(1_000)
+        }
+    }
+
+    NfcScanEffect(enabled = flow != TagFlow.Idle || recovery != null) { uid ->
+        // A paired tag turned up, so it isn't lost.
+        if (recovery != null && uid in paired) scope.launch { store.cancelRecovery() }
+        if (flow == TagFlow.Idle) return@NfcScanEffect
         val result = TagRules.onScan(flow, uid, paired)
         flow = result.flow
         error = result.error
@@ -78,6 +97,27 @@ fun TagsScreen(modifier: Modifier = Modifier) {
         }
 
         error?.let { Text(stringResource(messageFor(it)), color = MaterialTheme.colorScheme.error) }
+
+        if (paired.isNotEmpty() && flow == TagFlow.Idle) {
+            val mark = recovery
+            when {
+                mark == null -> TextButton(onClick = { scope.launch { store.startRecovery() } }) {
+                    Text(stringResource(R.string.tags_recovery_start))
+                }
+                !RecoveryRules.isComplete(mark, now) -> Text(
+                    stringResource(
+                        R.string.tags_recovery_pending,
+                        DateUtils.formatElapsedTime((RecoveryRules.remainingMs(mark, now) + 999) / 1_000),
+                    )
+                )
+                else -> {
+                    Text(stringResource(R.string.tags_recovery_ready))
+                    Button(onClick = { scope.launch { store.finishRecovery() } }) {
+                        Text(stringResource(R.string.tags_recovery_finish))
+                    }
+                }
+            }
+        }
     }
 }
 

@@ -49,6 +49,10 @@
     <string name="tags_error_not_paired">Esa tag no está emparejada.</string>
     <string name="tags_error_already_paired">Esa tag ya está emparejada.</string>
     <string name="tags_error_limit">Ya tienes el máximo de 2 tags.</string>
+    <string name="tags_recovery_start">He perdido mis tags</string>
+    <string name="tags_recovery_pending">Podrás emparejar tags nuevas en %1$s. Si escaneas una de tus tags, se cancela. El bloqueo sigue activo mientras tanto.</string>
+    <string name="tags_recovery_ready">Ya puedes emparejar tags nuevas. Las antiguas se olvidarán.</string>
+    <string name="tags_recovery_finish">Emparejar tags nuevas</string>
 
     <!-- NFC -->
     <string name="nfc_disabled">El NFC está desactivado.</string>
@@ -63,6 +67,18 @@
     <string name="block_limit_reached">Has usado todos los desbloqueos de hoy.</string>
     <string name="block_uses_today">Desbloqueos hoy: %1$d de %2$d</string>
     <string name="block_go_home">Ir al inicio</string>
+    <string name="block_emergency">Emergencia</string>
+
+    <!-- Emergencia -->
+    <string name="emergency_title">Desbloqueo de emergencia</string>
+    <string name="emergency_intro">Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal.</string>
+    <string name="emergency_used_today">Ya has usado el desbloqueo de emergencia hoy.</string>
+    <string name="emergency_wait">Esperar 15 minutos</string>
+    <string name="emergency_type">Escribir un texto</string>
+    <string name="emergency_wait_hint">Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar.</string>
+    <string name="emergency_type_hint">Escribe este texto. Los espacios no cuentan y no se puede pegar.</string>
+    <string name="emergency_type_progress">%1$d / %2$d</string>
+    <string name="emergency_back">Volver</string>
 
     <!-- Servicio -->
     <string name="service_channel_name">Bloqueo activo</string>

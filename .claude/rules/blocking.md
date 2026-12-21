@@ -15,6 +15,7 @@ paths:
 - **Desbloqueo:** al escanear una tag emparejada en `BlockActivity`, `UnlockStore.startUnlock()` comprueba las reglas y guarda la sesión en una sola transacción de DataStore. Si las reglas no lo permiten, no pasa nada y la pantalla ya muestra el motivo.
 - **Reglas del timer** (`rules/UnlockRules.kt`, con tests): duración, cooldown desde el final del desbloqueo y límite diario. La sesión se mide con `elapsedRealtime` y va ligada a `Settings.Global.BOOT_COUNT`. `trustedWallMs` deriva la hora del reloj monotónico mientras dura el arranque, así que cambiar la hora no da un día nuevo ni salta el cooldown. Tras reiniciar se usa la hora del teléfono.
 - **Configuración** (`rules/TimerConfig.kt` y `timer/`): `ConfigRules.change` aplica enseguida lo que endurece (campo por campo) y deja el resto como `pending` para el día siguiente. La pestaña "Límites" (`TimerSettingsScreen`) edita un borrador y lo guarda con un botón.
+- **Emergencia** (`EmergencyScreen`, `rules/EmergencyRules.kt` y `UnlockRules.startEmergency`): se abre desde la pantalla de bloqueo. Esperar 15 min (se reinicia en `onPause`) o escribir el texto aleatorio. `UnlockState.emergencyDay` limita a una al día; no suma usos y se convierte en el último desbloqueo, así que le sigue el cooldown normal.
 - `BlockActivity` se refresca cada segundo para la cuenta atrás. El *reader mode* sigue activo aunque no se pueda desbloquear, para que no se abra el visor de tags del sistema.
 - Todas las stores comparten la misma instancia de DataStore (`data/Settings.kt`).
 - `BlockActivity` vive en su propia tarea (`taskAffinity=""`, `singleTask`, fuera de recientes). Tanto el botón como "atrás" llevan al launcher.
@@ -27,5 +28,4 @@ paths:
 - El servicio arranca solo si están todos concedidos (`BlockerService.startIfAllowed`).
 
 ## Pendiente
-- Emergencia (paso 4): un uso extra al día que ignora el cooldown.
 - Modo estricto (paso 6): penalizaciones que restan usos al día siguiente.

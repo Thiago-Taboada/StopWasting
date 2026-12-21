@@ -16,6 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,6 +74,7 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
     val unlockState by unlockStore.state.collectAsState(initial = null)
     val configState by configStore.state.collectAsState(initial = null)
     var wrongTag by remember { mutableStateOf(false) }
+    var emergency by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     // Ticks once a second so the cooldown countdown stays current.
@@ -93,6 +96,7 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
         if (uid in paired.orEmpty()) {
             wrongTag = false
             scope.launch {
+                tagStore.cancelRecovery()
                 if (unlockStore.startUnlock()) onUnlocked()
             }
         } else {
@@ -101,6 +105,14 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
     }
 
     Surface(modifier = Modifier.fillMaxSize()) {
+        if (emergency) {
+            EmergencyScreen(
+                available = status?.emergencyAvailable == true,
+                onBack = { emergency = false },
+                onEarned = { scope.launch { if (unlockStore.startEmergency()) onUnlocked() } },
+            )
+            return@Surface
+        }
         Column(
             modifier = Modifier.padding(32.dp),
             verticalArrangement = Arrangement.Center,
@@ -131,6 +143,10 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
             Spacer(Modifier.height(32.dp))
             Button(onClick = onGoHome) {
                 Text(stringResource(R.string.block_go_home))
+            }
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = { emergency = true }) {
+                Text(stringResource(R.string.block_emergency))
             }
         }
     }
