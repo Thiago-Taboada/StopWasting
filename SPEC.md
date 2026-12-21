@@ -70,12 +70,15 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 
 ## 6. Estadísticas
 
-- Uso por día y por app.
-- Comparativa de la semana actual con la anterior.
-- Intentos bloqueados: veces que se abrió una app bloqueada.
-- Usos de emergencia.
-- Registro de trampas y de caídas del servicio.
-- Los datos de uso salen de `UsageStatsManager`.
+Pestaña "Uso". Solo muestra las **apps bloqueadas**.
+
+- Tiempo de uso por día (gráfico de barras de los últimos 7 días) y por app.
+- Comparativa de los **últimos 7 días** con los **7 anteriores** (no la semana de calendario, para comparar periodos completos).
+- Intentos bloqueados (veces que saltó la pantalla de bloqueo), desbloqueos con tag y usos de emergencia, en los dos periodos.
+- Registro de trampas y de caídas del servicio (paso 6).
+- **Origen de los datos:** el tiempo de uso sale de los eventos de `UsageStatsManager` (pasar a primer plano, salir y apagar la pantalla). Android solo guarda unos días de eventos, así que la app copia un **resumen diario de todas las apps** en Room cada 6 h y al abrir la pestaña. Un día guardado nunca baja: si el sistema ya borró parte de sus eventos, se conserva el valor mayor. Se guardan todas las apps, no solo las bloqueadas, para tener historial si se bloquea una app más adelante.
+- Los eventos propios (intentos, desbloqueos, emergencias) se guardan en Room al momento.
+- No se borra nada automáticamente; desinstalar la app lo borra todo.
 
 ## 7. Vías de escape y modo estricto
 

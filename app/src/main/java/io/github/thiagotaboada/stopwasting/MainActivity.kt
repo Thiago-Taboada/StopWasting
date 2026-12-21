@@ -23,6 +23,7 @@ import io.github.thiagotaboada.stopwasting.blocking.BlockerService
 import io.github.thiagotaboada.stopwasting.nfc.TagsScreen
 import io.github.thiagotaboada.stopwasting.onboarding.OnboardingScreen
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionStatus
+import io.github.thiagotaboada.stopwasting.stats.StatsScreen
 import io.github.thiagotaboada.stopwasting.timer.TimerSettingsScreen
 
 class MainActivity : ComponentActivity() {
@@ -64,11 +65,13 @@ private fun MainTabs(modifier: Modifier = Modifier) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_apps)) })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_tags)) })
             Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text(stringResource(R.string.tab_timer)) })
+            Tab(selected = tab == 3, onClick = { tab = 3 }, text = { Text(stringResource(R.string.tab_stats)) })
         }
         when (tab) {
             0 -> AppListScreen()
             1 -> TagsScreen()
-            else -> TimerSettingsScreen()
+            2 -> TimerSettingsScreen()
+            else -> StatsScreen()
         }
     }
 }

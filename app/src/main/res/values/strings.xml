@@ -22,6 +22,24 @@
     <string name="tab_apps">Apps</string>
     <string name="tab_tags">Tags</string>
     <string name="tab_timer">Límites</string>
+    <string name="tab_stats">Uso</string>
+
+    <!-- Estadísticas -->
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_week_total">Apps bloqueadas, últimos 7 días: %1$s</string>
+    <string name="stats_change_more">Respecto a los 7 días anteriores: +%1$d %%</string>
+    <string name="stats_change_less">Respecto a los 7 días anteriores: −%1$d %%</string>
+    <string name="stats_change_same">Igual que los 7 días anteriores.</string>
+    <string name="stats_apps">Por app</string>
+    <string name="stats_no_usage">Sin uso de apps bloqueadas en los últimos 7 días.</string>
+    <string name="stats_activity">Actividad</string>
+    <string name="stats_this_week">7 días</string>
+    <string name="stats_last_week">7 anteriores</string>
+    <string name="stats_blocked_attempts">Intentos bloqueados</string>
+    <string name="stats_unlocks">Desbloqueos con tag</string>
+    <string name="stats_emergencies">Emergencias</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours_minutes">%1$d h %2$d min</string>
 
     <!-- Límites -->
     <string name="timer_unlock">Duración del desbloqueo</string>

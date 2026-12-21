@@ -18,7 +18,9 @@ import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
 import io.github.thiagotaboada.stopwasting.onboarding.Permissions
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockSession
+import io.github.thiagotaboada.stopwasting.rules.StatEventType
 import io.github.thiagotaboada.stopwasting.rules.shouldShowBlock
+import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,6 +53,13 @@ class BlockerService : Service() {
         scope.launch { BlockedAppsStore(this@BlockerService).blocked.collect { blocked = it } }
         scope.launch { UnlockStore(this@BlockerService).state.collect { session = it.last } }
         scope.launch { watchForeground() }
+        scope.launch {
+            val stats = StatsRepository(this@BlockerService)
+            while (isActive) {
+                runCatching { stats.snapshot() }
+                delay(SNAPSHOT_EVERY_MS)
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int) = START_STICKY
@@ -77,8 +86,11 @@ class BlockerService : Service() {
             }
             if (shouldShowBlock(current, previous, blocked, unlocked, wasUnlocked)) {
                 startActivity(
-                    Intent(this, BlockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    Intent(this, BlockActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        .putExtra(BlockActivity.EXTRA_PACKAGE, current)
                 )
+                scope.launch { StatsRepository(this@BlockerService).log(StatEventType.BLOCKED_ATTEMPT, current) }
             }
             previous = current
             wasUnlocked = unlocked
@@ -107,6 +119,7 @@ class BlockerService : Service() {
         private const val NOTIFICATION_ID = 1
         private const val POLL_MS = 500L
         private const val WINDOW_MS = 5_000L
+        private const val SNAPSHOT_EVERY_MS = 6 * 60 * 60_000L
 
         /** Starts the service if every permission it needs is granted. */
         fun startIfAllowed(context: Context) {

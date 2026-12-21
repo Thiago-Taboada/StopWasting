@@ -36,6 +36,8 @@ import io.github.thiagotaboada.stopwasting.nfc.NfcDisabledWarning
 import io.github.thiagotaboada.stopwasting.nfc.NfcScanEffect
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
+import io.github.thiagotaboada.stopwasting.rules.StatEventType
+import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
 import kotlinx.coroutines.delay
@@ -43,14 +45,23 @@ import kotlinx.coroutines.launch
 
 class BlockActivity : ComponentActivity() {
 
+    // The blocked app, for the stats. singleTask reuses the activity, so it also comes in onNewIntent.
+    private var blockedPackage by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        blockedPackage = intent.getStringExtra(EXTRA_PACKAGE)
         onBackPressedDispatcher.addCallback(this) { goHome() }
         setContent {
             MaterialTheme {
-                BlockScreen(onGoHome = ::goHome, onUnlocked = ::finish)
+                BlockScreen(blockedPackage, onGoHome = ::goHome, onUnlocked = ::finish)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        blockedPackage = intent.getStringExtra(EXTRA_PACKAGE)
     }
 
     // Back would return to the blocked app, so both paths go to the launcher.
@@ -62,14 +73,19 @@ class BlockActivity : ComponentActivity() {
         )
         finish()
     }
+
+    companion object {
+        const val EXTRA_PACKAGE = "package"
+    }
 }
 
 @Composable
-private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
+private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocked: () -> Unit) {
     val context = LocalContext.current
     val tagStore = remember { TagStore(context) }
     val unlockStore = remember { UnlockStore(context) }
     val configStore = remember { TimerConfigStore(context) }
+    val stats = remember { StatsRepository(context) }
     val paired by tagStore.paired.collectAsState(initial = null)
     val unlockState by unlockStore.state.collectAsState(initial = null)
     val configState by configStore.state.collectAsState(initial = null)
@@ -97,7 +113,10 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
             wrongTag = false
             scope.launch {
                 tagStore.cancelRecovery()
-                if (unlockStore.startUnlock()) onUnlocked()
+                if (unlockStore.startUnlock()) {
+                    stats.log(StatEventType.UNLOCK, blockedPackage)
+                    onUnlocked()
+                }
             }
         } else {
             wrongTag = true
@@ -109,7 +128,14 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
             EmergencyScreen(
                 available = status?.emergencyAvailable == true,
                 onBack = { emergency = false },
-                onEarned = { scope.launch { if (unlockStore.startEmergency()) onUnlocked() } },
+                onEarned = {
+                    scope.launch {
+                        if (unlockStore.startEmergency()) {
+                            stats.log(StatEventType.EMERGENCY, blockedPackage)
+                            onUnlocked()
+                        }
+                    }
+                },
             )
             return@Surface
         }
