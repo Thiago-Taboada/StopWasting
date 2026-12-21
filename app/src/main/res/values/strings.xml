@@ -21,6 +21,20 @@
     <!-- Pestañas -->
     <string name="tab_apps">Apps</string>
     <string name="tab_tags">Tags</string>
+    <string name="tab_timer">Límites</string>
+
+    <!-- Límites -->
+    <string name="timer_unlock">Duración del desbloqueo</string>
+    <string name="timer_cooldown">Espera entre desbloqueos</string>
+    <string name="timer_limit">Desbloqueos al día</string>
+    <string name="timer_minutes">%1$d min</string>
+    <string name="timer_minus" translatable="false">−</string>
+    <string name="timer_plus" translatable="false">+</string>
+    <string name="timer_decrease">Reducir %1$s</string>
+    <string name="timer_increase">Aumentar %1$s</string>
+    <string name="timer_rule_hint">Los cambios que endurecen los límites se aplican enseguida. Los que los relajan, a partir de mañana.</string>
+    <string name="timer_pending">Desde mañana: desbloqueo de %1$d min, espera de %2$d min y límite diario de %3$d.</string>
+    <string name="timer_save">Guardar</string>
 
     <!-- Tags -->
     <string name="tags_title">Tags NFC</string>
@@ -45,6 +59,9 @@
     <string name="block_message">Escanea tu tag para usarla.</string>
     <string name="block_no_tags">Empareja una tag en StopWasting para poder desbloquear.</string>
     <string name="block_wrong_tag">Esa tag no está emparejada.</string>
+    <string name="block_cooldown">Podrás desbloquear en %1$s.</string>
+    <string name="block_limit_reached">Has usado todos los desbloqueos de hoy.</string>
+    <string name="block_uses_today">Desbloqueos hoy: %1$d de %2$d</string>
     <string name="block_go_home">Ir al inicio</string>
 
     <!-- Servicio -->

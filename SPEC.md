@@ -43,7 +43,10 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 | Límite diario | 6 desbloqueos | Sí |
 
 - **Cambios de configuración:** los cambios que **relajan** reglas se aplican al **día siguiente**; los que las **endurecen**, al momento.
-- **Medición del tiempo:** se usa el reloj monotónico del sistema (`SystemClock.elapsedRealtime`), no la hora visible, para que no sirva de nada cambiar la hora del teléfono.
+- **Medición del tiempo:** se usa el reloj monotónico del sistema (`SystemClock.elapsedRealtime`), no la hora visible, para que no sirva de nada cambiar la hora del teléfono. Mientras no se reinicia, también el día y el cooldown se calculan a partir de ese reloj. Tras un reinicio se usa la hora del teléfono, de modo que el cooldown sigue contando.
+- **Día:** los usos se reinician a medianoche, hora local.
+- **Rangos:** duración de 1 a 30 min, cooldown de 0 a 120 min (de 5 en 5) y límite de 1 a 20 al día. Se ajustan en la pestaña "Límites".
+- **Tag fuera de plazo:** si se escanea durante el cooldown o sin usos restantes, no desbloquea y la pantalla de bloqueo muestra el motivo.
 
 ## 4. Apps
 

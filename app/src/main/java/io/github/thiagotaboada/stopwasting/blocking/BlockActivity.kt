@@ -2,6 +2,7 @@ package io.github.thiagotaboada.stopwasting.blocking
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.format.DateUtils
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +33,10 @@ import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.nfc.NfcDisabledWarning
 import io.github.thiagotaboada.stopwasting.nfc.NfcScanEffect
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
+import io.github.thiagotaboada.stopwasting.rules.ConfigRules
+import io.github.thiagotaboada.stopwasting.rules.UnlockRules
+import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class BlockActivity : ComponentActivity() {
@@ -61,15 +67,33 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
     val context = LocalContext.current
     val tagStore = remember { TagStore(context) }
     val unlockStore = remember { UnlockStore(context) }
+    val configStore = remember { TimerConfigStore(context) }
     val paired by tagStore.paired.collectAsState(initial = null)
+    val unlockState by unlockStore.state.collectAsState(initial = null)
+    val configState by configStore.state.collectAsState(initial = null)
     var wrongTag by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
+    // Ticks once a second so the cooldown countdown stays current.
+    var now by remember { mutableStateOf(UnlockStore.now(context)) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1_000)
+            now = UnlockStore.now(context)
+        }
+    }
+    val status = unlockState?.let { state ->
+        configState?.let { config ->
+            UnlockRules.status(state, ConfigRules.effective(config, UnlockRules.today(state, now)), now)
+        }
+    }
+
+    // Reader mode stays on even when unlocking isn't allowed, so the system tag viewer never opens.
     NfcScanEffect(enabled = !paired.isNullOrEmpty()) { uid ->
         if (uid in paired.orEmpty()) {
+            wrongTag = false
             scope.launch {
-                unlockStore.startUnlock()
-                onUnlocked()
+                if (unlockStore.startUnlock()) onUnlocked()
             }
         } else {
             wrongTag = true
@@ -85,11 +109,23 @@ private fun BlockScreen(onGoHome: () -> Unit, onUnlocked: () -> Unit) {
             Text(stringResource(R.string.block_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(8.dp))
             val message = when {
-                paired?.isEmpty() == true -> R.string.block_no_tags
-                wrongTag -> R.string.block_wrong_tag
-                else -> R.string.block_message
+                paired?.isEmpty() == true -> stringResource(R.string.block_no_tags)
+                wrongTag -> stringResource(R.string.block_wrong_tag)
+                status?.remainingUses == 0 -> stringResource(R.string.block_limit_reached)
+                status != null && status.cooldownRemainingMs > 0 -> stringResource(
+                    R.string.block_cooldown,
+                    DateUtils.formatElapsedTime((status.cooldownRemainingMs + 999) / 1_000),
+                )
+                else -> stringResource(R.string.block_message)
             }
-            Text(stringResource(message), style = MaterialTheme.typography.bodyLarge)
+            Text(message, style = MaterialTheme.typography.bodyLarge)
+            if (status != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    stringResource(R.string.block_uses_today, status.usesToday, status.dailyLimit),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             Spacer(Modifier.height(16.dp))
             NfcDisabledWarning()
             Spacer(Modifier.height(32.dp))

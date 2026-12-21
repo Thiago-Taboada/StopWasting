@@ -49,7 +49,7 @@ class BlockerService : Service() {
         }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), type)
         scope.launch { BlockedAppsStore(this@BlockerService).blocked.collect { blocked = it } }
-        scope.launch { UnlockStore(this@BlockerService).session.collect { session = it } }
+        scope.launch { UnlockStore(this@BlockerService).state.collect { session = it.last } }
         scope.launch { watchForeground() }
     }
 
