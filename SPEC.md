@@ -1,0 +1,115 @@
+# StopWasting — Especificación
+
+App Android que bloquea las apps que elijas. Para usarlas hay que escanear una tag NFC que está en otro cuarto.
+
+- **Plataforma:** solo Android.
+- **Stack:** Kotlin + Jetpack Compose (sin Flutter).
+- **Objetivo:** uso personal al principio, pero preparada para Google Play desde el primer día.
+
+---
+
+## 1. Bloqueo
+
+- **Detección:** un servicio en primer plano (foreground service) consulta `UsageStatsManager` cada ~0,5 s para saber qué app está delante.
+- **No se usa `AccessibilityService`**: Google Play exige una declaración especial y hay riesgo de rechazo.
+- **Pantalla de bloqueo:** es propia y se muestra encima de la app bloqueada.
+- **Permisos** (se piden en el onboarding):
+  - Acceso de uso (`PACKAGE_USAGE_STATS`).
+  - Mostrar sobre otras apps (`SYSTEM_ALERT_WINDOW`).
+  - Notificaciones, para la notificación permanente del servicio.
+- **Limitación aceptada:** la app bloqueada puede verse ~0,5 s antes de que aparezca la pantalla de bloqueo.
+
+### Contenido de la pantalla de bloqueo
+*(Los textos y el diseño finales están por definir.)*
+- Cooldown restante ("Espera X min") o aviso de que ya puedes escanear.
+- Usos de hoy y usos restantes.
+- Penalizaciones aplicadas hoy y su motivo.
+- Acceso al desbloqueo de emergencia.
+
+## 2. Tags NFC
+
+- Máximo **2 tags**: una principal y una de repuesto.
+- Al emparejar una tag se guarda su **UID**. Solo se aceptan tags emparejadas.
+- **Tag perdida:** con la otra tag se puede eliminar la perdida y emparejar una nueva.
+- **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna.
+
+## 3. Timer
+
+| Regla | Valor por defecto | Configurable |
+|---|---|---|
+| Duración del desbloqueo | 5 min de tiempo real desde el escaneo | Sí |
+| Cooldown | 30 min, contados desde que acaba el desbloqueo | Sí |
+| Límite diario | 6 desbloqueos | Sí |
+
+- **Cambios de configuración:** los cambios que **relajan** reglas se aplican al **día siguiente**; los que las **endurecen**, al momento.
+- **Medición del tiempo:** se usa el reloj monotónico del sistema (`SystemClock.elapsedRealtime`), no la hora visible, para que no sirva de nada cambiar la hora del teléfono.
+
+## 4. Apps
+
+- Lista de las apps instaladas con interruptores.
+- Para listarlas se consultan las apps con actividad de launcher (`<queries>`), **no** `QUERY_ALL_PACKAGES`.
+- Las apps esenciales (llamadas, mensajes, mapas, banco) no deberían bloquearse; el usuario es quien decide.
+- El navegador se puede bloquear como cualquier otra app. El bloqueo de webs concretas (VPN local) queda fuera del alcance por ahora.
+
+## 5. Ubicación (apps libres fuera de casa)
+
+- El usuario marca su casa en el mapa. Radio aproximado: 100–150 m.
+- El usuario elige qué apps quedan libres cuando está fuera de casa.
+- **La ubicación se consulta solo bajo demanda**, desde la pantalla de bloqueo (que está en primer plano). Así basta con el permiso "mientras se usa la app" y no hace falta ubicación en segundo plano.
+- Se reutiliza la última ubicación conocida si es reciente; si no, se pide una nueva.
+- Si en **~5 s** no se puede confirmar que estás fuera de casa (sin señal, ubicación apagada o sin permiso), **se bloquea**.
+- Funciona sin internet: el GPS no lo necesita.
+
+## 6. Estadísticas
+
+- Uso por día y por app.
+- Comparativa de la semana actual con la anterior.
+- Intentos bloqueados: veces que se abrió una app bloqueada.
+- Usos de emergencia.
+- Registro de trampas y de caídas del servicio.
+- Los datos de uso salen de `UsageStatsManager`.
+
+## 7. Vías de escape y modo estricto
+
+Filosofía: **fricción, no cárcel**. No se usa administrador de dispositivo.
+
+| Trampa | Tratamiento |
+|---|---|
+| Desinstalar o borrar datos | Se acepta (se reinicia todo) |
+| Quitar un permiso | Se detecta y penaliza |
+| Forzar detención | Se detecta con `ApplicationExitInfo` (`REASON_USER_REQUESTED`, Android 11+) y se penaliza |
+| Cambiar la hora a mano | Se detecta comparando con el reloj monotónico y se penaliza |
+| El sistema mata el servicio, reinicio, cambio de zona horaria | Solo se registra, **nunca se penaliza** |
+
+**Regla de oro:** solo se penaliza lo que es seguro que hizo el usuario.
+
+### Modo estricto (opcional)
+- **-1 uso al día siguiente** por cada trampa.
+- Tope de **-3** al día.
+- Siempre queda un mínimo de **1 uso al día**.
+- Activarlo tiene efecto al momento; desactivarlo, al día siguiente.
+
+## 8. Desbloqueo de emergencia
+
+- **Dos vías**, a elegir:
+  - Esperar **15 min** con la pantalla abierta (si sales, el contador se reinicia).
+  - Escribir un **texto largo aleatorio**, con el pegado desactivado.
+- Da **5 min** de uso.
+- Máximo **1 al día**, como uso **extra** que no consume los usos normales.
+- **Ignora el cooldown**; al terminar, empieza un cooldown normal.
+- Se registra en las estadísticas.
+
+## 9. Orden de desarrollo
+
+1. **Base:** proyecto, servicio de detección, pantalla de bloqueo, onboarding de permisos y selección de apps.
+2. **NFC:** emparejar tags y desbloquear 5 min.
+3. **Reglas del timer:** cooldown, límite diario, cambios al día siguiente y reloj monotónico.
+4. **Emergencia y tag perdida.**
+5. **Estadísticas.**
+6. **Modo estricto.**
+7. **Ubicación.**
+
+## Pendiente de verificar
+
+- La política actual de Google Play para apps de bloqueo: tipo de foreground service (`specialUse`) y su justificación.
+- El tiempo real que tarda en obtenerse la ubicación dentro de casa.
