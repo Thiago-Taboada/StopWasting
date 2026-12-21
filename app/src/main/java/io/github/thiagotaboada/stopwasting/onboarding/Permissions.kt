@@ -1,0 +1,41 @@
+package io.github.thiagotaboada.stopwasting.onboarding
+
+import android.Manifest
+import android.app.AppOpsManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Process
+import android.provider.Settings
+
+data class PermissionStatus(val usage: Boolean, val overlay: Boolean, val notifications: Boolean) {
+    val allGranted get() = usage && overlay && notifications
+
+    companion object {
+        fun of(context: Context) = PermissionStatus(
+            usage = Permissions.hasUsageAccess(context),
+            overlay = Permissions.canDrawOverlays(context),
+            notifications = Permissions.hasNotifications(context),
+        )
+    }
+}
+
+object Permissions {
+
+    fun hasUsageAccess(context: Context): Boolean {
+        val appOps = context.getSystemService(AppOpsManager::class.java)
+        return appOps.unsafeCheckOpNoThrow(
+            AppOpsManager.OPSTR_GET_USAGE_STATS,
+            Process.myUid(),
+            context.packageName,
+        ) == AppOpsManager.MODE_ALLOWED
+    }
+
+    fun canDrawOverlays(context: Context): Boolean = Settings.canDrawOverlays(context)
+
+    fun hasNotifications(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    fun allGranted(context: Context): Boolean = PermissionStatus.of(context).allGranted
+}

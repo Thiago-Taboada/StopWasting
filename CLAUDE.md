@@ -45,4 +45,7 @@ La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.m
 
 | Área | Estado | Archivos | Documento |
 |---|---|---|---|
-| *(aún no hay código)* | | | |
+| Bloqueo y permisos | Paso 1 hecho y probado en el teléfono | `blocking/`, `onboarding/`, `rules/`, `MainActivity.kt` | [.claude/rules/blocking.md](.claude/rules/blocking.md) |
+| Selección de apps | Paso 1 hecho y probado en el teléfono | `apps/` | [.claude/rules/apps.md](.claude/rules/apps.md) |
+
+Código en `app/src/main/java/io/github/thiagotaboada/stopwasting/`.

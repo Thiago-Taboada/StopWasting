@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StopWasting</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Permisos necesarios</string>
+    <string name="onboarding_intro">StopWasting necesita estos permisos para bloquear apps. Ningún dato sale de tu teléfono.</string>
+    <string name="permission_usage_title">Acceso de uso</string>
+    <string name="permission_usage_description">Permite saber qué app tienes abierta para bloquearla. También se usa para tus estadísticas.</string>
+    <string name="permission_overlay_title">Mostrar sobre otras apps</string>
+    <string name="permission_overlay_description">Permite mostrar la pantalla de bloqueo encima de una app bloqueada.</string>
+    <string name="permission_notifications_title">Notificaciones</string>
+    <string name="permission_notifications_description">Android exige una notificación permanente para mantener activo el bloqueo.</string>
+    <string name="permission_grant">Conceder</string>
+    <string name="permission_granted">Concedido</string>
+
+    <!-- Selección de apps -->
+    <string name="apps_title">Apps bloqueadas</string>
+    <string name="apps_loading">Cargando apps…</string>
+
+    <!-- Pantalla de bloqueo -->
+    <string name="block_title">App bloqueada</string>
+    <string name="block_message">Escanea tu tag para usarla.</string>
+    <string name="block_go_home">Ir al inicio</string>
+
+    <!-- Servicio -->
+    <string name="service_channel_name">Bloqueo activo</string>
+    <string name="service_notification_text">El bloqueo está activo</string>
+</resources>

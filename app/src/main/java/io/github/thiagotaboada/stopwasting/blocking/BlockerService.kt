@@ -1,0 +1,107 @@
+package io.github.thiagotaboada.stopwasting.blocking
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.IBinder
+import androidx.core.app.ServiceCompat
+import io.github.thiagotaboada.stopwasting.R
+import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
+import io.github.thiagotaboada.stopwasting.onboarding.Permissions
+import io.github.thiagotaboada.stopwasting.rules.shouldShowBlock
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+
+/** Watches the foreground app and shows [BlockActivity] when a blocked app comes to the front. */
+class BlockerService : Service() {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    @Volatile
+    private var blocked: Set<String> = emptySet()
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), type)
+        scope.launch { BlockedAppsStore(this@BlockerService).blocked.collect { blocked = it } }
+        scope.launch { watchForeground() }
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int) = START_STICKY
+
+    override fun onDestroy() {
+        scope.cancel()
+        super.onDestroy()
+    }
+
+    private suspend fun watchForeground() {
+        val usageStats = getSystemService(UsageStatsManager::class.java)
+        val event = UsageEvents.Event()
+        var previous: String? = null
+        while (scope.isActive) {
+            val now = System.currentTimeMillis()
+            // The window overlaps between polls so late-logged events are not lost.
+            val events = usageStats.queryEvents(now - WINDOW_MS, now)
+            var current = previous
+            while (events.getNextEvent(event)) {
+                if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) current = event.packageName
+            }
+            if (shouldShowBlock(current, previous, blocked)) {
+                startActivity(
+                    Intent(this, BlockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }
+            previous = current
+            delay(POLL_MS)
+        }
+    }
+
+    private fun buildNotification(): Notification {
+        val manager = getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_ID,
+                getString(R.string.service_channel_name),
+                NotificationManager.IMPORTANCE_LOW,
+            )
+        )
+        return Notification.Builder(this, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_lock)
+            .setContentText(getString(R.string.service_notification_text))
+            .setOngoing(true)
+            .build()
+    }
+
+    companion object {
+        private const val CHANNEL_ID = "blocker"
+        private const val NOTIFICATION_ID = 1
+        private const val POLL_MS = 500L
+        private const val WINDOW_MS = 5_000L
+
+        /** Starts the service if every permission it needs is granted. */
+        fun startIfAllowed(context: Context) {
+            if (Permissions.allGranted(context)) {
+                context.startForegroundService(Intent(context, BlockerService::class.java))
+            }
+        }
+    }
+}
