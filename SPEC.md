@@ -17,7 +17,7 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - **Permisos** (se piden en el primer uso):
   - Acceso de uso (`PACKAGE_USAGE_STATS`).
   - Mostrar sobre otras apps (`SYSTEM_ALERT_WINDOW`).
-  - Notificaciones (opcional), para el aviso de 1 minuto y para ver que el bloqueo está activo.
+  - Notificaciones (opcional), para el aviso de 1 minuto y para ver los usos que quedan hoy ("Quedan 3 usos hoy").
 - **Limitación aceptada:** la app bloqueada puede verse ~0,5 s antes de que aparezca la pantalla de bloqueo.
 
 ### Contenido de la pantalla de bloqueo

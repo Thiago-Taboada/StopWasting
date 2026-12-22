@@ -27,7 +27,7 @@
     <string name="permission_overlay_title">Sobrepor a outros apps</string>
     <string name="permission_overlay_description">Para mostrar a tela de bloqueio por cima do app.</string>
     <string name="permission_notifications_title">Notificações</string>
-    <string name="permission_notifications_description">Para avisar você e mostrar que o bloqueio está ativo.</string>
+    <string name="permission_notifications_description">Para avisar você e mostrar os usos que restam hoje.</string>
     <string name="permission_battery_title">Bateria sem restrições</string>
     <string name="permission_battery_description">Recomendado: alguns celulares encerram o bloqueio para economizar bateria.</string>
     <string name="permission_grant">Permitir</string>
@@ -192,9 +192,14 @@
     <string name="emergency_no_paste">Não é possível colar.</string>
 
     <!-- Service -->
-    <string name="service_channel_name">Bloqueio ativo</string>
-    <string name="service_notification_text">O bloqueio está ativo</string>
-    <string name="service_notification_off">Nada está sendo bloqueado agora</string>
+    <string name="service_channel_name">Usos de hoje</string>
+    <plurals name="service_notification_uses">
+        <item quantity="one">Resta %1$d uso hoje</item>
+        <item quantity="many">Restam %1$d de usos hoje</item>
+        <item quantity="other">Restam %1$d usos hoje</item>
+    </plurals>
+    <string name="service_notification_none">Não restam usos hoje</string>
+    <string name="service_notification_off">Em pausa</string>
     <string name="notice_channel_name">Aviso antes de acabar</string>
     <string name="notice_one_minute">Falta 1 minuto</string>
 
@@ -269,19 +274,19 @@
     <string name="strict_on">Ligado</string>
     <string name="strict_off">Desligado</string>
     <string name="strict_switch">Penalizar trapaças</string>
-    <string name="strict_switch_detail">1 desbloqueio a menos no dia seguinte</string>
+    <string name="strict_switch_detail">Se você trapacear, terá 1 desbloqueio a menos no dia seguinte</string>
     <string name="strict_off_tomorrow">Desliga amanhã</string>
     <string name="strict_log">Últimos 30 dias</string>
     <string name="strict_log_empty">Nenhuma trapaça.</string>
     <string name="strict_force_stop">Parada forçada</string>
     <string name="strict_permission">Permissão removida</string>
     <string name="strict_clock">Relógio adiantado</string>
-    <string name="strict_no_penalty">Sem desconto</string>
+    <string name="strict_no_penalty">Sem penalidade</string>
     <string name="strict_info_title">O que conta como trapaça</string>
     <string name="strict_info_permission">Remover uma permissão necessária.</string>
     <string name="strict_info_force_stop">Forçar a parada do app.</string>
     <string name="strict_info_clock">Adiantar o relógio.</string>
-    <string name="strict_info_limit">Você perde no máximo 3 e sempre sobra 1.</string>
+    <string name="strict_info_limit">Cada trapaça tira 1 desbloqueio do dia seguinte: no máximo 3, e sempre sobra 1.</string>
     <string name="block_penalty_force_stop">1 a menos: você forçou a parada do app</string>
     <string name="block_penalty_permission">1 a menos: você removeu uma permissão</string>
     <string name="block_penalty_clock">1 a menos: você adiantou o relógio</string>

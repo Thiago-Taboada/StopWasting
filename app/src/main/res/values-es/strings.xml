@@ -27,7 +27,7 @@
     <string name="permission_overlay_title">Mostrar sobre otras apps</string>
     <string name="permission_overlay_description">Para mostrar la pantalla de bloqueo encima de la app.</string>
     <string name="permission_notifications_title">Notificaciones</string>
-    <string name="permission_notifications_description">Para avisarte y mostrar que el bloqueo está activo.</string>
+    <string name="permission_notifications_description">Para avisarte y mostrar los usos que te quedan hoy.</string>
     <string name="permission_battery_title">Batería sin restricciones</string>
     <string name="permission_battery_description">Recomendado: algunos teléfonos cierran el bloqueo para ahorrar batería.</string>
     <string name="permission_grant">Conceder</string>
@@ -192,9 +192,14 @@
     <string name="emergency_no_paste">No se puede pegar.</string>
 
     <!-- Servicio -->
-    <string name="service_channel_name">Bloqueo activo</string>
-    <string name="service_notification_text">El bloqueo está activo</string>
-    <string name="service_notification_off">Ahora no se bloquea nada</string>
+    <string name="service_channel_name">Usos de hoy</string>
+    <plurals name="service_notification_uses">
+        <item quantity="one">Queda %1$d uso hoy</item>
+        <item quantity="many">Quedan %1$d de usos hoy</item>
+        <item quantity="other">Quedan %1$d usos hoy</item>
+    </plurals>
+    <string name="service_notification_none">No quedan usos hoy</string>
+    <string name="service_notification_off">En pausa</string>
     <string name="notice_channel_name">Aviso antes de que acabe</string>
     <string name="notice_one_minute">Queda 1 minuto</string>
 
@@ -268,20 +273,20 @@
     <string name="strict_title">Modo estricto</string>
     <string name="strict_on">Activado</string>
     <string name="strict_off">Apagado</string>
-    <string name="strict_switch">Restar por trampas</string>
-    <string name="strict_switch_detail">1 desbloqueo menos al día siguiente</string>
+    <string name="strict_switch">Penalizar trampas</string>
+    <string name="strict_switch_detail">Si haces trampa, tendrás 1 desbloqueo menos al día siguiente</string>
     <string name="strict_off_tomorrow">Se apaga mañana</string>
     <string name="strict_log">Últimos 30 días</string>
     <string name="strict_log_empty">Ninguna trampa.</string>
     <string name="strict_force_stop">Detención forzada</string>
     <string name="strict_permission">Permiso retirado</string>
     <string name="strict_clock">Hora adelantada</string>
-    <string name="strict_no_penalty">No restó</string>
+    <string name="strict_no_penalty">Sin penalización</string>
     <string name="strict_info_title">Qué cuenta como trampa</string>
     <string name="strict_info_permission">Quitar un permiso necesario.</string>
     <string name="strict_info_force_stop">Forzar la detención de la app.</string>
     <string name="strict_info_clock">Adelantar la hora.</string>
-    <string name="strict_info_limit">Se restan 3 como mucho y siempre te queda 1.</string>
+    <string name="strict_info_limit">Cada trampa resta 1 desbloqueo al día siguiente: 3 como mucho, y siempre te queda 1.</string>
     <string name="block_penalty_force_stop">1 menos: forzaste la detención</string>
     <string name="block_penalty_permission">1 menos: quitaste un permiso</string>
     <string name="block_penalty_clock">1 menos: adelantaste la hora</string>

@@ -21,7 +21,7 @@ Los títulos van en minúscula salvo la primera letra.
 | `onboarding_intro` | StopWasting necesita estos permisos para bloquear apps. Ningún dato sale de tu teléfono. | Solo sirven para bloquear apps. Ningún dato sale de tu teléfono. | El título ya dice que son permisos. |
 | `permission_usage_description` | Permite saber qué app tienes abierta para bloquearla. También se usa para tus estadísticas. | Para saber qué app tienes abierta y para tus estadísticas. | Una frase. |
 | `permission_overlay_description` | Permite mostrar la pantalla de bloqueo encima de una app bloqueada. | Para mostrar la pantalla de bloqueo encima de la app. | Más corto. |
-| `permission_notifications_description` | Android exige una notificación permanente para mantener activo el bloqueo. | Para avisarte y mostrar que el bloqueo está activo. | El bloqueo funciona sin ella; el texto anterior no era exacto. |
+| `permission_notifications_description` | Android exige una notificación permanente para mantener activo el bloqueo. | Para avisarte y mostrar los usos que te quedan hoy. | El bloqueo funciona sin ella; el texto anterior no era exacto. |
 | `apps_title` | Apps bloqueadas | Apps | La lista incluye apps sin bloquear; coincide con la barra de navegación. |
 | `tags_title` | Tags NFC | Tags | Coincide con la barra de navegación. |
 | `stats_title` | Estadísticas | Uso | Coincide con la barra de navegación. |
@@ -200,7 +200,7 @@ Sustituye a `stats_week_total`, `stats_change_*`, `stats_activity`, `stats_this_
 
 `apps_no_results` *(nueva)*: "Ninguna app con ese nombre."
 
-Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo enciendas" (bloqueo apagado sin fecha), `service_notification_off` "Ahora no se bloquea nada" y `notice_channel_name` "Aviso antes de que acabe".
+Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo enciendas" (bloqueo apagado sin fecha), `service_notification_off` "En pausa", `service_notification_uses` "Quedan 3 usos hoy", `service_notification_none` "No quedan usos hoy" y `notice_channel_name` "Aviso antes de que acabe".
 
 ## Modo estricto (paso 6)
 
@@ -208,8 +208,8 @@ Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo encien
 |---|---|
 | `strict_title` | Modo estricto |
 | `strict_on` / `strict_off` | Activado / Apagado |
-| `strict_switch` | Restar por trampas |
-| `strict_switch_detail` | 1 desbloqueo menos al día siguiente |
+| `strict_switch` | Penalizar trampas |
+| `strict_switch_detail` | Si haces trampa, tendrás 1 desbloqueo menos al día siguiente |
 | `strict_off_tomorrow` | Se apaga mañana |
 | `undo_strict_on` | Modo estricto activado |
 | `strict_log` | Últimos 30 días |
@@ -217,10 +217,10 @@ Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo encien
 | `strict_force_stop` | Detención forzada |
 | `strict_permission` | Permiso retirado |
 | `strict_clock` | Hora adelantada |
-| `strict_no_penalty` | No restó |
+| `strict_no_penalty` | Sin penalización |
 | `strict_info_title` | Qué cuenta como trampa |
 | `strict_info_*` | Quitar un permiso necesario. · Forzar la detención de la app. · Adelantar la hora. |
-| `strict_info_limit` | Se restan 3 como mucho y siempre te queda 1. |
+| `strict_info_limit` | Cada trampa resta 1 desbloqueo al día siguiente: 3 como mucho, y siempre te queda 1. |
 | `block_penalty_*` | 1 menos: forzaste la detención · 1 menos: quitaste un permiso · 1 menos: adelantaste la hora |
 | `block_penalty_many` | %1$d menos por trampas |
 

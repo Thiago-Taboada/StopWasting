@@ -23,13 +23,19 @@ import io.github.thiagotaboada.stopwasting.rules.AwayState
 import io.github.thiagotaboada.stopwasting.rules.BlockList
 import io.github.thiagotaboada.stopwasting.rules.BlockListRules
 import io.github.thiagotaboada.stopwasting.rules.BlockSwitch
+import io.github.thiagotaboada.stopwasting.rules.Cheat
 import io.github.thiagotaboada.stopwasting.rules.ClockMark
+import io.github.thiagotaboada.stopwasting.rules.ConfigRules
+import io.github.thiagotaboada.stopwasting.rules.ConfigState
 import io.github.thiagotaboada.stopwasting.rules.NoticeRules
+import io.github.thiagotaboada.stopwasting.rules.Now
+import io.github.thiagotaboada.stopwasting.rules.StrictRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockState
 import io.github.thiagotaboada.stopwasting.rules.StatEventType
 import io.github.thiagotaboada.stopwasting.rules.shouldShowBlock
 import io.github.thiagotaboada.stopwasting.stats.StatsRepository
+import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -64,6 +70,13 @@ class BlockerService : Service() {
     @Volatile
     private var unlockState = UnlockState()
 
+    /** Null until it is read, so the notification never shows a wrong number. */
+    @Volatile
+    private var configState: ConfigState? = null
+
+    @Volatile
+    private var cheats = emptyList<Cheat>()
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -73,10 +86,12 @@ class BlockerService : Service() {
         } else {
             0
         }
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, statusNotification(active = true), type)
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, statusNotification(text = null), type)
         scope.launch { BlockedAppsStore(this@BlockerService).state.collect { blockList = it } }
         scope.launch { UnlockStore(this@BlockerService).state.collect { unlockState = it } }
         scope.launch { TagStore(this@BlockerService).paired.collect { hasTags = it.isNotEmpty() } }
+        scope.launch { StrictStore(this@BlockerService).cheats.collect { cheats = it } }
+        scope.launch { TimerConfigStore(this@BlockerService).state.collect { configState = it } }
         val awayStore = AwayStore(this)
         scope.launch { awayStore.state.collect { away = it } }
         scope.launch { awayStore.pass.collect { awayPass = it } }
@@ -107,7 +122,7 @@ class BlockerService : Service() {
         val bootCount = UnlockStore.bootCount(this)
         var previous: String? = null
         var wasAllowed = false
-        var wasActive = true
+        var shownText: String? = null
         var noticeHandled = false
         while (scope.isActive) {
             val elapsed = SystemClock.elapsedRealtime()
@@ -145,11 +160,11 @@ class BlockerService : Service() {
             if (noticeDue && !noticeHandled && noticeOn && current in blocked) showNotice(current)
             noticeHandled = noticeDue
 
-            val active = hasTags && switch.isOn(today)
-            if (active != wasActive) {
-                getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, statusNotification(active))
+            val text = configState?.let { statusText(it, today, moment) }
+            if (text != shownText) {
+                getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, statusNotification(text))
             }
-            wasActive = active
+            shownText = text
             previous = current
             wasAllowed = unlocked || current !in blocked
             delay(POLL_MS)
@@ -180,7 +195,16 @@ class BlockerService : Service() {
         )
     }
 
-    private fun statusNotification(active: Boolean): Notification {
+    private fun statusText(config: ConfigState, today: Long, now: Now): String {
+        if (!hasTags || !switch.isOn(today)) return getString(R.string.service_notification_off)
+        val limits = StrictRules.apply(ConfigRules.effective(config, today), cheats, today)
+        val left = UnlockRules.status(unlockState, limits, now).remainingUses
+        // Not a plural quantity: "zero" doesn't exist in these languages.
+        if (left == 0) return getString(R.string.service_notification_none)
+        return resources.getQuantityString(R.plurals.service_notification_uses, left, left)
+    }
+
+    private fun statusNotification(text: String?): Notification {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(
@@ -191,7 +215,7 @@ class BlockerService : Service() {
         )
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
-            .setContentText(getString(if (active) R.string.service_notification_text else R.string.service_notification_off))
+            .setContentText(text)
             .setOngoing(true)
             .build()
     }

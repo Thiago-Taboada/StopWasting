@@ -30,7 +30,7 @@
     <string name="permission_overlay_title">Display over other apps</string>
     <string name="permission_overlay_description">To show the block screen on top of the app.</string>
     <string name="permission_notifications_title">Notifications</string>
-    <string name="permission_notifications_description">To warn you and show that blocking is on.</string>
+    <string name="permission_notifications_description">To warn you and show the uses you have left today.</string>
     <string name="permission_battery_title">Unrestricted battery</string>
     <string name="permission_battery_description">Recommended: some phones stop the blocking to save battery.</string>
     <string name="permission_grant">Allow</string>
@@ -190,9 +190,13 @@
     <string name="emergency_no_paste">Pasting isn\'t allowed.</string>
 
     <!-- Service -->
-    <string name="service_channel_name">Blocking on</string>
-    <string name="service_notification_text">Blocking is on</string>
-    <string name="service_notification_off">Nothing is being blocked now</string>
+    <string name="service_channel_name">Uses left today</string>
+    <plurals name="service_notification_uses">
+        <item quantity="one">%1$d use left today</item>
+        <item quantity="other">%1$d uses left today</item>
+    </plurals>
+    <string name="service_notification_none">No uses left today</string>
+    <string name="service_notification_off">Paused</string>
     <string name="notice_channel_name">Warning before it ends</string>
     <string name="notice_one_minute">1 minute left</string>
 
@@ -265,7 +269,7 @@
     <string name="strict_on">On</string>
     <string name="strict_off">Off</string>
     <string name="strict_switch">Penalize cheating</string>
-    <string name="strict_switch_detail">1 fewer unlock the next day</string>
+    <string name="strict_switch_detail">If you cheat, you get 1 fewer unlock the next day</string>
     <string name="strict_off_tomorrow">Turns off tomorrow</string>
     <string name="strict_log">Last 30 days</string>
     <string name="strict_log_empty">No cheating.</string>
@@ -277,7 +281,7 @@
     <string name="strict_info_permission">Removing a permission the app needs.</string>
     <string name="strict_info_force_stop">Force stopping the app.</string>
     <string name="strict_info_clock">Moving the clock forward.</string>
-    <string name="strict_info_limit">You lose 3 at most and always keep 1.</string>
+    <string name="strict_info_limit">Each cheat takes away 1 unlock the next day: 3 at most, and you always keep 1.</string>
     <string name="block_penalty_force_stop">1 fewer: you force stopped the app</string>
     <string name="block_penalty_permission">1 fewer: you removed a permission</string>
     <string name="block_penalty_clock">1 fewer: you moved the clock forward</string>

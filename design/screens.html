@@ -410,7 +410,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
         <div class="row">
           <div class="col grow" style="padding-right: 16px;">
             <p class="title-medium">Notificaciones</p>
-            <p class="body-medium">Para avisarte y mostrar que el bloqueo está activo.</p>
+            <p class="body-medium">Para avisarte y mostrar los usos que te quedan hoy.</p>
           </div>
           <button class="btn">Conceder</button>
         </div>
@@ -1410,12 +1410,12 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <button class="icon-btn back-btn" aria-label="Volver a Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
           <div class="row title-row"><h1 class="headline-medium">Modo estricto</h1><button class="icon-btn info-btn" aria-label="Qué cuenta como trampa" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
         </div>
-        <div class="set-row"><span class="col grow"><span class="body-large">Restar por trampas</span><span class="body-medium muted" data-strict-note>1 desbloqueo menos al día siguiente</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Restar desbloqueos por trampas"></button></div>
+        <div class="set-row"><span class="col grow"><span class="body-large">Penalizar trampas</span><span class="body-medium muted" data-strict-note>Si haces trampa, tendrás 1 desbloqueo menos al día siguiente</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Penalizar trampas"></button></div>
         <div class="col">
           <h2 class="title-small muted section-title">Últimos 30 días</h2>
           <div class="row strict-row"><span class="col grow"><span class="body-large">Detención forzada</span><span class="body-medium muted num">Ayer, 22:41</span></span><span class="body-medium num">−1</span></div>
           <div class="row strict-row"><span class="col grow"><span class="body-large">Permiso retirado</span><span class="body-medium muted num">14 dic, 19:05</span></span><span class="body-medium num">−1</span></div>
-          <div class="row strict-row"><span class="col grow"><span class="body-large">Hora adelantada</span><span class="body-medium muted num">2 dic, 23:10</span></span><span class="body-medium num muted">No restó</span></div>
+          <div class="row strict-row"><span class="col grow"><span class="body-large">Hora adelantada</span><span class="body-medium muted num">2 dic, 23:10</span></span><span class="body-medium num muted">Sin penalización</span></div>
         </div>
       </div>
       <div class="nav-bar"></div>
@@ -1428,7 +1428,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
             <p class="body-large">Forzar la detención de la app.</p>
             <p class="body-large">Adelantar la hora.</p>
           </div>
-          <p class="body-medium muted">Se restan 3 como mucho y siempre te queda 1.</p>
+          <p class="body-medium muted">Cada trampa resta 1 desbloqueo al día siguiente: 3 como mucho, y siempre te queda 1.</p>
           <button class="btn outlined block-wide" data-close>Entendido</button>
         </div>
       </div>
@@ -1444,7 +1444,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <button class="icon-btn back-btn" aria-label="Volver a Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
           <div class="row title-row"><h1 class="headline-medium">Modo estricto</h1><button class="icon-btn info-btn" aria-label="Qué cuenta como trampa" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
         </div>
-        <div class="set-row"><span class="col grow"><span class="body-large">Restar por trampas</span><span class="body-medium muted" data-strict-note>1 desbloqueo menos al día siguiente</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Restar desbloqueos por trampas"></button></div>
+        <div class="set-row"><span class="col grow"><span class="body-large">Penalizar trampas</span><span class="body-medium muted" data-strict-note>Si haces trampa, tendrás 1 desbloqueo menos al día siguiente</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Penalizar trampas"></button></div>
         <div class="col">
           <h2 class="title-small muted section-title">Últimos 30 días</h2>
           <p class="body-medium muted">Ninguna trampa.</p>
@@ -1460,7 +1460,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
             <p class="body-large">Forzar la detención de la app.</p>
             <p class="body-large">Adelantar la hora.</p>
           </div>
-          <p class="body-medium muted">Se restan 3 como mucho y siempre te queda 1.</p>
+          <p class="body-medium muted">Cada trampa resta 1 desbloqueo al día siguiente: 3 como mucho, y siempre te queda 1.</p>
           <button class="btn outlined block-wide" data-close>Entendido</button>
         </div>
       </div>
@@ -1478,7 +1478,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
         </div>
         <div class="row wrap-row"><span class="col grow" style="flex-basis: 11em;"><span class="title-medium">Acceso de uso</span><span class="body-medium muted">Para saber qué app tienes abierta y para tus estadísticas.</span></span><span class="controls"><span class="body-medium granted">Concedido</span></span></div>
         <div class="row wrap-row"><span class="col grow" style="flex-basis: 11em;"><span class="title-medium">Mostrar sobre otras apps</span><span class="body-medium muted">Para mostrar la pantalla de bloqueo encima de la app.</span></span><span class="controls"><span class="body-medium granted">Concedido</span></span></div>
-        <div class="row wrap-row"><span class="col grow" style="flex-basis: 11em;"><span class="title-medium">Notificaciones</span><span class="body-medium muted">Para avisarte y mostrar que el bloqueo está activo.</span></span><span class="controls"><span class="body-medium granted">Concedido</span></span></div>
+        <div class="row wrap-row"><span class="col grow" style="flex-basis: 11em;"><span class="title-medium">Notificaciones</span><span class="body-medium muted">Para avisarte y mostrar los usos que te quedan hoy.</span></span><span class="controls"><span class="body-medium granted">Concedido</span></span></div>
         <div class="row wrap-row"><span class="col grow" style="flex-basis: 11em;"><span class="title-medium">Batería sin restricciones</span><span class="body-medium muted">Recomendado: algunos teléfonos cierran el bloqueo para ahorrar batería.</span></span><span class="controls"><button class="btn" aria-label="Conceder batería sin restricciones">Conceder</button></span></div>
       </div>
       <div class="nav-bar"></div>
@@ -1985,7 +1985,7 @@ st.querySelectorAll('.content .set-row > .switch').forEach(b => b.addEventListen
 ['strict', 'strict-off'].forEach(id => {
   const root = document.getElementById(id), sw = root.querySelector('.switch'), note = root.querySelector('[data-strict-note]');
   let today = sw.classList.contains('on'), fresh = false;
-  const paint = on => { setSwitch(sw, on); note.textContent = today && !on ? 'Se apaga mañana' : '1 desbloqueo menos al día siguiente'; };
+  const paint = on => { setSwitch(sw, on); note.textContent = today && !on ? 'Se apaga mañana' : 'Si haces trampa, tendrás 1 desbloqueo menos al día siguiente'; };
   const undo = () => { today = fresh = false; paint(false); };
   sw.addEventListener('click', () => {
     const on = !sw.classList.contains('on');
