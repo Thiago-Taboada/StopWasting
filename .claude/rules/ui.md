@@ -27,4 +27,4 @@ Si hace falta el emulador: AVD `Medium_Phone_API_37.0`. Arrancarlo con `-no-snap
 ## Idiomas
 - Android elige `values-es`, `values-pt` o `values` (inglés). `localeFilters` deja fuera los demás idiomas de las librerías. Lint falla si falta una traducción.
 - Las fechas usan `appLocale()` y `rememberShortDate()` (`ui/AppLocale.kt`), nunca el idioma del teléfono directamente: puede no estar traducido.
-- Portugués: "app" es masculino ("bloqueado") y los días cambian de género ("na segunda", "no sábado"), por eso el día va tras dos puntos.
+- Portugués, siempre de Brasil: "Configurações" y no "Ajustes", "celular", "tela". "App" es masculino ("bloqueado") y los días van sin preposición ("Volta sábado"), porque cambia con el género ("na segunda", "no sábado").
