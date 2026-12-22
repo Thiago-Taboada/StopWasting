@@ -34,19 +34,53 @@
 
     <!-- Estadísticas -->
     <string name="stats_title">Uso</string>
-    <string name="stats_week_total">Apps bloqueadas, últimos 7 días: %1$s</string>
-    <string name="stats_change_more">Respecto a los 7 días anteriores: +%1$d %%</string>
-    <string name="stats_change_less">Respecto a los 7 días anteriores: −%1$d %%</string>
-    <string name="stats_change_same">Igual que los 7 días anteriores.</string>
-    <string name="stats_apps">Por app</string>
-    <string name="stats_no_usage">Sin uso de apps bloqueadas en los últimos 7 días.</string>
-    <string name="stats_activity">Actividad</string>
-    <string name="stats_this_week">7 días</string>
-    <string name="stats_last_week">7 anteriores</string>
-    <string name="stats_blocked_attempts">Intentos bloqueados</string>
-    <string name="stats_unlocks">Desbloqueos con tag</string>
-    <string name="stats_emergencies">Emergencias</string>
+    <string name="stats_period_week">Semana</string>
+    <string name="stats_period_month">Mes</string>
+    <string name="stats_average">Media al día en apps bloqueadas</string>
+    <string name="stats_average_line">media</string>
+    <string name="stats_previous_week">la semana anterior</string>
+    <string name="stats_previous_month">el mes anterior</string>
+    <string name="stats_less_than">%1$s menos que %2$s</string>
+    <string name="stats_more_than">%1$s más que %2$s</string>
+    <string name="stats_same_as">Igual que %1$s</string>
+    <string name="stats_less">%1$s menos</string>
+    <string name="stats_more">%1$s más</string>
+    <string name="stats_same">Igual</string>
+    <string name="stats_no_comparison">La comparación llegará con la segunda semana.</string>
+    <string name="stats_days_chart">Tiempo por día</string>
+    <string name="stats_today">Hoy</string>
+    <plurals name="stats_resisted">
+        <item quantity="one">Resististe %1$d de %2$d vez</item>
+        <item quantity="many">Resististe %1$d de %2$d veces</item>
+        <item quantity="other">Resististe %1$d de %2$d veces</item>
+    </plurals>
+    <string name="stats_resisted_previous">%1$d de %2$d %3$s</string>
+    <plurals name="stats_rest_tag">
+        <item quantity="one">La otra, con la tag.</item>
+        <item quantity="many">Las otras %1$d, con la tag.</item>
+        <item quantity="other">Las otras %1$d, con la tag.</item>
+    </plurals>
+    <plurals name="stats_rest_emergency">
+        <item quantity="one">La otra, por emergencia.</item>
+        <item quantity="many">Las otras %1$d, por emergencia.</item>
+        <item quantity="other">Las otras %1$d, por emergencia.</item>
+    </plurals>
+    <string name="stats_rest_both" tools:ignore="PluralsCandidate">Las otras %1$d: %2$d con la tag y %3$d por emergencia.</string>
+    <string name="stats_apps">Por app, media al día</string>
+    <string name="stats_hours">Cuándo lo intentas</string>
+    <string name="stats_hours_chart">Intentos por hora</string>
+    <string name="stats_hours_peak">Sobre todo de %1$d a %2$d h</string>
+    <string name="stats_hours_range">De %1$d a %2$d h</string>
+    <plurals name="stats_attempts">
+        <item quantity="one">%1$d intento</item>
+        <item quantity="many">%1$d intentos</item>
+        <item quantity="other">%1$d intentos</item>
+    </plurals>
+    <string name="stats_hour">%1$d h</string>
+    <string name="stats_empty_title">Aún no hay datos</string>
+    <string name="stats_no_usage">Aparecerán cuando uses tus apps bloqueadas.</string>
     <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours_only">%1$d h</string>
     <string name="stats_hours_minutes">%1$d h %2$d min</string>
 
     <!-- Límites -->

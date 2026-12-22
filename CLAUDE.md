@@ -48,7 +48,7 @@ La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.m
 | Bloqueo, timer, emergencia y permisos | Pasos 1 a 4 hechos y probados en el teléfono | `blocking/`, `timer/`, `onboarding/`, `rules/`, `data/`, `MainActivity.kt` | [.claude/rules/blocking.md](.claude/rules/blocking.md) |
 | Tags NFC | Pasos 2 y 4 hechos y probados en el teléfono (la recuperación de 24 h, solo con tests) | `nfc/`, `rules/TagRules.kt`, `rules/EmergencyRules.kt` | [.claude/rules/nfc.md](.claude/rules/nfc.md) |
 | Selección de apps | Paso 1 hecho y probado en el teléfono | `apps/` | [.claude/rules/apps.md](.claude/rules/apps.md) |
-| Estadísticas | Paso 5 hecho, sin probar | `stats/`, `data/AppDatabase.kt`, `rules/StatsRules.kt`, `app/schemas/` | [.claude/rules/stats.md](.claude/rules/stats.md) |
-| Interfaz y diseño | Diseño completo en la maqueta. En la app: partes 1 a 4 de 6 probadas en el teléfono | `ui/`, `settings/`, `design/` | [.claude/rules/ui.md](.claude/rules/ui.md), [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [pendientes](design/pendientes.md) |
+| Estadísticas | Paso 5 hecho y probado en el teléfono | `stats/`, `data/AppDatabase.kt`, `rules/StatsRules.kt`, `app/schemas/` | [.claude/rules/stats.md](.claude/rules/stats.md) |
+| Interfaz y diseño | Diseño completo en la maqueta. En la app: partes 1 a 5 de 6 probadas en el teléfono | `ui/`, `settings/`, `design/` | [.claude/rules/ui.md](.claude/rules/ui.md), [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [pendientes](design/pendientes.md) |
 
 Código en `app/src/main/java/io/github/thiagotaboada/stopwasting/`.

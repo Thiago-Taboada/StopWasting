@@ -79,11 +79,13 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 
 ## 6. Estadísticas
 
-Sección "Uso". Solo muestra las **apps bloqueadas**.
+Sección "Uso". Solo muestra las **apps bloqueadas**, por semana (7 días) o por mes (30).
 
-- Tiempo de uso por día (gráfico de barras de los últimos 7 días) y por app.
-- Comparativa de los **últimos 7 días** con los **7 anteriores** (no la semana de calendario, para comparar periodos completos).
-- Intentos bloqueados (veces que saltó la pantalla de bloqueo), desbloqueos con tag y usos de emergencia, en los dos periodos.
+- **Media al día** y comparación con el periodo anterior de la misma duración, en total y por app. Solo cuentan los **días completos**: hoy no entra, porque un día a medias siempre parecería una mejora. Si el periodo anterior no está entero, no se compara.
+- **Tiempo por día**, con hoy incluido y la media marcada.
+- **Veces que resististe:** intentos de abrir una app bloqueada menos los desbloqueos (con tag y de emergencia). Abrir la misma app otra vez en menos de 5 min es el mismo intento. Que el bloqueo salte al acabar un desbloqueo no es un intento.
+- **Cuándo lo intentas:** intentos en franjas de 2 h, a partir de 10 intentos.
+- El mes se ofrece cuando hay más de una semana de historial.
 - Registro de trampas y de caídas del servicio (paso 6).
 - **Origen de los datos:** el tiempo de uso sale de los eventos de `UsageStatsManager` (pasar a primer plano, salir y apagar la pantalla). Android solo guarda unos días de eventos, así que la app copia un **resumen diario de todas las apps** en Room cada 6 h y al abrir la pestaña. Un día guardado nunca baja: si el sistema ya borró parte de sus eventos, se conserva el valor mayor. Se guardan todas las apps, no solo las bloqueadas, para tener historial si se bloquea una app más adelante.
 - Los eventos propios (intentos, desbloqueos, emergencias) se guardan en Room al momento.

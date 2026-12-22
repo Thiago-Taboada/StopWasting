@@ -23,10 +23,10 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [x] **Deshacer durante 10 segundos.** Al bloquear una app, quitar un método de emergencia o encender el bloqueo. Devuelve exactamente el estado anterior, nunca algo más permisivo. Apagar el interruptor en ese plazo equivale a "Deshacer". Se pierde al salir de la pantalla. Límites no lo necesita: tiene "Guardar".
 - [x] **La notificación deja de ser un permiso obligatorio.** Hoy el servicio no arranca sin ella. Es necesaria solo para el aviso de 1 minuto y para ver el bloqueo activo. En el primer uso, "Continuar" se activa con los otros dos permisos.
 
-- [ ] **Uso compara medias de días completos.** Hoy no cuenta en la media ni en la comparación, porque a mediodía siempre parecería que vas mejor. Semana: últimos 7 días contra los 7 anteriores. Mes: 30 contra 30. Si el periodo anterior no está entero, no se compara. Actualizar SPEC §6.
-- [ ] **Veces que resististe.** Intentos menos desbloqueos (con tag y de emergencia), nunca por debajo de cero.
+- [x] **Uso compara medias de días completos.** Hoy no cuenta en la media ni en la comparación, porque a mediodía siempre parecería que vas mejor. Semana: últimos 7 días contra los 7 anteriores. Mes: 30 contra 30. Si el periodo anterior no está entero, no se compara. Actualizar SPEC §6.
+- [x] **Veces que resististe.** Intentos menos desbloqueos (con tag y de emergencia), nunca por debajo de cero.
   - Abrir la misma app varias veces en menos de 5 minutos cuenta como un solo intento; hoy cada apertura suma uno. Se agrupa al calcular, sin cambiar lo que se guarda.
-- [ ] **Hora con más intentos.** Franjas de 2 horas, con la hora que ya se guarda en cada evento. Se muestra a partir de 10 intentos.
+- [x] **Hora con más intentos.** Franjas de 2 horas, con la hora que ya se guarda en cada evento. Se muestra a partir de 10 intentos.
 
 ## Interfaz
 
@@ -45,7 +45,7 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [x] Aviso 1 minuto antes de que acabe el desbloqueo, activado por defecto. No sale si el desbloqueo dura 1 minuto.
 - [x] Fila "Batería sin restricciones": abre los ajustes de batería de Android, sin pedir ningún permiso nuevo.
 - [x] Ajustes sin ninguna tag: "Aún no se bloquea nada" y el botón para emparejar.
-- [ ] Pantalla Uso: selector semana y mes, barras que se eligen con el dedo, y el estado de los primeros días.
+- [x] Pantalla Uso: selector semana y mes, barras que se eligen con el dedo, y el estado de los primeros días.
 
 ## Orden para pasarlo a la app
 
@@ -55,5 +55,5 @@ Cada parte se prueba en el teléfono antes de seguir.
 2. ~~Pantalla de bloqueo y emergencia.~~ Hecha.
 3. ~~Apps y Tags, con sus reglas.~~ Hecha.
 4. ~~Resto de Ajustes: apagar el bloqueo, métodos de emergencia y aviso de 1 minuto.~~ Hecha.
-5. Uso.
+5. ~~Uso.~~ Hecha.
 6. Primer uso.

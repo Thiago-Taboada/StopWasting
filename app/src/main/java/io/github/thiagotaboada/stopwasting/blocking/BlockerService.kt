@@ -113,7 +113,10 @@ class BlockerService : Service() {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         .putExtra(BlockActivity.EXTRA_PACKAGE, current)
                 )
-                scope.launch { StatsRepository(this@BlockerService).log(StatEventType.BLOCKED_ATTEMPT, current) }
+                // When the unlock ends with the app open, the user didn't try to open anything.
+                if (current != previous) {
+                    scope.launch { StatsRepository(this@BlockerService).log(StatEventType.BLOCKED_ATTEMPT, current) }
+                }
             }
 
             // Decided once, when the last minute starts: it only matters if a blocked app is in use.

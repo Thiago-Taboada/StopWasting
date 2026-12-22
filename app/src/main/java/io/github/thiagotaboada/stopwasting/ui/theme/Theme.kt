@@ -6,6 +6,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -16,6 +17,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -104,6 +106,10 @@ private val DarkColors = darkColorScheme(
     surfaceContainerHigh = Color(0xFF133A23),
     surfaceContainerHighest = Color(0xFF1C452D),
 )
+
+/** Bars that aren't selected: a quieter green with 3:1 contrast against the background. */
+val ColorScheme.chartRest: Color
+    get() = if (surface.luminance() > 0.5f) Color(0xFF58946E) else Color(0xFF2F7A4A)
 
 private val BrandFont = FontFamily(Font(R.font.schibsted_grotesk_semibold, FontWeight.SemiBold))
 

@@ -3,8 +3,11 @@ package io.github.thiagotaboada.stopwasting.rules
 import io.github.thiagotaboada.stopwasting.rules.UsageEvent.Kind.PAUSED
 import io.github.thiagotaboada.stopwasting.rules.UsageEvent.Kind.RESUMED
 import io.github.thiagotaboada.stopwasting.rules.UsageEvent.Kind.SCREEN_OFF
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StatsRulesTest {
@@ -51,32 +54,94 @@ class StatsRulesTest {
         assertEquals(10L, UsageRules.merge(null, 10))
     }
 
-    @Test
-    fun summaryCountsOnlyBlockedAppsAndSplitsWeeks() {
-        val today = 100L
-        val usage = listOf(
-            DailyUsage(100, "social", 30), DailyUsage(95, "social", 10),
-            DailyUsage(93, "social", 5), DailyUsage(100, "maps", 999), // day 93 is last week
-            DailyUsage(90, "video", 7),
-        )
-        val events = listOf(
-            StatEvent(StatEventType.BLOCKED_ATTEMPT, 100), StatEvent(StatEventType.UNLOCK, 99),
-            StatEvent(StatEventType.EMERGENCY, 92), StatEvent(StatEventType.BLOCKED_ATTEMPT, 80),
-        )
-        val summary = StatsRules.summarize(usage, events, setOf("social", "video"), today)
+    private val today = 100L
+    private val minute = 60_000L
+    private val day = 24 * 60 * minute
+    private val blocked = setOf("social", "video")
 
-        assertEquals(listOf(0L, 10L, 0L, 0L, 0L, 0L, 30L), summary.perDayMs)
-        assertEquals(40L, summary.thisWeekMs)
-        assertEquals(12L, summary.lastWeekMs)
-        assertEquals(listOf("social" to 40L), summary.perAppMs)
-        assertEquals(PeriodCounts(blockedAttempts = 1, unlocks = 1), summary.thisWeek)
-        assertEquals(PeriodCounts(emergencies = 1), summary.lastWeek)
+    private fun used(d: Long, pkg: String, minutes: Long) = DailyUsage(d, pkg, minutes * minute)
+
+    private fun event(type: StatEventType, d: Long, pkg: String = "social", hour: Int = 12, min: Int = 0) =
+        StatEvent(type, d, pkg, d * day + (hour * 60 + min) * minute)
+
+    private fun attempt(d: Long, pkg: String = "social", hour: Int = 12, min: Int = 0) =
+        event(StatEventType.BLOCKED_ATTEMPT, d, pkg, hour, min)
+
+    private fun week(usage: List<DailyUsage>, events: List<StatEvent> = emptyList()) =
+        StatsRules.summarize(usage, events, blocked, StatsPeriod.WEEK, today, ZoneOffset.UTC)
+
+    @Test
+    fun averageLeavesTodayOut() {
+        // 60 min on each of the six complete days, and a short today.
+        val summary = week((94L..99L).map { used(it, "social", 60) } + used(100, "social", 6) + used(99, "maps", 500))
+        assertEquals(60L, summary.averageMinutes)
+        assertEquals(listOf(60L, 60L, 60L, 60L, 60L, 60L, 6L), summary.perDayMinutes)
+        assertEquals(listOf(AppAverage("social", 60, null)), summary.perApp)
     }
 
     @Test
-    fun percentChange() {
-        assertEquals(-25, StatsRules.percentChange(75, 100))
-        assertEquals(50, StatsRules.percentChange(150, 100))
-        assertNull(StatsRules.percentChange(10, 0))
+    fun comparesOnlyWithAWholePreviousPeriod() {
+        val current = (94L..100L).map { used(it, "social", 60) }
+        val previous = (87L..93L).map { used(it, "social", 90) }
+        assertEquals(90L, week(current + previous).previousAverageMinutes)
+        assertEquals(90L, week(current + previous).perApp.single().previousMinutes)
+        assertNull(week(current + previous.drop(1)).previousAverageMinutes)
+    }
+
+    @Test
+    fun aDayWithoutBlockedAppsStillCounts() {
+        // The phone was used, so the history exists: that day is a real zero.
+        val summary = week(listOf(used(94, "social", 60), used(95, "maps", 5), used(99, "social", 60)))
+        assertEquals(20L, summary.averageMinutes)
+    }
+
+    @Test
+    fun firstDaysShowOnlyWhatExists() {
+        val summary = week(listOf(used(98, "social", 40), used(99, "social", 20), used(100, "social", 5)))
+        assertEquals(98L, summary.firstDay)
+        assertEquals(listOf(40L, 20L, 5L), summary.perDayMinutes)
+        assertEquals(30L, summary.averageMinutes)
+        assertFalse(summary.hasMonth)
+        assertTrue(week(listOf(used(93, "social", 1))).hasMonth)
+    }
+
+    @Test
+    fun repeatedAttemptsCountOnce() {
+        val summary = week(
+            listOf(used(94, "social", 1)),
+            listOf(
+                attempt(99, min = 0), attempt(99, min = 2), attempt(99, min = 4), // one
+                attempt(99, min = 5), // five minutes after the counted one
+                attempt(99, pkg = "video", min = 1), // another app
+            ),
+        )
+        assertEquals(3, summary.attempts.total)
+    }
+
+    @Test
+    fun resistedAreTheOnesNotUnlocked() {
+        val summary = week(
+            listOf(used(94, "social", 1)),
+            listOf(attempt(95), attempt(96), attempt(97), event(StatEventType.UNLOCK, 95), event(StatEventType.EMERGENCY, 96)),
+        )
+        assertEquals(Attempts(total = 3, withTag = 1, emergencies = 1), summary.attempts)
+        assertEquals(1, summary.attempts.resisted)
+    }
+
+    @Test
+    fun resistedIsNeverNegative() {
+        val summary = week(listOf(used(94, "social", 1)), listOf(event(StatEventType.UNLOCK, 95)))
+        assertEquals(0, summary.attempts.resisted)
+    }
+
+    @Test
+    fun hoursNeedEnoughAttempts() {
+        val usage = listOf(used(94, "social", 1))
+        val night = (0 until 9).map { attempt(94L + it % 6, hour = 22, min = it * 6) }
+        assertNull(week(usage, night).attemptsBySlot)
+        val slots = week(usage, night + attempt(98, hour = 1)).attemptsBySlot!!
+        assertEquals(12, slots.size)
+        assertEquals(9, slots[11])
+        assertEquals(1, slots[0])
     }
 }

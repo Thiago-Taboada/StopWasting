@@ -33,7 +33,7 @@ class StatsRepository(private val context: Context) {
 
     fun eventsSince(fromDay: Long): Flow<List<StatEvent>> = dao.eventsSince(fromDay).map { rows ->
         rows.mapNotNull { row ->
-            StatEventType.entries.firstOrNull { it.name == row.type }?.let { StatEvent(it, row.day) }
+            StatEventType.entries.firstOrNull { it.name == row.type }?.let { StatEvent(it, row.day, row.packageName, row.wallMs) }
         }
     }
 

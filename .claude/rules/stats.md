@@ -15,8 +15,9 @@ paths:
 - Reglas puras (`rules/StatsRules.kt`, con tests):
   - `UsageRules.foregroundByPackage`: suma sesiones; un resume cierra la app que estaba delante y apagar la pantalla cierra todo.
   - `UsageRules.merge`: un día guardado nunca baja.
-  - `StatsRules.summarize`: últimos 7 días contra los 7 anteriores, solo apps bloqueadas.
-- `StatsScreen` es la sección "Uso": barras dibujadas con `Canvas` (sin librerías de gráficos), lista por app y tabla de actividad.
+  - `StatsRules.summarize`: medias de días completos (hoy no cuenta), comparación solo si el periodo anterior está entero, intentos agrupados (5 min por app) y franjas de 2 h a partir de 10 intentos. Trabaja en minutos enteros para que las cifras cuadren.
+- `StatsScreen` es la sección "Uso". `BarChart` dibuja las barras con `Canvas` (sin librerías): se eligen tocando o deslizando, y para el lector de pantalla es un control deslizante. El tono de las barras no elegidas es `ColorScheme.chartRest`.
+- El intento se registra solo si la app de delante **cambia**; al acabar un desbloqueo con la app abierta no cuenta.
 
 ## Pendiente
 - Trampas y caídas del servicio (paso 6), como nuevos tipos de `StatEventType`.
