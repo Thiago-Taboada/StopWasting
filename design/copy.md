@@ -199,3 +199,5 @@ Sustituye a `stats_week_total`, `stats_change_*`, `stats_activity`, `stats_this_
 | `settings_no_tags` / `_detail` | Aún no se bloquea nada / Falta emparejar una tag |
 
 `apps_no_results` *(nueva)*: "Ninguna app con ese nombre."
+
+Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo enciendas" (bloqueo apagado sin fecha), `service_notification_off` "Ahora no se bloquea nada" y `notice_channel_name` "Aviso antes de que acabe".

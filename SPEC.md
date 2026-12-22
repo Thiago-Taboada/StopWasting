@@ -16,7 +16,7 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - **Permisos** (se piden en el onboarding):
   - Acceso de uso (`PACKAGE_USAGE_STATS`).
   - Mostrar sobre otras apps (`SYSTEM_ALERT_WINDOW`).
-  - Notificaciones, para la notificación permanente del servicio.
+  - Notificaciones (opcional), para el aviso de 1 minuto y para ver que el bloqueo está activo.
 - **Limitación aceptada:** la app bloqueada puede verse ~0,5 s antes de que aparezca la pantalla de bloqueo.
 
 ### Contenido de la pantalla de bloqueo
@@ -25,6 +25,12 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - Usos de hoy y usos restantes.
 - Penalizaciones aplicadas hoy y su motivo.
 - Acceso al desbloqueo de emergencia.
+
+### Encender y apagar
+
+- El bloqueo se apaga y enciende en Ajustes. **Encenderlo** es inmediato. **Apagarlo** empieza **al día siguiente**, "solo mañana" (vuelve solo) o hasta encenderlo, tras una única confirmación, y se puede cancelar hasta entonces.
+- **Aviso:** una notificación 1 min antes de que acabe el desbloqueo, si hay una app bloqueada en uso. Activado por defecto; no sale en desbloqueos de 1 min.
+- El permiso de notificaciones es opcional: el bloqueo funciona sin él.
 
 ## 2. Tags NFC
 
@@ -108,6 +114,7 @@ Filosofía: **fricción, no cárcel**. No se usa administrador de dispositivo.
 - **Dos vías**, a elegir:
   - Esperar **15 min** con la pantalla abierta (si sales o la apagas, el contador se reinicia; la pantalla no se apaga sola mientras tanto).
   - Escribir un **texto largo aleatorio**, con el pegado desactivado: 200 caracteres de mayúsculas y números, sin caracteres que se confundan (0/O, 1/I/L), que se escriben en 40 bloques de 5. No cuentan los espacios ni las mayúsculas. Se rechaza cualquier cambio que añada más de un carácter a la vez. Volver atrás conserva los bloques terminados.
+- En Ajustes se elige qué vías están disponibles. Quitar una es inmediato (se puede deshacer durante 10 s); devolverla se aplica al día siguiente. Siempre queda al menos una.
 - Da **5 min** de uso.
 - Máximo **1 al día**, como uso **extra** que no consume los usos normales.
 - **Ignora el cooldown**; al terminar, empieza un cooldown normal.

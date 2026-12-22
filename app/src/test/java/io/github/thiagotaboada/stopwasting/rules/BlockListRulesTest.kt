@@ -47,7 +47,15 @@ class BlockListRulesTest {
 
     @Test
     fun nothingIsBlockedWithoutTags() {
-        assertEquals(emptySet<String>(), BlockListRules.enforced(list, hasTags = false, today))
-        assertEquals(list.apps, BlockListRules.enforced(list, hasTags = true, today))
+        assertEquals(emptySet<String>(), BlockListRules.enforced(list, hasTags = false, BlockSwitch.ON, today))
+        assertEquals(list.apps, BlockListRules.enforced(list, hasTags = true, BlockSwitch.ON, today))
+    }
+
+    @Test
+    fun nothingIsBlockedWhileTurnedOff() {
+        val switch = BlockSwitch.offTomorrow(today, onlyOneDay = true)
+        assertEquals(list.apps, BlockListRules.enforced(list, hasTags = true, switch, today))
+        assertEquals(emptySet<String>(), BlockListRules.enforced(list, hasTags = true, switch, today + 1))
+        assertEquals(list.apps, BlockListRules.enforced(list, hasTags = true, switch, today + 2))
     }
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -34,7 +35,12 @@ import io.github.thiagotaboada.stopwasting.ui.SubScreen
 
 /** First screen until the required permissions are granted. */
 @Composable
-fun OnboardingScreen(status: PermissionStatus, onPermissionChanged: () -> Unit, modifier: Modifier = Modifier) {
+fun OnboardingScreen(
+    status: PermissionStatus,
+    onPermissionChanged: () -> Unit,
+    onContinue: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -42,6 +48,11 @@ fun OnboardingScreen(status: PermissionStatus, onPermissionChanged: () -> Unit, 
         Text(stringResource(R.string.onboarding_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.onboarding_intro), style = MaterialTheme.typography.bodyLarge)
         PermissionRows(status, onPermissionChanged)
+        Button(
+            onClick = onContinue,
+            enabled = status.canBlock,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) { Text(stringResource(R.string.onboarding_continue)) }
     }
 }
 

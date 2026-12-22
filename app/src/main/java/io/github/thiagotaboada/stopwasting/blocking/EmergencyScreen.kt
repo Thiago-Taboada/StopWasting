@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.thiagotaboada.stopwasting.R
+import io.github.thiagotaboada.stopwasting.rules.EmergencyMethod
 import io.github.thiagotaboada.stopwasting.rules.EmergencyRules
 import io.github.thiagotaboada.stopwasting.rules.TypingProgress
 import io.github.thiagotaboada.stopwasting.ui.CountdownFrame
@@ -59,18 +60,24 @@ private enum class Mode { CHOOSE, WAIT, TYPE }
 
 /** Earns the daily emergency unlock. [onEarned] is called once the chosen challenge is done. */
 @Composable
-fun EmergencyScreen(onBack: () -> Unit, onEarned: () -> Unit) {
-    var mode by rememberSaveable { mutableStateOf(Mode.CHOOSE) }
+fun EmergencyScreen(methods: Set<EmergencyMethod>, onBack: () -> Unit, onEarned: () -> Unit) {
+    // With a single method there is nothing to choose.
+    val first = when (methods.singleOrNull()) {
+        EmergencyMethod.WAIT -> Mode.WAIT
+        EmergencyMethod.TYPE -> Mode.TYPE
+        null -> Mode.CHOOSE
+    }
+    var mode by rememberSaveable { mutableStateOf(first) }
     // Kept here so going back to choose doesn't lose what was already typed.
     val text = rememberSaveable { EmergencyRules.randomText() }
     var doneBlocks by rememberSaveable { mutableIntStateOf(0) }
-    val toChoose = { mode = Mode.CHOOSE }
+    val back = { if (mode == first) onBack() else mode = first }
 
-    BackHandler { if (mode == Mode.CHOOSE) onBack() else toChoose() }
+    BackHandler(onBack = back)
     when (mode) {
         Mode.CHOOSE -> ChooseScreen(onWait = { mode = Mode.WAIT }, onType = { mode = Mode.TYPE }, onBack = onBack)
-        Mode.WAIT -> WaitScreen(onBack = toChoose, onDone = onEarned)
-        Mode.TYPE -> TypeScreen(text, doneBlocks, { doneBlocks = it }, onBack = toChoose, onDone = onEarned)
+        Mode.WAIT -> WaitScreen(onBack = back, onDone = onEarned)
+        Mode.TYPE -> TypeScreen(text, doneBlocks, { doneBlocks = it }, onBack = back, onDone = onEarned)
     }
 }
 

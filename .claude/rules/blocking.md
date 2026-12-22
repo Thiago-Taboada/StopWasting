@@ -11,8 +11,10 @@ paths:
 
 ## Cómo funciona
 - `BlockerService` (foreground service, tipo `specialUse`) consulta `UsageStatsManager.queryEvents` cada 500 ms con una ventana de 5 s y toma el último `ACTIVITY_RESUMED` como app en primer plano.
-- La decisión de bloquear está en `rules/BlockRules.kt` (`shouldShowBlock`): dispara cuando la app de primer plano **cambia** a una bloqueada, o cuando **termina el desbloqueo** con una app bloqueada delante. Nunca durante un desbloqueo.
-- **Sin ninguna tag no se bloquea nada** (`BlockListRules.enforced`). Las apps en vigor hoy también salen de ahí; ver `apps.md`.
+- La decisión de bloquear está en `rules/BlockRules.kt` (`shouldShowBlock`): dispara cuando la app de primer plano **cambia** a una bloqueada, o cuando la app de delante **deja de estar permitida** (termina el desbloqueo, o el bloqueo vuelve a medianoche). Nunca durante un desbloqueo.
+- **Interruptor y emergencia** (`rules/ProtectionRules.kt`, con tests, y `ProtectionStore`): apagar el bloqueo empieza al día siguiente, por un día o hasta encenderlo; encender es inmediato. Quitar un método de emergencia es inmediato, devolverlo se aplica al día siguiente y siempre queda uno. Con un solo método, `EmergencyScreen` lo abre directamente.
+- **Aviso de 1 minuto** (`NoticeRules`): el servicio lo decide una vez, al empezar el último minuto, y solo si hay una app bloqueada delante. Canal propio de importancia alta.
+- **Sin ninguna tag no se bloquea nada**, ni con el bloqueo apagado (`BlockListRules.enforced`). La notificación permanente dice entonces "Ahora no se bloquea nada". Las apps en vigor hoy también salen de ahí; ver `apps.md`.
 - **Desbloqueo:** al escanear una tag emparejada en `BlockActivity`, `UnlockStore.startUnlock()` comprueba las reglas y guarda la sesión en una sola transacción de DataStore. Si las reglas no lo permiten, no pasa nada y la pantalla ya muestra el motivo.
 - **Reglas del timer** (`rules/UnlockRules.kt`, con tests): duración, cooldown desde el final del desbloqueo y límite diario. La sesión se mide con `elapsedRealtime` y va ligada a `Settings.Global.BOOT_COUNT`. `trustedWallMs` deriva la hora del reloj monotónico mientras dura el arranque, así que cambiar la hora no da un día nuevo ni salta el cooldown. Tras reiniciar se usa la hora del teléfono.
 - **Configuración** (`rules/TimerConfig.kt` y `timer/`): `ConfigRules.change` aplica enseguida lo que endurece (campo por campo) y deja el resto como `pending` para el día siguiente. `LimitsScreen` (Ajustes → Límites) edita un borrador y lo guarda con un botón; cada ajuste muestra el valor de hoy si es distinto.
@@ -28,7 +30,8 @@ paths:
 - `OnboardingScreen` (primer uso) y `PermissionsScreen` (Ajustes → Permisos) comparten las filas. La segunda añade "Batería sin restricciones", que solo abre los ajustes de Android y no es obligatoria.
 - `PermissionStatus.of(context)` lee los tres permisos: acceso de uso, mostrar sobre otras apps y notificaciones.
 - `MainActivity` los vuelve a leer en cada `onResume`, porque se conceden en pantallas del sistema.
-- El servicio arranca solo si están todos concedidos (`BlockerService.startIfAllowed`).
+- El servicio arranca con los dos imprescindibles (`canBlock`: uso y mostrar encima). Las notificaciones son opcionales.
+- `MainActivity` decide al abrir si muestra el onboarding; se sale con "Continuar". Si se retira un permiso con la app abierta, Ajustes lo avisa.
 
 ## Pendiente
 - Modo estricto (paso 6): penalizaciones que restan usos al día siguiente.

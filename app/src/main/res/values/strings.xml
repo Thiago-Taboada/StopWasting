@@ -5,6 +5,7 @@
     <!-- Onboarding -->
     <string name="onboarding_title">Permisos necesarios</string>
     <string name="onboarding_intro">Solo sirven para bloquear apps. Ningún dato sale de tu teléfono.</string>
+    <string name="onboarding_continue">Continuar</string>
     <string name="permission_usage_title">Acceso de uso</string>
     <string name="permission_usage_description">Para saber qué app tienes abierta y para tus estadísticas.</string>
     <string name="permission_overlay_title">Mostrar sobre otras apps</string>
@@ -143,10 +144,34 @@
     <!-- Servicio -->
     <string name="service_channel_name">Bloqueo activo</string>
     <string name="service_notification_text">El bloqueo está activo</string>
+    <string name="service_notification_off">Ahora no se bloquea nada</string>
+    <string name="notice_channel_name">Aviso antes de que acabe</string>
+    <string name="notice_one_minute">Queda 1 minuto</string>
 
     <!-- Ajustes -->
     <string name="settings_title">Ajustes</string>
     <string name="settings_block_on">Bloqueo activo</string>
+    <string name="settings_block_off">Bloqueo apagado</string>
+    <string name="settings_block_broken">El bloqueo no funciona</string>
+    <string name="settings_missing_usage">Falta el acceso de uso</string>
+    <string name="settings_missing_overlay">Falta mostrar sobre otras apps</string>
+    <string name="settings_off_pending_day">Se apaga mañana, solo por un día</string>
+    <string name="settings_off_pending_until">Se apaga mañana</string>
+    <string name="settings_back_on">Vuelve el %1$s</string>
+    <string name="settings_off_until_detail">Hasta que lo enciendas</string>
+    <string name="settings_off_title">¿Apagar el bloqueo?</string>
+    <string name="settings_off_body">Hoy sigue activo. Se apagará mañana.</string>
+    <string name="settings_off_day">Solo mañana</string>
+    <string name="settings_off_day_detail">El %1$s vuelve solo.</string>
+    <string name="settings_off_until">Hasta que lo encienda</string>
+    <string name="settings_off_keep">Mantener encendido</string>
+    <string name="settings_off_confirm">Apagar mañana</string>
+    <string name="settings_emergency">Emergencia</string>
+    <string name="settings_emergency_both">Esperar o escribir</string>
+    <string name="settings_emergency_last">Siempre queda al menos uno</string>
+    <string name="settings_from_tomorrow">Desde mañana</string>
+    <string name="settings_notice">Avisar antes de que acabe</string>
+    <string name="settings_notice_value">1 minuto antes</string>
     <string name="settings_no_tags">Aún no se bloquea nada</string>
     <string name="settings_no_tags_detail">Falta emparejar una tag</string>
     <string name="settings_apps_none">Ninguna app elegida</string>
@@ -164,11 +189,19 @@
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_permissions">Permisos</string>
     <string name="settings_permissions_ok">Todo concedido</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">Falta uno</item>
+        <item quantity="many">Faltan %1$d</item>
+        <item quantity="other">Faltan %1$d</item>
+    </plurals>
     <string name="settings_footer">Ningún dato sale de tu teléfono.\nStopWasting %1$s</string>
 
     <!-- Común -->
     <string name="undo">Deshacer</string>
     <string name="undo_app_blocked">%1$s bloqueada</string>
+    <string name="undo_method_removed">Método quitado</string>
+    <string name="undo_block_on">Bloqueo encendido</string>
+    <string name="done">Hecho</string>
     <string name="step">Paso %1$d de %2$d</string>
     <string name="back">Volver</string>
     <string name="info_open">Información sobre %1$s</string>

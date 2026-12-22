@@ -18,10 +18,10 @@ Llevan test y hay que actualizar `SPEC.md`.
   - Afecta a `TagRules` (con tests) y SPEC §2.
 
 - [x] **Liberar una app desde la lista se aplica al día siguiente.** Bloquearla es inmediato. Volver a encender el interruptor antes de mañana cancela el cambio. Hoy es inmediato en los dos sentidos.
-- [ ] **Encender y apagar el bloqueo.** Encender es inmediato; apagar empieza mañana, "solo mañana" (vuelve solo al día siguiente) o hasta encenderlo. Se puede cancelar hasta que llega. Se usa el mismo día de confianza que en Límites, para que cambiar la hora no lo adelante.
-- [ ] **Métodos de emergencia configurables.** Quitar uno es inmediato; volver a ponerlo, al día siguiente. Siempre queda al menos uno en vigor. Con uno solo, el botón "Emergencia" del bloqueo lo abre directamente.
-- [ ] **Deshacer durante 10 segundos.** Hecho en Apps; falta en Ajustes. Al bloquear una app, quitar un método de emergencia o encender el bloqueo. Devuelve exactamente el estado anterior, nunca algo más permisivo. Apagar el interruptor en ese plazo equivale a "Deshacer". Se pierde al salir de la pantalla. Límites no lo necesita: tiene "Guardar".
-- [ ] **La notificación deja de ser un permiso obligatorio.** Hoy el servicio no arranca sin ella. Es necesaria solo para el aviso de 1 minuto y para ver el bloqueo activo. En el primer uso, "Continuar" se activa con los otros dos permisos.
+- [x] **Encender y apagar el bloqueo.** Encender es inmediato; apagar empieza mañana, "solo mañana" (vuelve solo al día siguiente) o hasta encenderlo. Se puede cancelar hasta que llega. Se usa el mismo día de confianza que en Límites, para que cambiar la hora no lo adelante.
+- [x] **Métodos de emergencia configurables.** Quitar uno es inmediato; volver a ponerlo, al día siguiente. Siempre queda al menos uno en vigor. Con uno solo, el botón "Emergencia" del bloqueo lo abre directamente.
+- [x] **Deshacer durante 10 segundos.** Al bloquear una app, quitar un método de emergencia o encender el bloqueo. Devuelve exactamente el estado anterior, nunca algo más permisivo. Apagar el interruptor en ese plazo equivale a "Deshacer". Se pierde al salir de la pantalla. Límites no lo necesita: tiene "Guardar".
+- [x] **La notificación deja de ser un permiso obligatorio.** Hoy el servicio no arranca sin ella. Es necesaria solo para el aviso de 1 minuto y para ver el bloqueo activo. En el primer uso, "Continuar" se activa con los otros dos permisos.
 
 - [ ] **Uso compara medias de días completos.** Hoy no cuenta en la media ni en la comparación, porque a mediodía siempre parecería que vas mejor. Semana: últimos 7 días contra los 7 anteriores. Mes: 30 contra 30. Si el periodo anterior no está entero, no se compara. Actualizar SPEC §6.
 - [ ] **Veces que resististe.** Intentos menos desbloqueos (con tag y de emergencia), nunca por debajo de cero.
@@ -42,7 +42,7 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [x] Barra de navegación flotante a medida, con nombres para el lector de pantalla y espacio para la barra de gestos.
 - [x] Tema propio claro y oscuro, con Schibsted Grotesk incluida en la app.
 - [x] Pestaña Ajustes en lugar de Límites, con Límites y Permisos como subpantallas, y tema Sistema, Claro u Oscuro.
-- [ ] Aviso 1 minuto antes de que acabe el desbloqueo, activado por defecto. No sale si el desbloqueo dura 1 minuto.
+- [x] Aviso 1 minuto antes de que acabe el desbloqueo, activado por defecto. No sale si el desbloqueo dura 1 minuto.
 - [x] Fila "Batería sin restricciones": abre los ajustes de batería de Android, sin pedir ningún permiso nuevo.
 - [x] Ajustes sin ninguna tag: "Aún no se bloquea nada" y el botón para emparejar.
 - [ ] Pantalla Uso: selector semana y mes, barras que se eligen con el dedo, y el estado de los primeros días.
@@ -54,6 +54,6 @@ Cada parte se prueba en el teléfono antes de seguir.
 1. ~~Base visual: tema, fuentes, barra flotante y Ajustes con Límites dentro.~~ Hecha.
 2. ~~Pantalla de bloqueo y emergencia.~~ Hecha.
 3. ~~Apps y Tags, con sus reglas.~~ Hecha.
-4. Resto de Ajustes: apagar el bloqueo, métodos de emergencia y aviso de 1 minuto.
+4. ~~Resto de Ajustes: apagar el bloqueo, métodos de emergencia y aviso de 1 minuto.~~ Hecha.
 5. Uso.
 6. Primer uso.

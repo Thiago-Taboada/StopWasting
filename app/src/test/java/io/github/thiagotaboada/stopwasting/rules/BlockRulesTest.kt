@@ -12,8 +12,8 @@ class BlockRulesTest {
         current: String?,
         previous: String?,
         unlocked: Boolean = false,
-        wasUnlocked: Boolean = false,
-    ) = shouldShowBlock(current, previous, blocked, unlocked, wasUnlocked)
+        wasAllowed: Boolean = false,
+    ) = shouldShowBlock(current, previous, blocked, unlocked, wasAllowed)
 
     @Test
     fun blocksWhenSwitchingToBlockedApp() {
@@ -37,11 +37,11 @@ class BlockRulesTest {
 
     @Test
     fun allowsBlockedAppWhileUnlocked() {
-        assertFalse(check(ig, "com.launcher", unlocked = true, wasUnlocked = true))
+        assertFalse(check(ig, "com.launcher", unlocked = true, wasAllowed = true))
     }
 
     @Test
     fun blocksWhenUnlockEndsWithAppInFront() {
-        assertTrue(check(ig, ig, unlocked = false, wasUnlocked = true))
+        assertTrue(check(ig, ig, unlocked = false, wasAllowed = true))
     }
 }

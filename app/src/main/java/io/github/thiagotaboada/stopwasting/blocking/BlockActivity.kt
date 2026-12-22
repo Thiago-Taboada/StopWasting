@@ -110,6 +110,7 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
     val paired by tagStore.paired.collectAsState(initial = null)
     val unlockState by unlockStore.state.collectAsState(initial = null)
     val configState by configStore.state.collectAsState(initial = null)
+    val emergencyMethods by remember { ProtectionStore(context).methods }.collectAsState(initial = null)
     var wrongTag by remember { mutableStateOf(false) }
     var emergency by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -148,8 +149,10 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
     }
 
     Surface(modifier = Modifier.fillMaxSize()) {
-        if (emergency) {
+        val methods = unlockState?.let { emergencyMethods?.available(UnlockRules.today(it, now)) }
+        if (emergency && methods != null) {
             EmergencyScreen(
+                methods = methods,
                 onBack = { emergency = false },
                 onEarned = {
                     scope.launch {

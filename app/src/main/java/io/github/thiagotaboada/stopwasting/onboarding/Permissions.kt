@@ -10,7 +10,9 @@ import android.os.Process
 import android.provider.Settings
 
 data class PermissionStatus(val usage: Boolean, val overlay: Boolean, val notifications: Boolean) {
-    val allGranted get() = usage && overlay && notifications
+    /** Blocking works without notifications; they only show the notice and the status. */
+    val canBlock get() = usage && overlay
+    val missing get() = listOf(usage, overlay, notifications).count { !it }
 
     companion object {
         fun of(context: Context) = PermissionStatus(
@@ -41,6 +43,4 @@ object Permissions {
     /** Recommended, not required: some phones stop the service to save battery. */
     fun isBatteryUnrestricted(context: Context): Boolean =
         context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
-
-    fun allGranted(context: Context): Boolean = PermissionStatus.of(context).allGranted
 }

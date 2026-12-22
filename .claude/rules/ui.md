@@ -15,6 +15,7 @@ La referencia visual es `design/screens.html` (servidor "design" de `.claude/lau
 - **Fuente:** `res/font/schibsted_grotesk_semibold.ttf`, solo en los roles Display Medium y Headline. Es la de `design/fonts/` fijada en 600 y reducida a latín. Su licencia (OFL) va en `assets/licenses/` y debe acompañar siempre a la app.
 - **Navegación:** `MainScreen` (`MainActivity.kt`) guarda el destino y la subpágina de Ajustes. `FloatingNavBar` se oculta en las subpáginas.
 - **Piezas comunes** (`ui/`): `ScanFrame`, `HeroScanFrame` y `CountdownFrame` (marco de la marca), `SubScreen` (página con flecha de volver), `ScreenTitle` (título con ⓘ opcional), `FocusScreen` (contexto arriba, lo principal en el centro y salidas abajo), `AppSheet` e `InfoSheet` (paneles inferiores), `WrapRow` (texto con controles que bajan de línea), `SegmentMeter` y `StepMeter`, y `rememberUndo` (snackbar "Deshacer"; el host está en `MainScreen`).
+- **Ajustes** (`settings/SettingsScreen.kt`): `BlockStatus` muestra un solo estado: falta un permiso, sin tags, encendido, se apaga mañana o apagado. El panel de emergencia tiene su propio snackbar, porque el de la pantalla quedaría detrás.
 - **Iconos:** vectores propios `ic_*`, de trazo. Se tiñen desde el tema.
 - **Letra grande:** las filas con controles usan `WrapRow`.
 

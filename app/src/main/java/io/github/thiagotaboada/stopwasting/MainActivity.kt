@@ -32,14 +32,22 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        status = PermissionStatus.of(this)
         setContent {
+            // Decided at launch, so granting the last required permission doesn't skip the optional one.
+            var onboarding by rememberSaveable { mutableStateOf(!status.canBlock) }
             StopWastingTheme {
-                if (status.allGranted) {
-                    MainScreen(status, onPermissionChanged = ::refresh)
-                } else {
+                if (onboarding) {
                     Scaffold { padding ->
-                        OnboardingScreen(status, onPermissionChanged = ::refresh, modifier = Modifier.padding(padding))
+                        OnboardingScreen(
+                            status = status,
+                            onPermissionChanged = ::refresh,
+                            onContinue = { onboarding = false },
+                            modifier = Modifier.padding(padding),
+                        )
                     }
+                } else {
+                    MainScreen(status, onPermissionChanged = ::refresh)
                 }
             }
         }
@@ -72,6 +80,7 @@ private fun MainScreen(status: PermissionStatus, onPermissionChanged: () -> Unit
             Destination.TAGS -> TagsScreen(snackbar, modifier)
             Destination.USAGE -> StatsScreen(modifier)
             Destination.SETTINGS -> SettingsScreen(
+                snackbar = snackbar,
                 page = page,
                 onPageChange = { page = it },
                 permissions = status,

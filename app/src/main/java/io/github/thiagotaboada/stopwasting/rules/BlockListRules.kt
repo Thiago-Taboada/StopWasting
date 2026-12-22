@@ -13,9 +13,12 @@ object BlockListRules {
     fun inForce(list: BlockList, today: Long): Set<String> =
         list.apps.filterTo(mutableSetOf()) { app -> list.releases[app].let { it == null || today < it } }
 
-    /** Apps to block right now. Without a paired tag nothing is, as there would be no way to unlock. */
-    fun enforced(list: BlockList, hasTags: Boolean, today: Long): Set<String> =
-        if (hasTags) inForce(list, today) else emptySet()
+    /**
+     * Apps to block right now: none while blocking is off, or without a paired tag, as there would
+     * be no way to unlock.
+     */
+    fun enforced(list: BlockList, hasTags: Boolean, switch: BlockSwitch, today: Long): Set<String> =
+        if (hasTags && switch.isOn(today)) inForce(list, today) else emptySet()
 
     /** Also cancels a release that was waiting. */
     fun block(list: BlockList, app: String, today: Long): BlockList =

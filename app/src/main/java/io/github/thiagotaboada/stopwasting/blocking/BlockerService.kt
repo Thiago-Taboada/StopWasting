@@ -15,10 +15,12 @@ import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
-import io.github.thiagotaboada.stopwasting.onboarding.Permissions
+import io.github.thiagotaboada.stopwasting.onboarding.PermissionStatus
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.rules.BlockList
 import io.github.thiagotaboada.stopwasting.rules.BlockListRules
+import io.github.thiagotaboada.stopwasting.rules.BlockSwitch
+import io.github.thiagotaboada.stopwasting.rules.NoticeRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockState
 import io.github.thiagotaboada.stopwasting.rules.StatEventType
@@ -44,6 +46,12 @@ class BlockerService : Service() {
     private var hasTags = false
 
     @Volatile
+    private var switch = BlockSwitch.ON
+
+    @Volatile
+    private var noticeOn = true
+
+    @Volatile
     private var unlockState = UnlockState()
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -55,10 +63,13 @@ class BlockerService : Service() {
         } else {
             0
         }
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), type)
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, statusNotification(active = true), type)
         scope.launch { BlockedAppsStore(this@BlockerService).state.collect { blockList = it } }
         scope.launch { UnlockStore(this@BlockerService).state.collect { unlockState = it } }
         scope.launch { TagStore(this@BlockerService).paired.collect { hasTags = it.isNotEmpty() } }
+        val protection = ProtectionStore(this)
+        scope.launch { protection.switch.collect { switch = it } }
+        scope.launch { protection.notice.collect { noticeOn = it } }
         scope.launch { watchForeground() }
         scope.launch {
             val stats = StatsRepository(this@BlockerService)
@@ -81,9 +92,12 @@ class BlockerService : Service() {
         val event = UsageEvents.Event()
         val bootCount = UnlockStore.bootCount(this)
         var previous: String? = null
-        var wasUnlocked = false
+        var wasAllowed = false
+        var wasActive = true
+        var noticeHandled = false
         while (scope.isActive) {
-            val unlocked = UnlockRules.isActive(unlockState.last, bootCount, SystemClock.elapsedRealtime())
+            val elapsed = SystemClock.elapsedRealtime()
+            val unlocked = UnlockRules.isActive(unlockState.last, bootCount, elapsed)
             val now = System.currentTimeMillis()
             // The window overlaps between polls so late-logged events are not lost.
             val events = usageStats.queryEvents(now - WINDOW_MS, now)
@@ -92,8 +106,8 @@ class BlockerService : Service() {
                 if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) current = event.packageName
             }
             val today = UnlockRules.today(unlockState, UnlockStore.now(this))
-            val blocked = BlockListRules.enforced(blockList, hasTags, today)
-            if (shouldShowBlock(current, previous, blocked, unlocked, wasUnlocked)) {
+            val blocked = BlockListRules.enforced(blockList, hasTags, switch, today)
+            if (shouldShowBlock(current, previous, blocked, unlocked, wasAllowed)) {
                 startActivity(
                     Intent(this, BlockActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -101,13 +115,48 @@ class BlockerService : Service() {
                 )
                 scope.launch { StatsRepository(this@BlockerService).log(StatEventType.BLOCKED_ATTEMPT, current) }
             }
+
+            // Decided once, when the last minute starts: it only matters if a blocked app is in use.
+            val noticeDue = NoticeRules.isDue(unlockState.last, bootCount, elapsed)
+            if (noticeDue && !noticeHandled && noticeOn && current in blocked) showNotice(current)
+            noticeHandled = noticeDue
+
+            val active = hasTags && switch.isOn(today)
+            if (active != wasActive) {
+                getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, statusNotification(active))
+            }
+            wasActive = active
             previous = current
-            wasUnlocked = unlocked
+            wasAllowed = unlocked || current !in blocked
             delay(POLL_MS)
         }
     }
 
-    private fun buildNotification(): Notification {
+    private fun showNotice(packageName: String?) {
+        val manager = getSystemService(NotificationManager::class.java)
+        // High importance, or it would arrive silently and be of no use.
+        manager.createNotificationChannel(
+            NotificationChannel(
+                NOTICE_CHANNEL_ID,
+                getString(R.string.notice_channel_name),
+                NotificationManager.IMPORTANCE_HIGH,
+            )
+        )
+        val label = packageName?.let {
+            runCatching { packageManager.getApplicationInfo(it, 0).loadLabel(packageManager) }.getOrNull()
+        }
+        manager.notify(
+            NOTICE_ID,
+            Notification.Builder(this, NOTICE_CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_lock_lock)
+                .setContentTitle(getString(R.string.notice_one_minute))
+                .setContentText(label)
+                .setTimeoutAfter(NoticeRules.NOTICE_MS)
+                .build(),
+        )
+    }
+
+    private fun statusNotification(active: Boolean): Notification {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(
@@ -118,7 +167,7 @@ class BlockerService : Service() {
         )
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
-            .setContentText(getString(R.string.service_notification_text))
+            .setContentText(getString(if (active) R.string.service_notification_text else R.string.service_notification_off))
             .setOngoing(true)
             .build()
     }
@@ -126,13 +175,15 @@ class BlockerService : Service() {
     companion object {
         private const val CHANNEL_ID = "blocker"
         private const val NOTIFICATION_ID = 1
+        private const val NOTICE_CHANNEL_ID = "notice"
+        private const val NOTICE_ID = 2
         private const val POLL_MS = 500L
         private const val WINDOW_MS = 5_000L
         private const val SNAPSHOT_EVERY_MS = 6 * 60 * 60_000L
 
-        /** Starts the service if every permission it needs is granted. */
+        /** Starts the service if the permissions it needs are granted. Notifications are optional. */
         fun startIfAllowed(context: Context) {
-            if (Permissions.allGranted(context)) {
+            if (PermissionStatus.of(context).canBlock) {
                 context.startForegroundService(Intent(context, BlockerService::class.java))
             }
         }
