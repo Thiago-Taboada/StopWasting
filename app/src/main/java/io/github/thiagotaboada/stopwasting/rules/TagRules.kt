@@ -10,6 +10,11 @@ sealed interface TagFlow {
     data object AwaitingNewTag : TagFlow
 
     data class AwaitingAuthToRemove(val uid: String) : TagFlow
+
+    /** The only tag can't be removed, just replaced: it is scanned first and the new one after. */
+    data object AwaitingAuthToReplace : TagFlow
+
+    data class AwaitingReplacement(val oldUid: String) : TagFlow
 }
 
 enum class TagError { NOT_PAIRED, ALREADY_PAIRED, LIMIT_REACHED }
@@ -28,7 +33,11 @@ object TagRules {
     fun startAdd(paired: List<String>): TagFlow =
         if (paired.isEmpty()) TagFlow.AwaitingNewTag else TagFlow.AwaitingAuthToAdd
 
-    fun startRemove(uid: String): TagFlow = TagFlow.AwaitingAuthToRemove(uid)
+    /** Removing the last tag would release every app at once, so it can only be replaced. */
+    fun canRemove(paired: List<String>): Boolean = paired.size > 1
+
+    fun startRemove(uid: String, paired: List<String>): TagFlow =
+        if (canRemove(paired)) TagFlow.AwaitingAuthToRemove(uid) else TagFlow.AwaitingAuthToReplace
 
     fun onScan(flow: TagFlow, uid: String, paired: List<String>): TagScanResult = when (flow) {
         TagFlow.Idle -> TagScanResult(flow, paired)
@@ -46,5 +55,13 @@ object TagRules {
         is TagFlow.AwaitingAuthToRemove ->
             if (uid in paired) TagScanResult(TagFlow.Idle, paired - flow.uid)
             else TagScanResult(flow, paired, TagError.NOT_PAIRED)
+
+        TagFlow.AwaitingAuthToReplace ->
+            if (uid in paired) TagScanResult(TagFlow.AwaitingReplacement(uid), paired)
+            else TagScanResult(flow, paired, TagError.NOT_PAIRED)
+
+        is TagFlow.AwaitingReplacement ->
+            if (uid in paired) TagScanResult(flow, paired, TagError.ALREADY_PAIRED)
+            else TagScanResult(TagFlow.Idle, paired.map { if (it == flow.oldUid) uid else it })
     }
 }

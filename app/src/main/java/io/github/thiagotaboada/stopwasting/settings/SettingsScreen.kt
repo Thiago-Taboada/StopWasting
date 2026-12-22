@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -39,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
 import io.github.thiagotaboada.stopwasting.blocking.UnlockStore
+import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionsScreen
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionStatus
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
@@ -61,22 +63,25 @@ fun SettingsScreen(
     onPageChange: (SettingsPage?) -> Unit,
     permissions: PermissionStatus,
     onPermissionChanged: () -> Unit,
+    onPairTag: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (page) {
         SettingsPage.LIMITS -> LimitsScreen(onBack = { onPageChange(null) }, modifier)
         SettingsPage.PERMISSIONS ->
             PermissionsScreen(permissions, onPermissionChanged, onBack = { onPageChange(null) }, modifier)
-        null -> SettingsHome(onPageChange, modifier)
+        null -> SettingsHome(onPageChange, onPairTag, modifier)
     }
 }
 
 @Composable
-private fun SettingsHome(onOpen: (SettingsPage) -> Unit, modifier: Modifier = Modifier) {
+private fun SettingsHome(onOpen: (SettingsPage) -> Unit, onPairTag: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val themeStore = remember { ThemeStore(context) }
     val theme by themeStore.mode.collectAsState(initial = ThemeMode.SYSTEM)
     val blocked by remember { BlockedAppsStore(context).blocked }.collectAsState(initial = null)
+    val paired by remember { TagStore(context).paired }.collectAsState(initial = null)
+    val noTags = paired?.isEmpty() == true
     val limits = currentLimits()
     val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
     var choosingTheme by rememberSaveable { mutableStateOf(false) }
@@ -97,18 +102,30 @@ private fun SettingsHome(onOpen: (SettingsPage) -> Unit, modifier: Modifier = Mo
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val count = blocked?.size
-            ScanFrame(lit = count != 0, modifier = Modifier.width(56.dp))
+            ScanFrame(lit = count != 0 && !noTags, modifier = Modifier.width(56.dp))
             Column {
-                Text(stringResource(R.string.settings_block_on), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(if (noTags) R.string.settings_no_tags else R.string.settings_block_on),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 if (count != null) {
                     Text(
-                        if (count == 0) stringResource(R.string.settings_apps_none)
-                        else pluralStringResource(R.plurals.settings_apps_count, count, count),
+                        when {
+                            noTags -> stringResource(R.string.settings_no_tags_detail)
+                            count == 0 -> stringResource(R.string.settings_apps_none)
+                            else -> pluralStringResource(R.plurals.settings_apps_count, count, count)
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
+        }
+        if (noTags) {
+            Button(
+                onClick = onPairTag,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.tags_empty_action)) }
         }
         Column {
             SectionTitle(stringResource(R.string.settings_section_block))

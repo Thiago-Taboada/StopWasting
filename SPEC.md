@@ -30,12 +30,14 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 
 - Máximo **2 tags**: una principal y una de repuesto.
 - Al emparejar una tag se guarda su **UID**. Solo se aceptan tags emparejadas.
+- **Sin ninguna tag emparejada no se bloquea nada**, porque no habría forma normal de desbloquear. El bloqueo empieza, o vuelve, al emparejar una.
 - La primera tag se empareja sin más. Para **añadir o eliminar** tags cuando ya hay alguna emparejada, primero hay que escanear una tag emparejada (evita emparejar una tarjeta cualquiera para hacer trampa).
+- **La única tag no se puede eliminar, solo sustituir** (escanear la actual y luego la nueva); si no, eliminarla liberaría todo al momento.
 - **Tag perdida:** con la otra tag se puede eliminar la perdida y emparejar una nueva.
-- **Si se pierden las dos:** hay una cuenta atrás de **24 h** para poder emparejar tags nuevas sin escanear ninguna. Se inicia desde la sección "Tags".
+- **Si se pierden las dos:** hay una cuenta atrás de **24 h**, que se inicia desde la sección "Tags" tras confirmarlo.
   - Escanear una tag emparejada (en esa sección o en la pantalla de bloqueo) la cancela.
   - El bloqueo sigue activo durante la espera; queda la emergencia diaria.
-  - Al terminar, se olvidan las tags antiguas y se empareja una nueva como la primera vez.
+  - Al terminar, hay que confirmar la pérdida: se olvidan las tags y las apps quedan libres hasta emparejar otra, como la primera vez.
   - Se mide igual que el timer: con el reloj monotónico mientras no se reinicia el teléfono.
 
 ## 3. Timer
@@ -54,7 +56,8 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 
 ## 4. Apps
 
-- Lista de las apps instaladas con interruptores.
+- Lista de las apps instaladas con interruptores, buscador y las bloqueadas primero.
+- **Bloquear** una app es inmediato y se puede deshacer durante 10 s. **Liberarla** se aplica al **día siguiente**, como los límites, y se puede cancelar hasta entonces.
 - Para listarlas se consultan las apps con actividad de launcher (`<queries>`), **no** `QUERY_ALL_PACKAGES`.
 - Las apps esenciales (llamadas, mensajes, mapas, banco) no deberían bloquearse; el usuario es quien decide.
 - El navegador se puede bloquear como cualquier otra app. El bloqueo de webs concretas (VPN local) queda fuera del alcance por ahora.
@@ -104,7 +107,7 @@ Filosofía: **fricción, no cárcel**. No se usa administrador de dispositivo.
 
 - **Dos vías**, a elegir:
   - Esperar **15 min** con la pantalla abierta (si sales o la apagas, el contador se reinicia; la pantalla no se apaga sola mientras tanto).
-  - Escribir un **texto largo aleatorio**, con el pegado desactivado: 200 caracteres de mayúsculas y números, sin caracteres que se confundan (0/O, 1/I/L) y mostrados en grupos de 5. No cuentan los espacios ni las mayúsculas. Se rechaza cualquier cambio que añada más de un carácter a la vez.
+  - Escribir un **texto largo aleatorio**, con el pegado desactivado: 200 caracteres de mayúsculas y números, sin caracteres que se confundan (0/O, 1/I/L), que se escriben en 40 bloques de 5. No cuentan los espacios ni las mayúsculas. Se rechaza cualquier cambio que añada más de un carácter a la vez. Volver atrás conserva los bloques terminados.
 - Da **5 min** de uso.
 - Máximo **1 al día**, como uso **extra** que no consume los usos normales.
 - **Ignora el cooldown**; al terminar, empieza un cooldown normal.

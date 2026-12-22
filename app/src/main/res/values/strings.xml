@@ -18,6 +18,11 @@
 
     <!-- Selección de apps -->
     <string name="apps_title">Apps</string>
+    <string name="apps_search">Buscar apps</string>
+    <string name="apps_no_results">Ninguna app con ese nombre.</string>
+    <string name="apps_blocked_section">Bloqueadas</string>
+    <string name="apps_all_section">Todas</string>
+    <string name="apps_blocked_until_tomorrow">Bloqueada hasta mañana</string>
     <string name="apps_loading">Cargando apps…</string>
 
     <!-- Navegación -->
@@ -61,47 +66,79 @@
 
     <!-- Tags -->
     <string name="tags_title">Tags</string>
-    <string name="tags_empty">Aún no hay ninguna tag emparejada.</string>
+    <string name="tags_empty">El bloqueo empieza cuando emparejas una tag.</string>
+    <string name="tags_empty_title">Sin tags</string>
+    <string name="tags_empty_action">Emparejar tag</string>
+    <string name="tags_info_title">¿Qué hacer si pierdes una tag?</string>
+    <string name="tags_info_one">Si te queda la otra</string>
+    <string name="tags_info_one_body">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</string>
+    <string name="tags_info_none">Si no te queda ninguna</string>
+    <string name="tags_info_none_body">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</string>
+    <string name="tags_id">ID %1$s</string>
+    <string name="tags_replace">Sustituir</string>
+    <string name="tags_replace_named">Sustituir %1$s</string>
+    <string name="tags_remove_named">Eliminar %1$s</string>
+    <string name="tags_scan_title_replace">Sustituir tag</string>
+    <string name="tags_prompt_first">Acércala a la parte trasera del teléfono.</string>
+    <string name="tags_prompt_remove">Escanea una de tus dos tags para confirmarlo.</string>
+    <string name="tags_prompt_replace_auth">Escanea la tag que vas a sustituir.</string>
+    <string name="tags_nfc_off">Activa el NFC para escanear la tag.</string>
+    <string name="tags_lost_confirm_title">¿Has perdido tus tags?</string>
+    <string name="tags_lost_confirm_body">Empezará una cuenta atrás de 24 horas. Hasta que termine, tus apps siguen bloqueadas.</string>
+    <string name="tags_lost_confirm_action">Empezar las 24 horas</string>
+    <string name="tags_lost_title">Tags perdidas</string>
+    <string name="tags_lost_ready_title">Han pasado 24 horas</string>
+    <string name="tags_lost_found">Tag encontrada. La cuenta atrás se ha cancelado.</string>
     <string name="tags_main">Tag principal</string>
     <string name="tags_spare">Tag de repuesto</string>
     <string name="tags_add">Añadir tag</string>
     <string name="tags_remove">Eliminar</string>
     <string name="tags_cancel">Cancelar</string>
-    <string name="tags_prompt_new">Acerca la nueva tag a la parte trasera del teléfono.</string>
+    <string name="tags_prompt_new">Ahora acerca la tag nueva.</string>
     <string name="tags_prompt_auth">Primero escanea una tag ya emparejada.</string>
     <string name="tags_error_not_paired">Esa tag no está emparejada.</string>
     <string name="tags_error_already_paired">Esa tag ya está emparejada.</string>
     <string name="tags_error_limit">Ya tienes el máximo de 2 tags.</string>
     <string name="tags_recovery_start">He perdido mis tags</string>
-    <string name="tags_recovery_pending">Podrás emparejar tags nuevas en %1$s. Si escaneas una de tus tags, se cancela. El bloqueo sigue activo mientras tanto.</string>
-    <string name="tags_recovery_ready">Ya puedes emparejar tags nuevas. Las antiguas se olvidarán.</string>
-    <string name="tags_recovery_finish">Emparejar tags nuevas</string>
+    <string name="tags_recovery_pending">Si encuentras una, escanéala y se cancela.</string>
+    <string name="tags_recovery_ready">Al confirmar, tus apps quedan libres hasta que emparejes otra tag.</string>
+    <string name="tags_recovery_finish">Confirmar la pérdida</string>
 
     <!-- NFC -->
-    <string name="nfc_disabled">El NFC está desactivado.</string>
     <string name="nfc_open_settings">Activar NFC</string>
 
     <!-- Pantalla de bloqueo -->
-    <string name="block_title">App bloqueada</string>
-    <string name="block_message">Escanea tu tag para usarla.</string>
-    <string name="block_no_tags">Empareja una tag en StopWasting para poder desbloquear.</string>
+    <string name="block_title">Bloqueada</string>
+    <string name="block_message">Acerca tu tag</string>
+    <string name="block_nfc_title">Activa el NFC</string>
+    <string name="block_limit_title">Sin desbloqueos hoy</string>
+    <string name="block_limit_body">Vuelven mañana.</string>
+    <plurals name="block_uses_today">
+        <item quantity="one">%1$d de %2$d desbloqueo hoy</item>
+        <item quantity="many">%1$d de %2$d desbloqueos hoy</item>
+        <item quantity="other">%1$d de %2$d desbloqueos hoy</item>
+    </plurals>
     <string name="block_wrong_tag">Esa tag no está emparejada.</string>
-    <string name="block_cooldown">Podrás desbloquear en %1$s.</string>
-    <string name="block_limit_reached">Has usado todos los desbloqueos de hoy.</string>
-    <string name="block_uses_today">Desbloqueos hoy: %1$d de %2$d</string>
+    <string name="block_cooldown">Siguiente desbloqueo</string>
     <string name="block_go_home">Ir al inicio</string>
     <string name="block_emergency">Emergencia</string>
+    <string name="block_emergency_used">Emergencia usada hoy</string>
 
     <!-- Emergencia -->
     <string name="emergency_title">Desbloqueo de emergencia</string>
-    <string name="emergency_intro">Una vez al día, aparte de tus desbloqueos normales. Da 5 minutos y después empieza la espera normal.</string>
-    <string name="emergency_used_today">Ya has usado el desbloqueo de emergencia hoy.</string>
+    <string name="emergency_intro">5 min · 1 vez al día</string>
     <string name="emergency_wait">Esperar 15 minutos</string>
     <string name="emergency_type">Escribir un texto</string>
-    <string name="emergency_wait_hint">Mantén esta pantalla abierta. Si sales o la apagas, el contador vuelve a empezar.</string>
-    <string name="emergency_type_hint">Escribe este texto. Los espacios no cuentan y no se puede pegar.</string>
+    <string name="emergency_wait_hint">Si sales o apagas la pantalla, vuelve a empezar.</string>
+    <string name="emergency_info_title">Cómo funciona</string>
+    <string name="emergency_info_free">No gasta desbloqueos</string>
+    <string name="emergency_info_free_body">Sirve aunque no te queden o estés en espera.</string>
+    <string name="emergency_info_after">Después toca esperar</string>
+    <string name="emergency_info_after_body">Al terminar empieza la espera normal.</string>
+    <string name="emergency_block">Bloque %1$d de %2$d</string>
+    <string name="emergency_field">Escribe el bloque</string>
+    <string name="emergency_no_paste">No se puede pegar.</string>
     <string name="emergency_type_progress">%1$d / %2$d</string>
-    <string name="emergency_back">Volver</string>
 
     <!-- Servicio -->
     <string name="service_channel_name">Bloqueo activo</string>
@@ -110,6 +147,8 @@
     <!-- Ajustes -->
     <string name="settings_title">Ajustes</string>
     <string name="settings_block_on">Bloqueo activo</string>
+    <string name="settings_no_tags">Aún no se bloquea nada</string>
+    <string name="settings_no_tags_detail">Falta emparejar una tag</string>
     <string name="settings_apps_none">Ninguna app elegida</string>
     <plurals name="settings_apps_count">
         <item quantity="one">%1$d app</item>
@@ -128,6 +167,9 @@
     <string name="settings_footer">Ningún dato sale de tu teléfono.\nStopWasting %1$s</string>
 
     <!-- Común -->
+    <string name="undo">Deshacer</string>
+    <string name="undo_app_blocked">%1$s bloqueada</string>
+    <string name="step">Paso %1$d de %2$d</string>
     <string name="back">Volver</string>
     <string name="info_open">Información sobre %1$s</string>
     <string name="info_close">Entendido</string>

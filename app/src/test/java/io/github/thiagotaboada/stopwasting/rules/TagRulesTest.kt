@@ -54,7 +54,7 @@ class TagRulesTest {
     @Test
     fun removingWithTheOtherTag() {
         val paired = listOf(main, spare)
-        val result = TagRules.onScan(TagRules.startRemove(main), spare, paired)
+        val result = TagRules.onScan(TagRules.startRemove(main, paired), spare, paired)
         assertEquals(listOf(spare), result.paired)
         assertEquals(TagFlow.Idle, result.flow)
     }
@@ -62,9 +62,28 @@ class TagRulesTest {
     @Test
     fun removingRequiresAPairedTag() {
         val paired = listOf(main, spare)
-        val result = TagRules.onScan(TagRules.startRemove(main), stranger, paired)
+        val result = TagRules.onScan(TagRules.startRemove(main, paired), stranger, paired)
         assertEquals(TagError.NOT_PAIRED, result.error)
         assertEquals(paired, result.paired)
+    }
+
+    @Test
+    fun theLastTagCanOnlyBeReplaced() {
+        val paired = listOf(main)
+        val flow = TagRules.startRemove(main, paired)
+        assertEquals(TagFlow.AwaitingAuthToReplace, flow)
+
+        val rejected = TagRules.onScan(flow, stranger, paired)
+        assertEquals(TagError.NOT_PAIRED, rejected.error)
+
+        // Until the new one is scanned, the current tag stays paired.
+        val authorized = TagRules.onScan(flow, main, paired)
+        assertEquals(paired, authorized.paired)
+        assertEquals(TagError.ALREADY_PAIRED, TagRules.onScan(authorized.flow, main, paired).error)
+
+        val replaced = TagRules.onScan(authorized.flow, spare, paired)
+        assertEquals(listOf(spare), replaced.paired)
+        assertEquals(TagFlow.Idle, replaced.flow)
     }
 
     @Test

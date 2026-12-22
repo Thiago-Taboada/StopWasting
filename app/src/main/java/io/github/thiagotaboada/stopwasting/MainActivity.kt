@@ -5,9 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -58,15 +61,24 @@ class MainActivity : ComponentActivity() {
 private fun MainScreen(status: PermissionStatus, onPermissionChanged: () -> Unit) {
     var destination by rememberSaveable { mutableStateOf(Destination.APPS) }
     var page by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
+    val snackbar = remember { SnackbarHostState() }
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = { if (page == null) FloatingNavBar(destination, onSelect = { destination = it }) },
     ) { padding ->
         val modifier = Modifier.padding(padding)
         when (destination) {
-            Destination.APPS -> AppListScreen(modifier)
-            Destination.TAGS -> TagsScreen(modifier)
+            Destination.APPS -> AppListScreen(snackbar, modifier)
+            Destination.TAGS -> TagsScreen(snackbar, modifier)
             Destination.USAGE -> StatsScreen(modifier)
-            Destination.SETTINGS -> SettingsScreen(page, { page = it }, status, onPermissionChanged, modifier)
+            Destination.SETTINGS -> SettingsScreen(
+                page = page,
+                onPageChange = { page = it },
+                permissions = status,
+                onPermissionChanged = onPermissionChanged,
+                onPairTag = { destination = Destination.TAGS },
+                modifier = modifier,
+            )
         }
     }
 }

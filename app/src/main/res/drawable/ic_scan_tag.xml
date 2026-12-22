@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tag NFC dentro del marco de escaneo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="45dp"
+    android:viewportWidth="48"
+    android:viewportHeight="45">
+    <group
+        android:translateX="-30"
+        android:translateY="-31.5">
+        <path
+            android:pathData="M43,54a11,11 0 1 0 22,0a11,11 0 1 0 -22,0"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="1.6" />
+        <path
+            android:pathData="M47.5,54a6.5,6.5 0 1 0 13.0,0a6.5,6.5 0 1 0 -13.0,0"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="1.6" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M52,54a2,2 0 1 0 4,0a2,2 0 1 0 -4,0" />
+    </group>
+</vector>

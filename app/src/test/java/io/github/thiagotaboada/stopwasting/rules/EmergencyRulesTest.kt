@@ -53,17 +53,57 @@ class EmergencyRulesTest {
         assertTrue(text.none { it in "01OIL" || it.isLowerCase() })
     }
 
+    private val text = EmergencyRules.randomText(Random(1))
+
+    private fun typeBlock(progress: TypingProgress, block: String) =
+        block.indices.fold(progress) { p, i -> EmergencyRules.type(text, p, p.typed + block[i]) }
+
     @Test
-    fun matchingIgnoresSpacesAndCase() {
-        assertTrue(EmergencyRules.matches("ABC23", "abc 23"))
-        assertFalse(EmergencyRules.matches("ABC23", "ABC2"))
+    fun finishingABlockMovesToTheNext() {
+        val block = EmergencyRules.block(text, 0)
+        val almost = typeBlock(TypingProgress(), block.dropLast(1))
+        assertEquals(TypingProgress(0, block.dropLast(1)), almost)
+        assertEquals(4, almost.charsDone)
+        assertEquals(TypingProgress(1), EmergencyRules.type(text, almost, block))
     }
 
     @Test
-    fun pastingIsRejected() {
-        assertTrue(EmergencyRules.acceptsEdit("AB", "ABC"))
-        assertTrue(EmergencyRules.acceptsEdit("ABC", "AB"))
-        assertFalse(EmergencyRules.acceptsEdit("AB", "ABCDE"))
+    fun caseAndSpacesDoNotMatter() {
+        val block = EmergencyRules.block(text, 0)
+        assertEquals(TypingProgress(1), typeBlock(TypingProgress(), block.take(2) + " " + block.drop(2)))
+        assertEquals(TypingProgress(1), typeBlock(TypingProgress(), EmergencyRules.block(text, 0).lowercase()))
+    }
+
+    @Test
+    fun aWrongBlockDoesNotAdvanceAndCanBeFixed() {
+        val block = EmergencyRules.block(text, 0)
+        val wrong = typeBlock(TypingProgress(), block.dropLast(1) + "0")
+        assertEquals(0, wrong.doneBlocks)
+        val fixed = EmergencyRules.type(text, EmergencyRules.type(text, wrong, block.dropLast(1)), block)
+        assertEquals(TypingProgress(1), fixed)
+    }
+
+    @Test
+    fun pastingChangesNothing() {
+        val block = EmergencyRules.block(text, 0)
+        val pasted = EmergencyRules.type(text, TypingProgress(), block)
+        assertEquals(TypingProgress(pasteRejected = true), pasted)
+        // Selecting what was typed and pasting over it is still a paste.
+        val typed = typeBlock(TypingProgress(), "0000")
+        assertTrue(EmergencyRules.type(text, typed, block).pasteRejected)
+        // The next key clears the warning.
+        assertFalse(EmergencyRules.type(text, pasted, block.take(1)).pasteRejected)
+    }
+
+    @Test
+    fun typingEveryBlockCompletesTheText() {
+        val end = (0 until EmergencyRules.BLOCKS).fold(TypingProgress()) { p, i ->
+            assertFalse(p.isComplete)
+            typeBlock(p, EmergencyRules.block(text, i))
+        }
+        assertTrue(end.isComplete)
+        assertEquals(EmergencyRules.TEXT_LENGTH, end.charsDone)
+        assertEquals(end, EmergencyRules.type(text, end, ""))
     }
 
     @Test

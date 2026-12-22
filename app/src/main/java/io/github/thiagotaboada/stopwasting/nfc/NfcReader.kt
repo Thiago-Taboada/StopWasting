@@ -1,23 +1,18 @@
 package io.github.thiagotaboada.stopwasting.nfc
 
+import android.content.Context
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import io.github.thiagotaboada.stopwasting.R
 
 private const val READER_FLAGS = NfcAdapter.FLAG_READER_NFC_A or
     NfcAdapter.FLAG_READER_NFC_B or
@@ -55,23 +50,18 @@ fun NfcScanEffect(enabled: Boolean, onTag: (String) -> Unit) {
     }
 }
 
-/** Shows a warning with a shortcut to the settings when NFC is off. Shows nothing otherwise. */
+/** Whether NFC is on, read again at every resume because it changes in the system settings. */
 @Composable
-fun NfcDisabledWarning() {
-    val activity = LocalActivity.current ?: return
+fun rememberNfcEnabled(): Boolean {
+    val context = LocalContext.current
     var enabled by remember { mutableStateOf(true) }
     LifecycleResumeEffect(Unit) {
-        enabled = NfcAdapter.getDefaultAdapter(activity)?.isEnabled == true
+        enabled = NfcAdapter.getDefaultAdapter(context)?.isEnabled == true
         onPauseOrDispose { }
     }
-    if (!enabled) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.nfc_disabled), color = MaterialTheme.colorScheme.error)
-            Button(onClick = { activity.startActivity(Intent(Settings.ACTION_NFC_SETTINGS)) }) {
-                Text(stringResource(R.string.nfc_open_settings))
-            }
-        }
-    }
+    return enabled
 }
+
+fun openNfcSettings(context: Context) = context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS))
 
 private fun ByteArray.toHex(): String = joinToString("") { "%02X".format(it) }

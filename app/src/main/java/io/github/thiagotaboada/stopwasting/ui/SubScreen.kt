@@ -45,23 +45,29 @@ fun SubScreen(
             IconButton(onClick = onBack, modifier = Modifier.offset(x = (-12).dp)) {
                 Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    title,
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.weight(1f, fill = false).semantics { heading() },
-                )
-                if (onInfo != null) {
-                    IconButton(onClick = onInfo) {
-                        Icon(
-                            painterResource(R.drawable.ic_info),
-                            stringResource(R.string.info_open, title),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            ScreenTitle(title, onInfo = onInfo)
         }
         content()
+    }
+}
+
+/** Screen title, with an info button next to it when the screen has rules to explain. */
+@Composable
+fun ScreenTitle(title: String, modifier: Modifier = Modifier, onInfo: (() -> Unit)? = null) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.weight(1f, fill = false).semantics { heading() },
+        )
+        if (onInfo != null) {
+            IconButton(onClick = onInfo) {
+                Icon(
+                    painterResource(R.drawable.ic_info),
+                    stringResource(R.string.info_open, title),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }

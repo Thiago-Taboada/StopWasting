@@ -16,8 +16,11 @@ import androidx.core.app.ServiceCompat
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
 import io.github.thiagotaboada.stopwasting.onboarding.Permissions
+import io.github.thiagotaboada.stopwasting.nfc.TagStore
+import io.github.thiagotaboada.stopwasting.rules.BlockList
+import io.github.thiagotaboada.stopwasting.rules.BlockListRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
-import io.github.thiagotaboada.stopwasting.rules.UnlockSession
+import io.github.thiagotaboada.stopwasting.rules.UnlockState
 import io.github.thiagotaboada.stopwasting.rules.StatEventType
 import io.github.thiagotaboada.stopwasting.rules.shouldShowBlock
 import io.github.thiagotaboada.stopwasting.stats.StatsRepository
@@ -35,10 +38,13 @@ class BlockerService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     @Volatile
-    private var blocked: Set<String> = emptySet()
+    private var blockList = BlockList()
 
     @Volatile
-    private var session: UnlockSession? = null
+    private var hasTags = false
+
+    @Volatile
+    private var unlockState = UnlockState()
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -50,8 +56,9 @@ class BlockerService : Service() {
             0
         }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), type)
-        scope.launch { BlockedAppsStore(this@BlockerService).blocked.collect { blocked = it } }
-        scope.launch { UnlockStore(this@BlockerService).state.collect { session = it.last } }
+        scope.launch { BlockedAppsStore(this@BlockerService).state.collect { blockList = it } }
+        scope.launch { UnlockStore(this@BlockerService).state.collect { unlockState = it } }
+        scope.launch { TagStore(this@BlockerService).paired.collect { hasTags = it.isNotEmpty() } }
         scope.launch { watchForeground() }
         scope.launch {
             val stats = StatsRepository(this@BlockerService)
@@ -76,7 +83,7 @@ class BlockerService : Service() {
         var previous: String? = null
         var wasUnlocked = false
         while (scope.isActive) {
-            val unlocked = UnlockRules.isActive(session, bootCount, SystemClock.elapsedRealtime())
+            val unlocked = UnlockRules.isActive(unlockState.last, bootCount, SystemClock.elapsedRealtime())
             val now = System.currentTimeMillis()
             // The window overlaps between polls so late-logged events are not lost.
             val events = usageStats.queryEvents(now - WINDOW_MS, now)
@@ -84,6 +91,8 @@ class BlockerService : Service() {
             while (events.getNextEvent(event)) {
                 if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) current = event.packageName
             }
+            val today = UnlockRules.today(unlockState, UnlockStore.now(this))
+            val blocked = BlockListRules.enforced(blockList, hasTags, today)
             if (shouldShowBlock(current, previous, blocked, unlocked, wasUnlocked)) {
                 startActivity(
                     Intent(this, BlockActivity::class.java)

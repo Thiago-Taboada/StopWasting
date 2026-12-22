@@ -1,11 +1,6 @@
 package io.github.thiagotaboada.stopwasting.timer
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
@@ -22,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -38,6 +32,7 @@ import io.github.thiagotaboada.stopwasting.rules.TimerConfig
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.ui.InfoSheet
 import io.github.thiagotaboada.stopwasting.ui.SubScreen
+import io.github.thiagotaboada.stopwasting.ui.WrapRow
 import kotlinx.coroutines.launch
 
 @Composable
@@ -109,19 +104,8 @@ private fun Stepper(
     onChange: (Int) -> Unit,
 ) {
     val labelText = stringResource(label)
-    // At large font sizes the controls move under the label instead of squeezing it.
-    FlowRow(modifier = Modifier.fillMaxWidth(), itemVerticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).widthIn(min = with(LocalDensity.current) { 144.sp.toDp() })) {
-            Text(labelText, style = MaterialTheme.typography.bodyLarge)
-            if (current != value) {
-                Text(
-                    stringResource(R.string.timer_today, format(current)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
+    WrapRow(
+        controls = {
             val colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.primary)
             IconButton({ onChange((value - step).coerceIn(range)) }, enabled = value > range.first, colors = colors) {
                 Icon(painterResource(R.drawable.ic_minus), stringResource(R.string.timer_decrease, labelText.lowercase()))
@@ -135,6 +119,15 @@ private fun Stepper(
             IconButton({ onChange((value + step).coerceIn(range)) }, enabled = value < range.last, colors = colors) {
                 Icon(painterResource(R.drawable.ic_plus), stringResource(R.string.timer_increase, labelText.lowercase()))
             }
+        },
+    ) {
+        Text(labelText, style = MaterialTheme.typography.bodyLarge)
+        if (current != value) {
+            Text(
+                stringResource(R.string.timer_today, format(current)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

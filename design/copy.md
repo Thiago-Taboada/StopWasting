@@ -197,3 +197,5 @@ Sustituye a `stats_week_total`, `stats_change_*`, `stats_activity`, `stats_this_
 | `undo_method_removed` | Método quitado |
 | `undo_block_on` | Bloqueo encendido |
 | `settings_no_tags` / `_detail` | Aún no se bloquea nada / Falta emparejar una tag |
+
+`apps_no_results` *(nueva)*: "Ninguna app con ese nombre."

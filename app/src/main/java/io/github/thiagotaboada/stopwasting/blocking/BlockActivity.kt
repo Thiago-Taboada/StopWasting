@@ -6,14 +6,20 @@ import android.text.format.DateUtils
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,17 +35,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.thiagotaboada.stopwasting.R
-import io.github.thiagotaboada.stopwasting.nfc.NfcDisabledWarning
+import io.github.thiagotaboada.stopwasting.apps.AppInfo
+import io.github.thiagotaboada.stopwasting.apps.rememberAppInfo
 import io.github.thiagotaboada.stopwasting.nfc.NfcScanEffect
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
+import io.github.thiagotaboada.stopwasting.nfc.openNfcSettings
+import io.github.thiagotaboada.stopwasting.nfc.rememberNfcEnabled
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
 import io.github.thiagotaboada.stopwasting.rules.StatEventType
-import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
+import io.github.thiagotaboada.stopwasting.rules.UnlockStatus
+import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
+import io.github.thiagotaboada.stopwasting.ui.CountdownFrame
+import io.github.thiagotaboada.stopwasting.ui.FocusScreen
+import io.github.thiagotaboada.stopwasting.ui.HeroScanFrame
+import io.github.thiagotaboada.stopwasting.ui.SegmentMeter
 import io.github.thiagotaboada.stopwasting.ui.theme.StopWastingTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -108,6 +128,9 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
         }
     }
 
+    // Without tags nothing is blocked: the lost ones were just confirmed in the app.
+    LaunchedEffect(paired) { if (paired?.isEmpty() == true) onUnlocked() }
+
     // Reader mode stays on even when unlocking isn't allowed, so the system tag viewer never opens.
     NfcScanEffect(enabled = !paired.isNullOrEmpty()) { uid ->
         if (uid in paired.orEmpty()) {
@@ -127,7 +150,6 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
     Surface(modifier = Modifier.fillMaxSize()) {
         if (emergency) {
             EmergencyScreen(
-                available = status?.emergencyAvailable == true,
                 onBack = { emergency = false },
                 onEarned = {
                     scope.launch {
@@ -138,43 +160,110 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
                     }
                 },
             )
-            return@Surface
+        } else if (status != null) {
+            LockedScreen(
+                app = rememberAppInfo(blockedPackage),
+                status = status,
+                wrongTag = wrongTag,
+                onGoHome = onGoHome,
+                onEmergency = { emergency = true },
+            )
         }
-        Column(
-            modifier = Modifier.padding(32.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(stringResource(R.string.block_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(8.dp))
-            val message = when {
-                paired?.isEmpty() == true -> stringResource(R.string.block_no_tags)
-                wrongTag -> stringResource(R.string.block_wrong_tag)
-                status?.remainingUses == 0 -> stringResource(R.string.block_limit_reached)
-                status != null && status.cooldownRemainingMs > 0 -> stringResource(
-                    R.string.block_cooldown,
-                    DateUtils.formatElapsedTime((status.cooldownRemainingMs + 999) / 1_000),
-                )
-                else -> stringResource(R.string.block_message)
-            }
-            Text(message, style = MaterialTheme.typography.bodyLarge)
-            if (status != null) {
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    stringResource(R.string.block_uses_today, status.usesToday, status.dailyLimit),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            Spacer(Modifier.height(16.dp))
-            NfcDisabledWarning()
-            Spacer(Modifier.height(32.dp))
-            Button(onClick = onGoHome) {
+    }
+}
+
+@Composable
+private fun LockedScreen(
+    app: AppInfo?,
+    status: UnlockStatus,
+    wrongTag: Boolean,
+    onGoHome: () -> Unit,
+    onEmergency: () -> Unit,
+) {
+    val context = LocalContext.current
+    val nfcEnabled = rememberNfcEnabled()
+    FocusScreen(
+        top = { if (app != null) BlockedApp(app) },
+        bottom = {
+            UsesMeter(status.usesToday, status.dailyLimit)
+            Spacer(Modifier.height(4.dp))
+            OutlinedButton(onClick = onGoHome, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.block_go_home))
             }
-            Spacer(Modifier.height(8.dp))
-            TextButton(onClick = { emergency = true }) {
-                Text(stringResource(R.string.block_emergency))
+            TextButton(onClick = onEmergency, enabled = status.emergencyAvailable) {
+                Text(stringResource(if (status.emergencyAvailable) R.string.block_emergency else R.string.block_emergency_used))
+            }
+        },
+    ) {
+        when {
+            status.remainingUses == 0 -> {
+                HeroScanFrame(lit = false)
+                Headline(R.string.block_limit_title, R.string.block_limit_body)
+            }
+            status.cooldownRemainingMs > 0 -> {
+                CountdownFrame(DateUtils.formatElapsedTime((status.cooldownRemainingMs + 999) / 1_000))
+                Headline(R.string.block_cooldown)
+            }
+            !nfcEnabled -> {
+                HeroScanFrame(lit = false)
+                Headline(R.string.block_nfc_title)
+                Button(onClick = { openNfcSettings(context) }) { Text(stringResource(R.string.nfc_open_settings)) }
+            }
+            else -> {
+                HeroScanFrame(lit = true)
+                Headline(R.string.block_message, R.string.block_wrong_tag.takeIf { wrongTag }, isError = true)
             }
         }
     }
+}
+
+@Composable
+private fun BlockedApp(app: AppInfo) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(bitmap = app.icon, contentDescription = null, modifier = Modifier.size(32.dp))
+        Column(Modifier.weight(1f, fill = false)) {
+            Text(app.label, style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.block_title),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Headline(@StringRes title: Int, @StringRes detail: Int? = null, isError: Boolean = false) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.headlineLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        if (detail != null) {
+            Text(
+                stringResource(detail),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.run { if (isError) error else onSurfaceVariant },
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+}
+
+/** One segment per unlock of the day. The text below says the same, so it doesn't depend on color. */
+@Composable
+private fun UsesMeter(used: Int, limit: Int) {
+    SegmentMeter(used, limit, Modifier.fillMaxWidth())
+    Text(
+        pluralStringResource(R.plurals.block_uses_today, limit, used, limit),
+        style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+        textAlign = TextAlign.Center,
+    )
 }
