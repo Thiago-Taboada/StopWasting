@@ -69,14 +69,19 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - Las apps esenciales (llamadas, mensajes, mapas, banco) no deberían bloquearse; el usuario es quien decide.
 - El navegador se puede bloquear como cualquier otra app. El bloqueo de webs concretas (VPN local) queda fuera del alcance por ahora.
 
-## 5. Ubicación (apps libres fuera de casa)
+## 5. Fuera de casa
 
-- El usuario marca su casa en el mapa. Radio aproximado: 100–150 m.
-- El usuario elige qué apps quedan libres cuando está fuera de casa.
-- **La ubicación se consulta solo bajo demanda**, desde la pantalla de bloqueo (que está en primer plano). Así basta con el permiso "mientras se usa la app" y no hace falta ubicación en segundo plano.
-- Se reutiliza la última ubicación conocida si es reciente; si no, se pide una nueva.
-- Si en **~5 s** no se puede confirmar que estás fuera de casa (sin señal, ubicación apagada o sin permiso), **se bloquea**.
-- Funciona sin internet: el GPS no lo necesita.
+La tag se queda en casa, así que lejos de ella las apps elegidas se abren sin escanearla. Viene apagado y es opcional.
+
+- **Casa:** se guarda con un botón, "Estoy en casa", estando allí. Sin mapa, porque los mapas necesitan internet. Se guarda un solo punto, en el teléfono.
+- **Fuera** es estar a más de **150 m**, contando el margen de error: si la ubicación es poco precisa, hay que estar más lejos.
+- El usuario elige qué apps bloqueadas quedan libres fuera.
+- **La ubicación se consulta solo bajo demanda**, desde la pantalla de bloqueo (que está en primer plano). Basta el permiso "mientras se usa la app"; no se pide en segundo plano.
+- Se reutiliza la última ubicación si es reciente; si no, se pide una nueva. Mientras tanto se puede escanear la tag.
+- Si en **~5 s** no se confirma que estás fuera (sin señal, ubicación apagada, falsificada o sin permiso), **sigue bloqueada**.
+- Confirmado, la app queda libre **30 min**. Después se vuelve a comprobar. No gasta desbloqueos ni cuenta como intento.
+- **Cambios:** guardar otra casa o liberar otra app se aplica al día siguiente. Quitar una app u olvidar la casa, al momento.
+- **Permisos nuevos:** ubicación aproximada y precisa. Google Play exige una declaración para la precisa desde el 27 de enero de 2027. Con solo la aproximada funciona, pero hay que estar varios kilómetros más lejos.
 
 ## 6. Estadísticas
 

@@ -223,3 +223,25 @@ Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo encien
 | `strict_info_limit` | Se restan 3 como mucho y siempre te queda 1. |
 | `block_penalty_*` | 1 menos: forzaste la detención · 1 menos: quitaste un permiso · 1 menos: adelantaste la hora |
 | `block_penalty_many` | %1$d menos por trampas |
+
+## Fuera de casa (paso 7)
+
+| Clave | Texto |
+|---|---|
+| `away_title` | Fuera de casa |
+| `away_off` / `away_count` | Apagado / 2 apps libres (plural) |
+| `away_intro` | Abre algunas apps sin la tag cuando estés lejos de casa. |
+| `away_set_home` | Estoy en casa |
+| `away_permission_title` | Guardar tu casa |
+| `away_permission_body` | StopWasting usa tu ubicación para guardar este punto y saber después si estás lejos. No sale del teléfono. |
+| `away_permission_choice` | Elige "Precisa" y "Mientras se usa la app". |
+| `away_home_saved` | Casa guardada |
+| `away_change` | Cambiar |
+| `away_change_title` | Cambiar tu casa |
+| `away_change_body` | El nuevo sitio cuenta desde mañana. |
+| `away_forget` | Olvidar mi casa |
+| `away_apps` | Libres fuera de casa |
+| `undo_away_app` | %1$s bloqueada fuera |
+| `away_info_*` | Lejos de casa: A más de 150 m, las apps que elijas se abren sin la tag. · Si no se puede comprobar: Siguen bloqueadas. · Tu ubicación: Solo se consulta al abrir una de esas apps y no sale del teléfono. |
+| `block_checking` | Comprobando si estás fuera de casa… |
+| `block_location_off` | Bloqueada · Ubicación apagada |
