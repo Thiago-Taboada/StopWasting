@@ -25,6 +25,11 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
+        // Se instala junto a la app normal, con sus propios datos: para probar el primer uso sin borrar nada.
+        create("preview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".preview"
+        }
     }
 
     compileOptions {

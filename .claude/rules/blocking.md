@@ -27,11 +27,17 @@ paths:
 - Se puede abrir una actividad desde segundo plano porque la app tiene el permiso "mostrar sobre otras apps".
 
 ## Permisos (`onboarding/`)
-- `OnboardingScreen` (primer uso) y `PermissionsScreen` (Ajustes → Permisos) comparten las filas. La segunda añade "Batería sin restricciones", que solo abre los ajustes de Android y no es obligatoria.
+- `OnboardingScreen` (paso 1 del primer uso, o sola si falta un permiso al abrir) y `PermissionsScreen` (Ajustes → Permisos) comparten las filas. La segunda añade "Batería sin restricciones", que solo abre los ajustes de Android y no es obligatoria.
+- `PermissionSettings.kt` abre la página de uso de la propia app y, en "mostrar encima", pide a Ajustes que baje hasta ella con extras no documentados; si el fabricante los ignora, sale la lista normal.
 - `PermissionStatus.of(context)` lee los tres permisos: acceso de uso, mostrar sobre otras apps y notificaciones.
 - `MainActivity` los vuelve a leer en cada `onResume`, porque se conceden en pantallas del sistema.
 - El servicio arranca con los dos imprescindibles (`canBlock`: uso y mostrar encima). Las notificaciones son opcionales.
-- `MainActivity` decide al abrir si muestra el onboarding; se sale con "Continuar". Si se retira un permiso con la app abierta, Ajustes lo avisa.
+- `MainActivity` (`Root`) decide una vez al abrir: primer uso, permisos o la app. Si se retira un permiso con la app abierta, Ajustes lo avisa.
+
+## Primer uso (`onboarding/`)
+- `FirstRunScreen`: bienvenida, permisos (1/3), tag (2/3), apps (3/3) y "Guarda la tag lejos". Tag y apps se pueden dejar con "Ahora no"; sin tag, la última pantalla no sale. Las apps se bloquean al pulsar el botón, no al marcarlas.
+- `FirstRunStore` guarda si se completó. Quien ya tenía tags o apps antes de existir el primer uso no lo ve. Cerrar a medias lo repite, sin perder la tag ya emparejada.
+- Para probarlo sin borrar datos: variante `preview` (`gradlew installPreview`), una app aparte llamada "StopWasting prueba".
 
 ## Pendiente
 - Modo estricto (paso 6): penalizaciones que restan usos al día siguiente.

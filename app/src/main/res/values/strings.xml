@@ -2,6 +2,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">StopWasting</string>
 
+    <!-- Primer uso -->
+    <string name="welcome_title">Tu tag es la llave</string>
+    <string name="welcome_body">Las apps que elijas solo se abren escaneando una tag NFC. Si la dejas lejos, tendrás que levantarte a por ella.</string>
+    <string name="welcome_start">Empezar</string>
+    <string name="first_tag_title">Empareja tu tag</string>
+    <string name="first_apps_title">Elige qué bloquear</string>
+    <plurals name="first_apps_confirm">
+        <item quantity="one">Bloquear %1$d app</item>
+        <item quantity="many">Bloquear %1$d de apps</item>
+        <item quantity="other">Bloquear %1$d apps</item>
+    </plurals>
+    <string name="first_done_title">Guarda la tag lejos</string>
+    <string name="first_done_body">En otra habitación. Cuando abras una app bloqueada, te la pedirá.</string>
+    <string name="not_now">Ahora no</string>
+
     <!-- Onboarding -->
     <string name="onboarding_title">Permisos necesarios</string>
     <string name="onboarding_intro">Solo sirven para bloquear apps. Ningún dato sale de tu teléfono.</string>

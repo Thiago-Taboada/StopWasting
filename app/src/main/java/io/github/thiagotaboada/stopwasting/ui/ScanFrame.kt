@@ -42,9 +42,9 @@ fun ScanFrame(lit: Boolean, modifier: Modifier = Modifier, content: FrameContent
 
 /** The frame as the main element of a screen. It shrinks with large fonts, because the text matters more. */
 @Composable
-fun HeroScanFrame(lit: Boolean, modifier: Modifier = Modifier) {
+fun HeroScanFrame(lit: Boolean, modifier: Modifier = Modifier, content: FrameContent = FrameContent.RING) {
     val width = (232 / LocalDensity.current.fontScale).coerceIn(136f, 232f)
-    ScanFrame(lit, modifier.width(width.dp))
+    ScanFrame(lit, modifier.width(width.dp), content)
 }
 
 /** A countdown inside the frame, which keeps its size so the time always fits. Lit when it is over. */

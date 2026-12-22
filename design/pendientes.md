@@ -33,7 +33,7 @@ Llevan test y hay que actualizar `SPEC.md`.
 - [x] Confirmación antes de iniciar las 24 horas de "He perdido mis tags"; hoy empiezan al primer toque.
 - [x] Panel de escaneo en Tags para añadir, sustituir y eliminar, con el estado de NFC apagado.
 - [x] Mientras dura la cuenta atrás, Tags muestra solo la cuenta, sin la lista ni sus botones. Escanear una tag emparejada la cancela y muestra un aviso, también cuando ya ha terminado y falta confirmar.
-- [ ] Primer uso en cinco pantallas; guardar que ya se completó para no repetirlo.
+- [x] Primer uso en cinco pantallas; guardar que ya se completó para no repetirlo.
 - [x] Emergencia por texto bloque a bloque, con avance automático y "No se puede pegar." solo al intentarlo.
 - [x] Buscador de apps y lista dividida en "Bloqueadas" y "Todas". Una app no cambia de grupo bajo el dedo, sino al volver a abrir la pantalla.
 - [x] "Hoy: …" en cada ajuste de Límites con un cambio pendiente.
@@ -56,4 +56,4 @@ Cada parte se prueba en el teléfono antes de seguir.
 3. ~~Apps y Tags, con sus reglas.~~ Hecha.
 4. ~~Resto de Ajustes: apagar el bloqueo, métodos de emergencia y aviso de 1 minuto.~~ Hecha.
 5. ~~Uso.~~ Hecha.
-6. Primer uso.
+6. ~~Primer uso.~~ Hecha.

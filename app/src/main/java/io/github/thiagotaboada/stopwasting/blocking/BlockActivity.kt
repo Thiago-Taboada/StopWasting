@@ -6,7 +6,6 @@ import android.text.format.DateUtils
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
-import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,10 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.thiagotaboada.stopwasting.R
@@ -57,6 +52,7 @@ import io.github.thiagotaboada.stopwasting.rules.UnlockStatus
 import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
 import io.github.thiagotaboada.stopwasting.ui.CountdownFrame
+import io.github.thiagotaboada.stopwasting.ui.FocusHeadline
 import io.github.thiagotaboada.stopwasting.ui.FocusScreen
 import io.github.thiagotaboada.stopwasting.ui.HeroScanFrame
 import io.github.thiagotaboada.stopwasting.ui.SegmentMeter
@@ -201,20 +197,20 @@ private fun LockedScreen(
         when {
             status.remainingUses == 0 -> {
                 HeroScanFrame(lit = false)
-                Headline(R.string.block_limit_title, R.string.block_limit_body)
+                FocusHeadline(R.string.block_limit_title, R.string.block_limit_body)
             }
             status.cooldownRemainingMs > 0 -> {
                 CountdownFrame(DateUtils.formatElapsedTime((status.cooldownRemainingMs + 999) / 1_000))
-                Headline(R.string.block_cooldown)
+                FocusHeadline(R.string.block_cooldown)
             }
             !nfcEnabled -> {
                 HeroScanFrame(lit = false)
-                Headline(R.string.block_nfc_title)
+                FocusHeadline(R.string.block_nfc_title)
                 Button(onClick = { openNfcSettings(context) }) { Text(stringResource(R.string.nfc_open_settings)) }
             }
             else -> {
                 HeroScanFrame(lit = true)
-                Headline(R.string.block_message, R.string.block_wrong_tag.takeIf { wrongTag }, isError = true)
+                FocusHeadline(R.string.block_message, R.string.block_wrong_tag.takeIf { wrongTag }, isError = true)
             }
         }
     }
@@ -234,27 +230,6 @@ private fun BlockedApp(app: AppInfo) {
                 stringResource(R.string.block_title),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun Headline(@StringRes title: Int, @StringRes detail: Int? = null, isError: Boolean = false) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            stringResource(title),
-            style = MaterialTheme.typography.headlineLarge,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (detail != null) {
-            Text(
-                stringResource(detail),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.run { if (isError) error else onSurfaceVariant },
-                textAlign = TextAlign.Center,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
     }

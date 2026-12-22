@@ -60,7 +60,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private class InstalledApp(val packageName: String, val label: String, val icon: ImageBitmap)
+internal class InstalledApp(val packageName: String, val label: String, val icon: ImageBitmap)
 
 @Composable
 fun AppListScreen(snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
@@ -69,17 +69,13 @@ fun AppListScreen(snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
     val store = remember { BlockedAppsStore(context) }
     val stored by store.state.collectAsState(initial = null)
     val today by store.blocked.collectAsState(initial = null)
-    var apps by remember { mutableStateOf<List<InstalledApp>?>(null) }
+    val apps = rememberLaunchableApps()
     var query by rememberSaveable { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     val undo = rememberUndo(snackbar)
     // Blocked apps go first, as they were when the screen opened, so rows don't jump under the finger.
     var firstGroup by remember { mutableStateOf<Set<String>?>(null) }
     LaunchedEffect(today != null) { if (firstGroup == null) firstGroup = today }
-
-    LaunchedEffect(Unit) {
-        apps = withContext(Dispatchers.IO) { loadLaunchableApps(context) }
-    }
 
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(top = 24.dp, bottom = 16.dp)) {
         item(key = "title") {
@@ -123,7 +119,7 @@ fun AppListScreen(snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
         if (query.isBlank()) {
             groupedApps(loaded, firstGroup ?: inForce, row)
         } else {
-            val found = loaded.filter { it.label.searchable().contains(query.trim().searchable()) }
+            val found = loaded.matching(query)
             if (found.isEmpty()) item(key = "none") { Note(stringResource(R.string.apps_no_results)) } else row(found)
         }
     }
@@ -144,7 +140,7 @@ private fun LazyListScope.groupedApps(
 }
 
 @Composable
-private fun AppRow(app: InstalledApp, blocked: Boolean, leaving: Boolean, onToggle: (Boolean) -> Unit) {
+internal fun AppRow(app: InstalledApp, blocked: Boolean, leaving: Boolean, onToggle: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -170,7 +166,7 @@ private fun AppRow(app: InstalledApp, blocked: Boolean, leaving: Boolean, onTogg
 }
 
 @Composable
-private fun SearchField(query: String, onChange: (String) -> Unit) {
+internal fun SearchField(query: String, onChange: (String) -> Unit) {
     val focus = LocalFocusManager.current
     TextField(
         value = query,
@@ -200,7 +196,7 @@ private fun GroupTitle(text: String) {
 }
 
 @Composable
-private fun Note(text: String) {
+internal fun Note(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.bodyLarge,
@@ -210,7 +206,7 @@ private fun Note(text: String) {
 }
 
 @Composable
-private fun Loading() {
+internal fun Loading() {
     Row(
         Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -220,6 +216,20 @@ private fun Loading() {
         Text(stringResource(R.string.apps_loading), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
+
+/** Every app with a launcher icon, sorted by name; null while loading. */
+@Composable
+internal fun rememberLaunchableApps(): List<InstalledApp>? {
+    val context = LocalContext.current
+    var apps by remember { mutableStateOf<List<InstalledApp>?>(null) }
+    LaunchedEffect(Unit) {
+        apps = withContext(Dispatchers.IO) { loadLaunchableApps(context) }
+    }
+    return apps
+}
+
+internal fun List<InstalledApp>.matching(query: String): List<InstalledApp> =
+    query.trim().searchable().let { text -> filter { it.label.searchable().contains(text) } }
 
 /** Lowercase and without accents, so "musica" finds "Música". */
 private fun String.searchable(): String =

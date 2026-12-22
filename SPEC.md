@@ -13,7 +13,8 @@ App Android que bloquea las apps que elijas. Para usarlas hay que escanear una t
 - **Detección:** un servicio en primer plano (foreground service) consulta `UsageStatsManager` cada ~0,5 s para saber qué app está delante.
 - **No se usa `AccessibilityService`**: Google Play exige una declaración especial y hay riesgo de rechazo.
 - **Pantalla de bloqueo:** es propia y se muestra encima de la app bloqueada.
-- **Permisos** (se piden en el onboarding):
+- **Primer uso:** bienvenida, permisos, primera tag y apps que bloquear. Tag y apps se pueden dejar para después. Solo sale una vez.
+- **Permisos** (se piden en el primer uso):
   - Acceso de uso (`PACKAGE_USAGE_STATS`).
   - Mostrar sobre otras apps (`SYSTEM_ALERT_WINDOW`).
   - Notificaciones (opcional), para el aviso de 1 minuto y para ver que el bloqueo está activo.
