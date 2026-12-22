@@ -51,12 +51,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
+import io.github.thiagotaboada.stopwasting.away.AwayScreen
+import io.github.thiagotaboada.stopwasting.away.AwayStore
 import io.github.thiagotaboada.stopwasting.blocking.ProtectionStore
 import io.github.thiagotaboada.stopwasting.blocking.StrictStore
 import io.github.thiagotaboada.stopwasting.blocking.UnlockStore
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionStatus
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionsScreen
+import io.github.thiagotaboada.stopwasting.rules.AwayRules
 import io.github.thiagotaboada.stopwasting.rules.BlockSwitch
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
 import io.github.thiagotaboada.stopwasting.rules.EmergencyMethod
@@ -77,7 +80,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Pages opened from Settings; they hide the navigation bar. */
-enum class SettingsPage { LIMITS, STRICT, PERMISSIONS }
+enum class SettingsPage { LIMITS, AWAY, STRICT, PERMISSIONS }
 
 @Composable
 fun SettingsScreen(
@@ -91,6 +94,7 @@ fun SettingsScreen(
 ) {
     when (page) {
         SettingsPage.LIMITS -> LimitsScreen(onBack = { onPageChange(null) }, modifier)
+        SettingsPage.AWAY -> AwayScreen(snackbar, onBack = { onPageChange(null) }, modifier)
         SettingsPage.STRICT -> StrictScreen(snackbar, onBack = { onPageChange(null) }, modifier)
         SettingsPage.PERMISSIONS ->
             PermissionsScreen(permissions, onPermissionChanged, onBack = { onPageChange(null) }, modifier)
@@ -111,6 +115,8 @@ private fun SettingsHome(
     val protection = remember { ProtectionStore(context) }
     val theme by themeStore.mode.collectAsState(initial = ThemeMode.SYSTEM)
     val methods by protection.methods.collectAsState(initial = null)
+    val away by remember { AwayStore(context).state }.collectAsState(initial = null)
+    val blocked by remember { BlockedAppsStore(context).blocked }.collectAsState(initial = emptySet())
     val strict by remember { StrictStore(context).switch }.collectAsState(initial = null)
     val notice by protection.notice.collectAsState(initial = true)
     val today = currentDay()
@@ -140,6 +146,17 @@ private fun SettingsHome(
                 stringResource(R.string.settings_emergency),
                 today?.let { methods?.available(it) }?.let { stringResource(it.summary) }.orEmpty(),
             ) { choosingMethods = true }
+            val awayApps = today?.let { day ->
+                away?.let { if (AwayRules.home(it, day) == null) 0 else it.apps.keys.count { app -> app in blocked } }
+            }
+            SettingsRow(
+                stringResource(R.string.away_title),
+                when (awayApps) {
+                    null -> ""
+                    0 -> stringResource(R.string.strict_off)
+                    else -> pluralStringResource(R.plurals.away_count, awayApps, awayApps)
+                },
+            ) { onOpen(SettingsPage.AWAY) }
             SettingsRow(
                 stringResource(R.string.strict_title),
                 today?.let { strict?.isOn(it) }

@@ -161,7 +161,7 @@ private fun AppsStep(onNext: () -> Unit) {
                 item(key = "none") { Note(stringResource(R.string.apps_no_results)) }
             } else {
                 items(found, key = { it.packageName }) { app ->
-                    AppRow(app, blocked = app.packageName in chosen, leaving = false) { on ->
+                    AppRow(app, checked = app.packageName in chosen, note = null) { on ->
                         chosen = if (on) chosen + app.packageName else chosen - app.packageName
                     }
                 }

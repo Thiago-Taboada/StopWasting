@@ -15,11 +15,15 @@ import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
+import io.github.thiagotaboada.stopwasting.away.AwayStore
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionStatus
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
+import io.github.thiagotaboada.stopwasting.rules.AwayRules
+import io.github.thiagotaboada.stopwasting.rules.AwayState
 import io.github.thiagotaboada.stopwasting.rules.BlockList
 import io.github.thiagotaboada.stopwasting.rules.BlockListRules
 import io.github.thiagotaboada.stopwasting.rules.BlockSwitch
+import io.github.thiagotaboada.stopwasting.rules.ClockMark
 import io.github.thiagotaboada.stopwasting.rules.NoticeRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockState
@@ -52,6 +56,12 @@ class BlockerService : Service() {
     private var noticeOn = true
 
     @Volatile
+    private var away = AwayState()
+
+    @Volatile
+    private var awayPass: ClockMark? = null
+
+    @Volatile
     private var unlockState = UnlockState()
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -67,6 +77,9 @@ class BlockerService : Service() {
         scope.launch { BlockedAppsStore(this@BlockerService).state.collect { blockList = it } }
         scope.launch { UnlockStore(this@BlockerService).state.collect { unlockState = it } }
         scope.launch { TagStore(this@BlockerService).paired.collect { hasTags = it.isNotEmpty() } }
+        val awayStore = AwayStore(this)
+        scope.launch { awayStore.state.collect { away = it } }
+        scope.launch { awayStore.pass.collect { awayPass = it } }
         val protection = ProtectionStore(this)
         scope.launch { protection.switch.collect { switch = it } }
         scope.launch { protection.notice.collect { noticeOn = it } }
@@ -106,16 +119,23 @@ class BlockerService : Service() {
             while (events.getNextEvent(event)) {
                 if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) current = event.packageName
             }
-            val today = UnlockRules.today(unlockState, UnlockStore.now(this))
-            val blocked = BlockListRules.enforced(blockList, hasTags, switch, today)
+            val moment = UnlockStore.now(this)
+            val today = UnlockRules.today(unlockState, moment)
+            val freeAway = AwayRules.freeApps(away, today)
+            val enforced = BlockListRules.enforced(blockList, hasTags, switch, today)
+            val blocked = if (AwayRules.isPassActive(awayPass, moment)) enforced - freeAway else enforced
             if (shouldShowBlock(current, previous, blocked, unlocked, wasAllowed)) {
+                // When the unlock ends with the app open, the user didn't try to open anything.
+                val isAttempt = current != previous
+                // Away from home it isn't an attempt either, and only the block screen can find that out.
+                val mayBeAway = current in freeAway
                 startActivity(
                     Intent(this, BlockActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         .putExtra(BlockActivity.EXTRA_PACKAGE, current)
+                        .putExtra(BlockActivity.EXTRA_LOG_ATTEMPT, isAttempt && mayBeAway)
                 )
-                // When the unlock ends with the app open, the user didn't try to open anything.
-                if (current != previous) {
+                if (isAttempt && !mayBeAway) {
                     scope.launch { StatsRepository(this@BlockerService).log(StatEventType.BLOCKED_ATTEMPT, current) }
                 }
             }

@@ -71,8 +71,8 @@ Dibujado en la maqueta (`strict`, `strict-off`, `block-penalty` y la fila de Aju
 
 Dibujado en la maqueta (`away-setup`, `away-permission`, `away`, `block-checking`, `block-location-off` y la fila de Ajustes). Reglas en SPEC §5.
 
-- [ ] Reglas y tests: distancia con margen de error, 30 min libres, cambios al día siguiente.
-- [ ] Permiso de ubicación (aprobado: precisa, "mientras se usa la app"), con su explicación antes de pedirlo.
-- [ ] Pantalla Fuera de casa en Ajustes y comprobación en la pantalla de bloqueo.
+- [x] Reglas y tests: distancia con margen de error, 30 min libres, cambios al día siguiente.
+- [x] Permiso de ubicación (aprobado: precisa, "mientras se usa la app"), con su explicación antes de pedirlo.
+- [x] Pantalla Fuera de casa en Ajustes y comprobación en la pantalla de bloqueo.
 - [ ] Medir en el teléfono cuánto tarda la ubicación dentro de casa.
 - [ ] Antes de publicar: declaración de ubicación precisa en Play Console y política de privacidad.

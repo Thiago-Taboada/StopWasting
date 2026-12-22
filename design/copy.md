@@ -240,6 +240,10 @@ Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo encien
 | `away_change_title` | Cambiar tu casa |
 | `away_change_body` | El nuevo sitio cuenta desde mañana. |
 | `away_forget` | Olvidar mi casa |
+| `away_searching` | Buscando tu ubicación… |
+| `away_change_tomorrow` | Cambia mañana |
+| `away_no_permission` / `away_location_off` | Falta el permiso de ubicación. / La ubicación del teléfono está apagada. |
+| `away_not_found` | No se encuentra tu ubicación. Prueba cerca de una ventana. |
 | `away_apps` | Libres fuera de casa |
 | `undo_away_app` | %1$s bloqueada fuera |
 | `away_info_*` | Lejos de casa: A más de 150 m, las apps que elijas se abren sin la tag. · Si no se puede comprobar: Siguen bloqueadas. · Tu ubicación: Solo se consulta al abrir una de esas apps y no sale del teléfono. |

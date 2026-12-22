@@ -50,6 +50,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import io.github.thiagotaboada.stopwasting.R
@@ -95,8 +96,12 @@ fun AppListScreen(snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
                 val pkg = app.packageName
                 AppRow(
                     app = app,
-                    blocked = pkg in list.wanted,
-                    leaving = pkg !in list.wanted && pkg in inForce,
+                    checked = pkg in list.wanted,
+                    note = if (pkg !in list.wanted && pkg in inForce) {
+                        stringResource(R.string.apps_blocked_until_tomorrow)
+                    } else {
+                        null
+                    },
                     onToggle = { on ->
                         val wasFree = pkg !in inForce
                         when {
@@ -140,28 +145,34 @@ private fun LazyListScope.groupedApps(
 }
 
 @Composable
-internal fun AppRow(app: InstalledApp, blocked: Boolean, leaving: Boolean, onToggle: (Boolean) -> Unit) {
+internal fun AppRow(
+    app: InstalledApp,
+    checked: Boolean,
+    note: String?,
+    margin: Dp = 24.dp,
+    onToggle: (Boolean) -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .toggleable(value = blocked, role = Role.Switch, onValueChange = onToggle)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onToggle)
             .heightIn(min = 56.dp)
-            .padding(horizontal = 24.dp, vertical = 8.dp),
+            .padding(horizontal = margin, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(bitmap = app.icon, contentDescription = null, modifier = Modifier.size(40.dp))
         Column(Modifier.weight(1f)) {
             Text(app.label, style = MaterialTheme.typography.bodyLarge)
-            if (leaving) {
+            if (note != null) {
                 Text(
-                    stringResource(R.string.apps_blocked_until_tomorrow),
+                    note,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        Switch(checked = blocked, onCheckedChange = null)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

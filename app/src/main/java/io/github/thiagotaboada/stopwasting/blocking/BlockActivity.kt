@@ -6,6 +6,7 @@ import android.text.format.DateUtils
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,9 @@ import io.github.thiagotaboada.stopwasting.nfc.NfcScanEffect
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.nfc.openNfcSettings
 import io.github.thiagotaboada.stopwasting.nfc.rememberNfcEnabled
+import io.github.thiagotaboada.stopwasting.away.AwayStore
+import io.github.thiagotaboada.stopwasting.away.Locator
+import io.github.thiagotaboada.stopwasting.rules.AwayRules
 import io.github.thiagotaboada.stopwasting.rules.Cheat
 import io.github.thiagotaboada.stopwasting.rules.CheatType
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
@@ -52,6 +56,7 @@ import io.github.thiagotaboada.stopwasting.rules.StatEventType
 import io.github.thiagotaboada.stopwasting.rules.StrictRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockStatus
+import io.github.thiagotaboada.stopwasting.rules.Whereabouts
 import io.github.thiagotaboada.stopwasting.stats.StatsRepository
 import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
 import io.github.thiagotaboada.stopwasting.ui.CountdownFrame
@@ -60,29 +65,37 @@ import io.github.thiagotaboada.stopwasting.ui.FocusScreen
 import io.github.thiagotaboada.stopwasting.ui.HeroScanFrame
 import io.github.thiagotaboada.stopwasting.ui.SegmentMeter
 import io.github.thiagotaboada.stopwasting.ui.theme.StopWastingTheme
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class BlockActivity : ComponentActivity() {
 
     // The blocked app, for the stats. singleTask reuses the activity, so it also comes in onNewIntent.
-    private var blockedPackage by mutableStateOf<String?>(null)
+    private var blocked by mutableStateOf<Blocked?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        blockedPackage = intent.getStringExtra(EXTRA_PACKAGE)
+        blocked = read(intent, isNew = savedInstanceState == null)
         onBackPressedDispatcher.addCallback(this) { goHome() }
         setContent {
             StopWastingTheme {
-                BlockScreen(blockedPackage, onGoHome = ::goHome, onUnlocked = ::finish)
+                BlockScreen(blocked, onGoHome = ::goHome, onUnlocked = ::finish)
             }
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        blockedPackage = intent.getStringExtra(EXTRA_PACKAGE)
+        blocked = read(intent, isNew = true)
     }
+
+    private fun read(intent: Intent, isNew: Boolean) = Blocked(
+        packageName = intent.getStringExtra(EXTRA_PACKAGE),
+        logAttempt = isNew && intent.getBooleanExtra(EXTRA_LOG_ATTEMPT, false),
+    )
 
     // Back would return to the blocked app, so both paths go to the launcher.
     private fun goHome() {
@@ -96,12 +109,19 @@ class BlockActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_PACKAGE = "package"
+
+        /** Log the attempt here, once it is known that the user isn't away from home. */
+        const val EXTRA_LOG_ATTEMPT = "log_attempt"
     }
 }
 
+/** What the service blocked. Not a data class: blocking the same app again is a new event. */
+private class Blocked(val packageName: String?, val logAttempt: Boolean)
+
 @Composable
-private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocked: () -> Unit) {
+private fun BlockScreen(blocked: Blocked?, onGoHome: () -> Unit, onUnlocked: () -> Unit) {
     val context = LocalContext.current
+    val blockedPackage = blocked?.packageName
     val tagStore = remember { TagStore(context) }
     val unlockStore = remember { UnlockStore(context) }
     val configStore = remember { TimerConfigStore(context) }
@@ -127,6 +147,39 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
     val limits = today?.let { day -> configState?.let { ConfigRules.effective(it, day) } }
     val strictLimits = limits?.let { config -> cheats?.let { StrictRules.apply(config, it, today) } }
     val status = unlockState?.let { state -> strictLimits?.let { UnlockRules.status(state, it, now) } }
+
+    var place by remember { mutableStateOf<PlaceCheck?>(null) }
+    LaunchedEffect(blocked) {
+        if (blocked == null) return@LaunchedEffect
+        val awayStore = AwayStore(context)
+        val locator = Locator(context)
+        var isAway = false
+        try {
+            place = null
+            val state = awayStore.state.first()
+            val day = UnlockRules.today(unlockStore.state.first(), UnlockStore.now(context))
+            val home = AwayRules.home(state, day)
+            if (home == null || blocked.packageName !in AwayRules.freeApps(state, day) || !locator.hasPermission()) {
+                return@LaunchedEffect
+            }
+            if (!locator.isEnabled()) {
+                place = PlaceCheck.LOCATION_OFF
+                return@LaunchedEffect
+            }
+            place = PlaceCheck.CHECKING
+            if (locator.whereabouts(home.place) == Whereabouts.AWAY) {
+                isAway = true
+                awayStore.startPass()
+                onUnlocked()
+            }
+            place = null
+        } finally {
+            // Also when the user leaves before the answer.
+            if (blocked.logAttempt && !isAway) {
+                withContext(NonCancellable) { stats.log(StatEventType.BLOCKED_ATTEMPT, blocked.packageName) }
+            }
+        }
+    }
 
     // Without tags nothing is blocked: the lost ones were just confirmed in the app.
     LaunchedEffect(paired) { if (paired?.isEmpty() == true) onUnlocked() }
@@ -165,6 +218,7 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
         } else if (status != null) {
             LockedScreen(
                 app = rememberAppInfo(blockedPackage),
+                place = place,
                 status = status,
                 penalty = if (limits != null && today != null) {
                     penaltyText(limits.dailyLimit - status.dailyLimit, StrictRules.penalties(cheats.orEmpty(), today))
@@ -177,6 +231,11 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
             )
         }
     }
+}
+
+private enum class PlaceCheck(@StringRes val text: Int) {
+    CHECKING(R.string.block_checking),
+    LOCATION_OFF(R.string.block_location_off),
 }
 
 /** Why there are fewer unlocks today, or null when none is missing. */
@@ -196,6 +255,7 @@ private fun penaltyText(lost: Int, cheats: List<Cheat>): String? = when {
 @Composable
 private fun LockedScreen(
     app: AppInfo?,
+    place: PlaceCheck?,
     status: UnlockStatus,
     penalty: String?,
     wrongTag: Boolean,
@@ -205,7 +265,7 @@ private fun LockedScreen(
     val context = LocalContext.current
     val nfcEnabled = rememberNfcEnabled()
     FocusScreen(
-        top = { if (app != null) BlockedApp(app) },
+        top = { if (app != null) BlockedApp(app, place) },
         bottom = {
             UsesMeter(status.usesToday, status.dailyLimit)
             if (penalty != null) {
@@ -248,7 +308,7 @@ private fun LockedScreen(
 }
 
 @Composable
-private fun BlockedApp(app: AppInfo) {
+private fun BlockedApp(app: AppInfo, place: PlaceCheck?) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
@@ -258,7 +318,7 @@ private fun BlockedApp(app: AppInfo) {
         Column(Modifier.weight(1f, fill = false)) {
             Text(app.label, style = MaterialTheme.typography.titleMedium)
             Text(
-                stringResource(R.string.block_title),
+                stringResource(place?.text ?: R.string.block_title),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
