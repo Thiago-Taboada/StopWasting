@@ -271,6 +271,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
 .set-row input[type="radio"] { appearance: none; width: 20px; height: 20px; flex: none; border: 2px solid var(--md-on-surface-variant); border-radius: 999px; cursor: pointer; }
 .set-row input[type="radio"]:checked { border-color: var(--md-primary); background: radial-gradient(circle, var(--md-primary) 0 5px, transparent 5.5px); }
 .switch:disabled { opacity: 0.38; cursor: default; }
+.strict-row { min-height: 56px; gap: 16px; padding: 8px 0; }
 .settings-foot { text-align: center; }
 [hidden] { display: none !important; }
 .sheet-actions { align-items: center; gap: 8px; }
@@ -1084,6 +1085,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <h2 class="title-small muted section-title">Bloqueo</h2>
           <button class="set-row"><span class="col grow"><span class="body-large">Límites</span><span class="body-medium muted">6 al día · 5 min · espera de 30 min</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <button class="set-row" data-opens="settings-emergency" aria-haspopup="dialog"><span class="col grow"><span class="body-large">Emergencia</span><span class="body-medium muted" id="settings-emergency-value">Esperar o escribir</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Modo estricto</span><span class="body-medium muted">Apagado</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="set-row"><span class="col grow"><span class="body-large">Avisar antes de que acabe</span><span class="body-medium muted">1 minuto antes</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Avisar un minuto antes de que acabe el desbloqueo"></button></div>
         </div>
         <div class="col">
@@ -1151,6 +1153,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <h2 class="title-small muted section-title">Bloqueo</h2>
           <button class="set-row"><span class="col grow"><span class="body-large">Límites</span><span class="body-medium muted">6 al día · 5 min · espera de 30 min</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <button class="set-row"><span class="col grow"><span class="body-large">Emergencia</span><span class="body-medium muted">Esperar o escribir</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Modo estricto</span><span class="body-medium muted">Apagado</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="set-row"><span class="col grow"><span class="body-large">Avisar antes de que acabe</span><span class="body-medium muted">1 minuto antes</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Avisar un minuto antes de que acabe el desbloqueo"></button></div>
         </div>
         <div class="col">
@@ -1180,6 +1183,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <h2 class="title-small muted section-title">Bloqueo</h2>
           <button class="set-row"><span class="col grow"><span class="body-large">Límites</span><span class="body-medium muted">6 al día · 5 min · espera de 30 min</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <button class="set-row"><span class="col grow"><span class="body-large">Emergencia</span><span class="body-medium muted">Esperar o escribir</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Modo estricto</span><span class="body-medium muted">Apagado</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="set-row"><span class="col grow"><span class="body-large">Avisar antes de que acabe</span><span class="body-medium muted">1 minuto antes</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Avisar un minuto antes de que acabe el desbloqueo"></button></div>
         </div>
         <div class="col">
@@ -1209,6 +1213,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <h2 class="title-small muted section-title">Bloqueo</h2>
           <button class="set-row"><span class="col grow"><span class="body-large">Límites</span><span class="body-medium muted">6 al día · 5 min · espera de 30 min</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <button class="set-row"><span class="col grow"><span class="body-large">Emergencia</span><span class="body-medium muted">Esperar o escribir</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Modo estricto</span><span class="body-medium muted">Apagado</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="set-row"><span class="col grow"><span class="body-large">Avisar antes de que acabe</span><span class="body-medium muted">1 minuto antes</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Avisar un minuto antes de que acabe el desbloqueo"></button></div>
         </div>
         <div class="col">
@@ -1238,6 +1243,7 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <h2 class="title-small muted section-title">Bloqueo</h2>
           <button class="set-row"><span class="col grow"><span class="body-large">Límites</span><span class="body-medium muted">6 al día · 5 min · espera de 30 min</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <button class="set-row"><span class="col grow"><span class="body-large">Emergencia</span><span class="body-medium muted">Esperar o escribir</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="set-row"><span class="col grow"><span class="body-large">Modo estricto</span><span class="body-medium muted">Apagado</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="set-row"><span class="col grow"><span class="body-large">Avisar antes de que acabe</span><span class="body-medium muted">1 minuto antes</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Avisar un minuto antes de que acabe el desbloqueo"></button></div>
         </div>
         <div class="col">
@@ -1282,6 +1288,73 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
             <div class="col"><dt class="title-medium">Más estrictos: al momento</dt><dd class="body-medium muted">Por ejemplo, bajar de 6 a 4 desbloqueos al día.</dd></div>
             <div class="col"><dt class="title-medium">Más permisivos: al día siguiente</dt><dd class="body-medium muted">Por ejemplo, subir de 6 a 8 desbloqueos al día. Así no puedes darte más tiempo en pleno impulso.</dd></div>
           </dl>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modo estricto (paso 6) -->
+  <div>
+    <p class="frame-label">Ajustes · Modo estricto</p>
+    <section class="phone" id="strict">
+      <div class="status-bar">13:16</div>
+      <div class="content col settings">
+        <div class="col" style="align-items: flex-start;">
+          <button class="icon-btn back-btn" aria-label="Volver a Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <div class="row title-row"><h1 class="headline-medium">Modo estricto</h1><button class="icon-btn info-btn" aria-label="Qué cuenta como trampa" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        </div>
+        <div class="set-row"><span class="col grow"><span class="body-large">Restar por trampas</span><span class="body-medium muted" data-strict-note>1 desbloqueo menos al día siguiente</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="Restar desbloqueos por trampas"></button></div>
+        <div class="col">
+          <h2 class="title-small muted section-title">Últimos 30 días</h2>
+          <div class="row strict-row"><span class="col grow"><span class="body-large">Detención forzada</span><span class="body-medium muted num">Ayer, 22:41</span></span><span class="body-medium num">−1</span></div>
+          <div class="row strict-row"><span class="col grow"><span class="body-large">Permiso retirado</span><span class="body-medium muted num">14 dic, 19:05</span></span><span class="body-medium num">−1</span></div>
+          <div class="row strict-row"><span class="col grow"><span class="body-large">Hora adelantada</span><span class="body-medium muted num">2 dic, 23:10</span></span><span class="body-medium num muted">No restó</span></div>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="strict-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="strict-info">Qué cuenta como trampa</h2>
+          <div class="col sheet-list">
+            <p class="body-large">Quitar un permiso necesario.</p>
+            <p class="body-large">Forzar la detención de la app.</p>
+            <p class="body-large">Adelantar la hora.</p>
+          </div>
+          <p class="body-medium muted">Se restan 3 como mucho y siempre te queda 1.</p>
+          <button class="btn outlined block-wide" data-close>Entendido</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <p class="frame-label">Modo estricto · apagado</p>
+    <section class="phone" id="strict-off">
+      <div class="status-bar">13:16</div>
+      <div class="content col settings">
+        <div class="col" style="align-items: flex-start;">
+          <button class="icon-btn back-btn" aria-label="Volver a Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <div class="row title-row"><h1 class="headline-medium">Modo estricto</h1><button class="icon-btn info-btn" aria-label="Qué cuenta como trampa" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button></div>
+        </div>
+        <div class="set-row"><span class="col grow"><span class="body-large">Restar por trampas</span><span class="body-medium muted" data-strict-note>1 desbloqueo menos al día siguiente</span></span><button class="switch" role="switch" aria-checked="false" aria-label="Restar desbloqueos por trampas"></button></div>
+        <div class="col">
+          <h2 class="title-small muted section-title">Últimos 30 días</h2>
+          <p class="body-medium muted">Ninguna trampa.</p>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+      <div class="scrim" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="strict-off-info">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <h2 class="headline-small" id="strict-off-info">Qué cuenta como trampa</h2>
+          <div class="col sheet-list">
+            <p class="body-large">Quitar un permiso necesario.</p>
+            <p class="body-large">Forzar la detención de la app.</p>
+            <p class="body-large">Adelantar la hora.</p>
+          </div>
+          <p class="body-medium muted">Se restan 3 como mucho y siempre te queda 1.</p>
           <button class="btn outlined block-wide" data-close>Entendido</button>
         </div>
       </div>
@@ -1336,6 +1409,46 @@ button.set-row:hover, label.set-row:hover { background: color-mix(in srgb, var(-
           <div class="uses" aria-label="1 de 6 desbloqueos usados hoy">
             <div class="uses-meter"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
             <p class="label-large num">1 de 6 desbloqueos hoy</p>
+          </div>
+          <button class="btn outlined block-wide">Ir al inicio</button>
+          <button class="btn text">Emergencia</button>
+        </div>
+      </div>
+      <div class="nav-bar"></div>
+    </section>
+  </div>
+
+  <!-- Bloqueo con penalización del modo estricto -->
+  <div>
+    <p class="frame-label">Bloqueo · con un desbloqueo menos</p>
+    <section class="phone" id="block-penalty">
+      <div class="status-bar">13:17</div>
+      <div class="content col block-screen">
+        <header class="row block-app">
+          <span class="app-icon" style="background:#C2185B; width:32px; height:32px; border-radius:10px; font-size:14px;">I</span>
+          <span class="col">
+            <span class="title-medium">Instagram</span>
+            <span class="body-small muted">Bloqueada</span>
+          </span>
+        </header>
+        <div class="col block-hero">
+          <svg class="scan-frame ready" viewBox="30 31.5 48 45" role="img" aria-label="Marco de escaneo">
+            <g class="brackets">
+                <path d="M32.96,45.44L32.96,38.44A4.02,4.02 0 0 1 36.98,34.42L44.21,34.42"/>
+                <path d="M75.04,45.44L75.04,38.44A4.02,4.02 0 0 0 71.02,34.42L63.79,34.42"/>
+                <path d="M32.96,63.30L32.96,69.56A4.02,4.02 0 0 0 36.98,73.58L44.21,73.58"/>
+                <path d="M75.04,63.30L75.04,69.56A4.02,4.02 0 0 1 71.02,73.58L63.79,73.58"/>
+            </g>
+            <path class="ring" d="M63.75,41.72A15.67,15.67 0 0 0 40.46,61.89L43.66,59.26A11.60,11.60 0 0 1 60.50,44.39Z"/>
+              <path class="ring" d="M65.45,43.29A15.67,15.67 0 0 1 45.64,67.26L49.02,64.48A11.60,11.60 0 0 0 64.57,49.22L44.03,66.09A15.67,15.67 0 0 1 41.27,63.15Z"/>
+          </svg>
+          <h1 class="headline-large">Acerca tu tag</h1>
+        </div>
+        <div class="col block-foot">
+          <div class="uses" aria-label="1 de 5 desbloqueos usados hoy">
+            <div class="uses-meter"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+            <p class="label-large num">1 de 5 desbloqueos hoy</p>
+            <p class="body-small muted" style="text-align: center;">1 menos: ayer forzaste la detención</p>
           </div>
           <button class="btn outlined block-wide">Ir al inicio</button>
           <button class="btn text">Emergencia</button>
@@ -1684,6 +1797,20 @@ methods.forEach(m => m.sw.addEventListener('click', () => {
   paint();
 }));
 st.querySelectorAll('.content .set-row > .switch').forEach(b => b.addEventListener('click', () => setSwitch(b, !b.classList.contains('on'))));
+
+// Modo estricto: encender es inmediato y se puede deshacer; apagar, mañana.
+['strict', 'strict-off'].forEach(id => {
+  const root = document.getElementById(id), sw = root.querySelector('.switch'), note = root.querySelector('[data-strict-note]');
+  let today = sw.classList.contains('on'), fresh = false;
+  const paint = on => { setSwitch(sw, on); note.textContent = today && !on ? 'Se apaga mañana' : '1 desbloqueo menos al día siguiente'; };
+  const undo = () => { today = fresh = false; paint(false); };
+  sw.addEventListener('click', () => {
+    const on = !sw.classList.contains('on');
+    if (!on && fresh && document.querySelector('[data-undo]')) { undo(); hideUndo(); return; }
+    if (on && !today) { today = fresh = true; paint(true); showUndo(root.querySelector('.nav-bar'), 'Modo estricto activado', undo); return; }
+    fresh = false; paint(on);
+  });
+});
 
 // ===== Uso (datos de ejemplo) =====
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];

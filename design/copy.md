@@ -201,3 +201,25 @@ Sustituye a `stats_week_total`, `stats_change_*`, `stats_activity`, `stats_this_
 `apps_no_results` *(nueva)*: "Ninguna app con ese nombre."
 
 Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo enciendas" (bloqueo apagado sin fecha), `service_notification_off` "Ahora no se bloquea nada" y `notice_channel_name` "Aviso antes de que acabe".
+
+## Modo estricto (paso 6)
+
+| Clave | Texto |
+|---|---|
+| `strict_title` | Modo estricto |
+| `strict_on` / `strict_off` | Activado / Apagado |
+| `strict_switch` | Restar por trampas |
+| `strict_switch_detail` | 1 desbloqueo menos al día siguiente |
+| `strict_off_tomorrow` | Se apaga mañana |
+| `undo_strict_on` | Modo estricto activado |
+| `strict_log` | Últimos 30 días |
+| `strict_log_empty` | Ninguna trampa. |
+| `strict_force_stop` | Detención forzada |
+| `strict_permission` | Permiso retirado |
+| `strict_clock` | Hora adelantada |
+| `strict_no_penalty` | No restó |
+| `strict_info_title` | Qué cuenta como trampa |
+| `strict_info_*` | Quitar un permiso necesario. · Forzar la detención de la app. · Adelantar la hora. |
+| `strict_info_limit` | Se restan 3 como mucho y siempre te queda 1. |
+| `block_penalty_*` | 1 menos: ayer forzaste la detención · 1 menos: ayer quitaste un permiso · 1 menos: ayer adelantaste la hora |
+| `block_penalty_many` | %1$d menos por las trampas de ayer |

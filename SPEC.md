@@ -87,7 +87,6 @@ Sección "Uso". Solo muestra las **apps bloqueadas**, por semana (7 días) o por
 - **Veces que resististe:** intentos de abrir una app bloqueada menos los desbloqueos (con tag y de emergencia). Abrir la misma app otra vez en menos de 5 min es el mismo intento. Que el bloqueo salte al acabar un desbloqueo no es un intento.
 - **Cuándo lo intentas:** intentos en franjas de 2 h, a partir de 10 intentos.
 - El mes se ofrece cuando hay más de una semana de historial.
-- Registro de trampas y de caídas del servicio (paso 6).
 - **Origen de los datos:** el tiempo de uso sale de los eventos de `UsageStatsManager` (pasar a primer plano, salir y apagar la pantalla). Android solo guarda unos días de eventos, así que la app copia un **resumen diario de todas las apps** en Room cada 6 h y al abrir la pestaña. Un día guardado nunca baja: si el sistema ya borró parte de sus eventos, se conserva el valor mayor. Se guardan todas las apps, no solo las bloqueadas, para tener historial si se bloquea una app más adelante.
 - Los eventos propios (intentos, desbloqueos, emergencias) se guardan en Room al momento.
 - No se borra nada automáticamente; desinstalar la app lo borra todo.
@@ -99,18 +98,22 @@ Filosofía: **fricción, no cárcel**. No se usa administrador de dispositivo.
 | Trampa | Tratamiento |
 |---|---|
 | Desinstalar o borrar datos | Se acepta (se reinicia todo) |
-| Quitar un permiso | Se detecta y penaliza |
-| Forzar detención | Se detecta con `ApplicationExitInfo` (`REASON_USER_REQUESTED`, Android 11+) y se penaliza |
-| Cambiar la hora a mano | Se detecta comparando con el reloj monotónico y se penaliza |
+| Quitar un permiso necesario (uso o mostrar encima) | Se penaliza si no se devuelve en 1 min |
+| Forzar detención | Se detecta con `ApplicationExitInfo` (`REASON_USER_REQUESTED`, Android 11+) y se penaliza, salvo que coincida con una actualización de la app. Android usa el mismo motivo para otros cierres: **hay que comprobarlo en el teléfono antes de penalizar**; si no se distingue con seguridad, solo se registra. Se descubre al volver a abrir la app |
+| Adelantar la hora a mano más de 5 min | Se detecta comparando con el reloj monotónico y se penaliza si la hora automática está apagada. Atrasarla no da ventaja y no cuenta |
 | El sistema mata el servicio, reinicio, cambio de zona horaria | Solo se registra, **nunca se penaliza** |
 
 **Regla de oro:** solo se penaliza lo que es seguro que hizo el usuario.
 
 ### Modo estricto (opcional)
-- **-1 uso al día siguiente** por cada trampa.
+- Viene apagado. No necesita permisos nuevos.
+- Solo cuenta si había algo que bloquear: con tags, apps bloqueadas y el bloqueo encendido.
+- **-1 uso al día siguiente** de detectar cada trampa. La emergencia no se toca.
 - Tope de **-3** al día.
 - Siempre queda un mínimo de **1 uso al día**.
-- Activarlo tiene efecto al momento; desactivarlo, al día siguiente.
+- Activarlo tiene efecto al momento; desactivarlo, al día siguiente. Las penalizaciones ya puestas se mantienen.
+- Con el modo apagado, las trampas se registran pero no restan.
+- Ajustes → Modo estricto muestra las trampas de los últimos 30 días; la pantalla de bloqueo, el motivo de los desbloqueos que faltan hoy.
 
 ## 8. Desbloqueo de emergencia
 

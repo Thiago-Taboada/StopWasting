@@ -57,3 +57,12 @@ Cada parte se prueba en el teléfono antes de seguir.
 4. ~~Resto de Ajustes: apagar el bloqueo, métodos de emergencia y aviso de 1 minuto.~~ Hecha.
 5. ~~Uso.~~ Hecha.
 6. ~~Primer uso.~~ Hecha.
+
+## Modo estricto (paso 6)
+
+Dibujado en la maqueta (`strict`, `strict-off`, `block-penalty` y la fila de Ajustes). Reglas en SPEC §7.
+
+- [ ] Comprobar en el teléfono qué registra Android al forzar la detención, al quitar la app de recientes y al actualizarla.
+- [ ] Reglas y tests: detectar cada trampa, restar al día siguiente (máximo 3, mínimo 1 uso) y encender o apagar el modo.
+- [ ] Detección en el servicio y al abrir la app, y registro.
+- [ ] Pantalla Modo estricto en Ajustes y motivo en la pantalla de bloqueo.
