@@ -23,3 +23,8 @@ La referencia visual es `design/screens.html` (servidor "design" de `.claude/lau
 El PC tiene poca RAM: no arrancar el emulador salvo que sea imprescindible. Compilar, tests y lint aquí; lo visual y el NFC, en el teléfono.
 
 Si hace falta el emulador: AVD `Medium_Phone_API_37.0`. Arrancarlo con `-no-snapshot`: su instantánea guardada se queda sin conexión con adb. No tiene NFC; los escaneos se prueban en el teléfono.
+
+## Idiomas
+- Android elige `values-es`, `values-pt` o `values` (inglés). `localeFilters` deja fuera los demás idiomas de las librerías. Lint falla si falta una traducción.
+- Las fechas usan `appLocale()` y `rememberShortDate()` (`ui/AppLocale.kt`), nunca el idioma del teléfono directamente: puede no estar traducido.
+- Portugués: "app" es masculino ("bloqueado") y los días cambian de género ("na segunda", "no sábado"), por eso el día va tras dos puntos.

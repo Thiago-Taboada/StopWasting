@@ -37,7 +37,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -71,6 +70,7 @@ import io.github.thiagotaboada.stopwasting.timer.TimerConfigStore
 import io.github.thiagotaboada.stopwasting.ui.AppSheet
 import io.github.thiagotaboada.stopwasting.ui.ScanFrame
 import io.github.thiagotaboada.stopwasting.ui.ScreenTitle
+import io.github.thiagotaboada.stopwasting.ui.appLocale
 import io.github.thiagotaboada.stopwasting.ui.rememberUndo
 import io.github.thiagotaboada.stopwasting.ui.theme.ThemeMode
 import io.github.thiagotaboada.stopwasting.ui.theme.ThemeStore
@@ -452,7 +452,7 @@ private fun currentLimits(today: Long?): TimerConfig? {
 
 @Composable
 private fun weekday(day: Long): String =
-    LocalDate.ofEpochDay(day).dayOfWeek.getDisplayName(TextStyle.FULL, LocalConfiguration.current.locales[0])
+    LocalDate.ofEpochDay(day).dayOfWeek.getDisplayName(TextStyle.FULL, appLocale())
 
 @Composable
 private fun SectionTitle(text: String) {

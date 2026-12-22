@@ -21,7 +21,7 @@ La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.m
 ## Convenciones de código
 - **Código en inglés** (identificadores, nombres de clases y archivos). Los comentarios pueden ir en español.
 - Las **reglas de negocio** (desbloqueo, cooldown, límite diario, penalizaciones, emergencia, cambios aplicados al día siguiente) van en **Kotlin puro, sin dependencias de Android**. Los servicios de Android y la interfaz solo las usan, nunca las reimplementan.
-- Los **textos de la interfaz**, en español y siempre en `strings.xml`, nunca escritos directamente en el código.
+- Los **textos de la interfaz**, siempre en `strings.xml`, nunca escritos directamente en el código, y en los **tres idiomas**: inglés (`values/`, por defecto), español (`values-es/`) y portugués de Brasil (`values-pt/`). Se redactan primero en español.
 - **Un solo módulo** de Gradle mientras no haga falta otra cosa.
 
 ## Tests

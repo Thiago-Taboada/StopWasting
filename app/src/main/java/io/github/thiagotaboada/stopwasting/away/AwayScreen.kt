@@ -27,7 +27,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -50,9 +49,9 @@ import io.github.thiagotaboada.stopwasting.ui.AppSheet
 import io.github.thiagotaboada.stopwasting.ui.InfoSheet
 import io.github.thiagotaboada.stopwasting.ui.SubScreen
 import io.github.thiagotaboada.stopwasting.ui.WrapRow
+import io.github.thiagotaboada.stopwasting.ui.rememberShortDate
 import io.github.thiagotaboada.stopwasting.ui.rememberUndo
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 
 private enum class Problem(@StringRes val text: Int, @StringRes val fix: Int?) {
@@ -216,10 +215,7 @@ private fun Context.openFix(problem: Problem) = startActivity(
 
 @Composable
 private fun HomeRow(home: Home, isNextPending: Boolean, searching: Boolean, onChange: () -> Unit) {
-    val locale = LocalConfiguration.current.locales[0]
-    val date = remember(home, locale) {
-        LocalDate.ofEpochDay(home.fromDay).format(DateTimeFormatter.ofPattern("d MMM", locale))
-    }
+    val date = LocalDate.ofEpochDay(home.fromDay).format(rememberShortDate())
     WrapRow(
         controls = {
             TextButton(onClick = onChange, enabled = !searching) { Text(stringResource(R.string.away_change)) }

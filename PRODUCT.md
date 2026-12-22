@@ -73,4 +73,4 @@ El éxito es que el usuario use menos esas apps, sin sentir que la app es una c�
 
 - Contraste WCAG AA en textos y controles.
 - Las pantallas deben aguantar el tamaño de letra máximo de Android sin cortarse ni solaparse.
-- Por ahora solo en español. Más adelante se añadirán inglés y portugués, así que los textos deben admitir traducciones más largas.
+- En español, portugués (de Brasil) e inglés, según el idioma del teléfono; cualquier otro idioma usa el inglés. Los textos deben admitir traducciones más largas.

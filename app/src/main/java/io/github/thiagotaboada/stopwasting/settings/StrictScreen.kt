@@ -1,6 +1,6 @@
 package io.github.thiagotaboada.stopwasting.settings
 
-import android.text.format.DateUtils
+import android.text.format.DateFormat
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,7 +35,12 @@ import io.github.thiagotaboada.stopwasting.rules.StrictRules
 import io.github.thiagotaboada.stopwasting.rules.StrictSwitch
 import io.github.thiagotaboada.stopwasting.ui.AppSheet
 import io.github.thiagotaboada.stopwasting.ui.SubScreen
+import io.github.thiagotaboada.stopwasting.ui.appLocale
+import io.github.thiagotaboada.stopwasting.ui.rememberShortDate
 import io.github.thiagotaboada.stopwasting.ui.rememberUndo
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 
 @Composable
@@ -86,7 +91,7 @@ fun StrictScreen(snackbar: SnackbarHostState, onBack: () -> Unit, modifier: Modi
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            recent.asReversed().forEach { CheatRow(it) }
+            recent.asReversed().forEach { CheatRow(it, today) }
         }
     }
 
@@ -110,9 +115,16 @@ fun StrictScreen(snackbar: SnackbarHostState, onBack: () -> Unit, modifier: Modi
 private const val UNDO_KEY = "strict"
 
 @Composable
-private fun CheatRow(cheat: Cheat) {
-    val context = LocalContext.current
+private fun CheatRow(cheat: Cheat, today: Long) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val moment = Instant.ofEpochMilli(cheat.wallMs).atZone(ZoneId.systemDefault())
+    val date = moment.toLocalDate()
+    val day = when (date.toEpochDay()) {
+        today -> stringResource(R.string.stats_today)
+        today - 1 -> stringResource(R.string.stats_yesterday)
+        else -> date.format(rememberShortDate())
+    }
+    val time = DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(LocalContext.current)) "H:mm" else "h:mm a", appLocale())
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -121,9 +133,7 @@ private fun CheatRow(cheat: Cheat) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(cheat.type.label), style = MaterialTheme.typography.bodyLarge)
             Text(
-                DateUtils.getRelativeDateTimeString(
-                    context, cheat.wallMs, DateUtils.DAY_IN_MILLIS, 2 * DateUtils.DAY_IN_MILLIS, 0,
-                ).toString(),
+                "$day, ${moment.format(time)}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = muted,
             )

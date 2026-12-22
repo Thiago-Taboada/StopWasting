@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Idioma de estos textos, para que las fechas salgan en el mismo. -->
+    <string name="app_locale">es</string>
+
+    <!-- Primer uso -->
+    <string name="welcome_title">Tu tag es la llave</string>
+    <string name="welcome_body">Las apps que elijas solo se abren escaneando una tag NFC. Si la dejas lejos, tendrás que levantarte a por ella.</string>
+    <string name="welcome_start">Empezar</string>
+    <string name="first_tag_title">Empareja tu tag</string>
+    <string name="first_apps_title">Elige qué bloquear</string>
+    <plurals name="first_apps_confirm">
+        <item quantity="one">Bloquear %1$d app</item>
+        <item quantity="many">Bloquear %1$d de apps</item>
+        <item quantity="other">Bloquear %1$d apps</item>
+    </plurals>
+    <string name="first_done_title">Guarda la tag lejos</string>
+    <string name="first_done_body">En otra habitación. Cuando abras una app bloqueada, te la pedirá.</string>
+    <string name="not_now">Ahora no</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Permisos necesarios</string>
+    <string name="onboarding_intro">Solo sirven para bloquear apps. Ningún dato sale de tu teléfono.</string>
+    <string name="onboarding_continue">Continuar</string>
+    <string name="permission_usage_title">Acceso de uso</string>
+    <string name="permission_usage_description">Para saber qué app tienes abierta y para tus estadísticas.</string>
+    <string name="permission_overlay_title">Mostrar sobre otras apps</string>
+    <string name="permission_overlay_description">Para mostrar la pantalla de bloqueo encima de la app.</string>
+    <string name="permission_notifications_title">Notificaciones</string>
+    <string name="permission_notifications_description">Para avisarte y mostrar que el bloqueo está activo.</string>
+    <string name="permission_battery_title">Batería sin restricciones</string>
+    <string name="permission_battery_description">Recomendado: algunos teléfonos cierran el bloqueo para ahorrar batería.</string>
+    <string name="permission_grant">Conceder</string>
+    <string name="permission_granted">Concedido</string>
+
+    <!-- Selección de apps -->
+    <string name="apps_title">Apps</string>
+    <string name="apps_search">Buscar apps</string>
+    <string name="apps_no_results">Ninguna app con ese nombre.</string>
+    <string name="apps_blocked_section">Bloqueadas</string>
+    <string name="apps_all_section">Todas</string>
+    <string name="apps_blocked_until_tomorrow">Bloqueada hasta mañana</string>
+    <string name="apps_loading">Cargando apps…</string>
+
+    <!-- Navegación -->
+    <string name="nav_apps">Apps</string>
+    <string name="nav_tags">Tags</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_usage">Uso</string>
+
+    <!-- Estadísticas -->
+    <string name="stats_title">Uso</string>
+    <string name="stats_period_week">Semana</string>
+    <string name="stats_period_month">Mes</string>
+    <string name="stats_average">Media al día en apps bloqueadas</string>
+    <string name="stats_average_line">media</string>
+    <string name="stats_previous_week">la semana anterior</string>
+    <string name="stats_previous_month">el mes anterior</string>
+    <string name="stats_less_than">%1$s menos que %2$s</string>
+    <string name="stats_more_than">%1$s más que %2$s</string>
+    <string name="stats_same_as">Igual que %1$s</string>
+    <string name="stats_less">%1$s menos</string>
+    <string name="stats_more">%1$s más</string>
+    <string name="stats_same">Igual</string>
+    <string name="stats_no_comparison">La comparación llegará con la segunda semana.</string>
+    <string name="stats_days_chart">Tiempo por día</string>
+    <string name="stats_today">Hoy</string>
+    <string name="stats_yesterday">Ayer</string>
+    <plurals name="stats_resisted">
+        <item quantity="one">Resististe %1$d de %2$d vez</item>
+        <item quantity="many">Resististe %1$d de %2$d veces</item>
+        <item quantity="other">Resististe %1$d de %2$d veces</item>
+    </plurals>
+    <string name="stats_resisted_previous">%1$d de %2$d %3$s</string>
+    <plurals name="stats_rest_tag">
+        <item quantity="one">La otra, con la tag.</item>
+        <item quantity="many">Las otras %1$d, con la tag.</item>
+        <item quantity="other">Las otras %1$d, con la tag.</item>
+    </plurals>
+    <plurals name="stats_rest_emergency">
+        <item quantity="one">La otra, por emergencia.</item>
+        <item quantity="many">Las otras %1$d, por emergencia.</item>
+        <item quantity="other">Las otras %1$d, por emergencia.</item>
+    </plurals>
+    <string name="stats_rest_both" tools:ignore="PluralsCandidate">Las otras %1$d: %2$d con la tag y %3$d por emergencia.</string>
+    <string name="stats_apps">Por app, media al día</string>
+    <string name="stats_hours">Cuándo lo intentas</string>
+    <string name="stats_hours_chart">Intentos por hora</string>
+    <string name="stats_hours_peak">Sobre todo de %1$d a %2$d h</string>
+    <string name="stats_hours_range">De %1$d a %2$d h</string>
+    <plurals name="stats_attempts">
+        <item quantity="one">%1$d intento</item>
+        <item quantity="many">%1$d intentos</item>
+        <item quantity="other">%1$d intentos</item>
+    </plurals>
+    <string name="stats_hour">%1$d h</string>
+    <string name="stats_empty_title">Aún no hay datos</string>
+    <string name="stats_no_usage">Aparecerán cuando uses tus apps bloqueadas.</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours_only">%1$d h</string>
+    <string name="stats_hours_minutes">%1$d h %2$d min</string>
+
+    <!-- Límites -->
+    <string name="limits_title">Límites</string>
+    <string name="limits_info_title">Cuándo se aplican los cambios</string>
+    <string name="limits_info_strict" tools:ignore="Typos">Más estrictos: al momento</string>
+    <string name="limits_info_strict_body">Por ejemplo, bajar de 6 a 4 desbloqueos al día.</string>
+    <string name="limits_info_relaxed">Más permisivos: al día siguiente</string>
+    <string name="limits_info_relaxed_body">Por ejemplo, subir de 6 a 8 desbloqueos al día. Así no puedes darte más tiempo en pleno impulso.</string>
+    <string name="timer_today">Hoy: %1$s</string>
+    <string name="timer_unlock">Duración del desbloqueo</string>
+    <string name="timer_cooldown">Espera entre desbloqueos</string>
+    <string name="timer_limit">Desbloqueos al día</string>
+    <string name="timer_minutes">%1$d min</string>
+    <string name="timer_decrease">Reducir %1$s</string>
+    <string name="timer_increase">Aumentar %1$s</string>
+    <string name="timer_save">Guardar</string>
+
+    <!-- Tags -->
+    <string name="tags_title">Tags</string>
+    <string name="tags_empty">El bloqueo empieza cuando emparejas una tag.</string>
+    <string name="tags_empty_title">Sin tags</string>
+    <string name="tags_empty_action">Emparejar tag</string>
+    <string name="tags_info_title">¿Qué hacer si pierdes una tag?</string>
+    <string name="tags_info_one">Si te queda la otra</string>
+    <string name="tags_info_one_body">Elimina la perdida y añade una nueva. Para confirmarlo, tendrás que escanear la que te queda.</string>
+    <string name="tags_info_none">Si no te queda ninguna</string>
+    <string name="tags_info_none_body">Pulsa «He perdido mis tags». Durante 24 horas tus apps siguen bloqueadas. Después, confirma la pérdida: se liberarán y podrás emparejar otras.</string>
+    <string name="tags_id">ID %1$s</string>
+    <string name="tags_replace">Sustituir</string>
+    <string name="tags_replace_named">Sustituir %1$s</string>
+    <string name="tags_remove_named">Eliminar %1$s</string>
+    <string name="tags_scan_title_replace">Sustituir tag</string>
+    <string name="tags_prompt_first">Acércala a la parte trasera del teléfono.</string>
+    <string name="tags_prompt_remove">Escanea una de tus dos tags para confirmarlo.</string>
+    <string name="tags_prompt_replace_auth">Escanea la tag que vas a sustituir.</string>
+    <string name="tags_nfc_off">Activa el NFC para escanear la tag.</string>
+    <string name="tags_lost_confirm_title">¿Has perdido tus tags?</string>
+    <string name="tags_lost_confirm_body">Empezará una cuenta atrás de 24 horas. Hasta que termine, tus apps siguen bloqueadas.</string>
+    <string name="tags_lost_confirm_action">Empezar las 24 horas</string>
+    <string name="tags_lost_title">Tags perdidas</string>
+    <string name="tags_lost_ready_title">Han pasado 24 horas</string>
+    <string name="tags_lost_found">Tag encontrada. La cuenta atrás se ha cancelado.</string>
+    <string name="tags_main">Tag principal</string>
+    <string name="tags_spare">Tag de repuesto</string>
+    <string name="tags_add">Añadir tag</string>
+    <string name="tags_remove">Eliminar</string>
+    <string name="tags_cancel">Cancelar</string>
+    <string name="tags_prompt_new">Ahora acerca la tag nueva.</string>
+    <string name="tags_prompt_auth">Primero escanea una tag ya emparejada.</string>
+    <string name="tags_error_not_paired">Esa tag no está emparejada.</string>
+    <string name="tags_error_already_paired">Esa tag ya está emparejada.</string>
+    <string name="tags_error_limit">Ya tienes el máximo de 2 tags.</string>
+    <string name="tags_recovery_start">He perdido mis tags</string>
+    <string name="tags_recovery_pending">Si encuentras una, escanéala y se cancela.</string>
+    <string name="tags_recovery_ready">Al confirmar, tus apps quedan libres hasta que emparejes otra tag.</string>
+    <string name="tags_recovery_finish">Confirmar la pérdida</string>
+
+    <!-- NFC -->
+    <string name="nfc_open_settings">Activar NFC</string>
+
+    <!-- Pantalla de bloqueo -->
+    <string name="block_title">Bloqueada</string>
+    <string name="block_message">Acerca tu tag</string>
+    <string name="block_nfc_title">Activa el NFC</string>
+    <string name="block_limit_title">Sin desbloqueos hoy</string>
+    <string name="block_limit_body">Vuelven mañana.</string>
+    <plurals name="block_uses_today">
+        <item quantity="one">%1$d de %2$d desbloqueo hoy</item>
+        <item quantity="many">%1$d de %2$d desbloqueos hoy</item>
+        <item quantity="other">%1$d de %2$d desbloqueos hoy</item>
+    </plurals>
+    <string name="block_wrong_tag">Esa tag no está emparejada.</string>
+    <string name="block_cooldown">Siguiente desbloqueo</string>
+    <string name="block_go_home">Ir al inicio</string>
+    <string name="block_emergency">Emergencia</string>
+    <string name="block_emergency_used">Emergencia usada hoy</string>
+
+    <!-- Emergencia -->
+    <string name="emergency_title">Desbloqueo de emergencia</string>
+    <string name="emergency_intro">5 min · 1 vez al día</string>
+    <string name="emergency_wait">Esperar 15 minutos</string>
+    <string name="emergency_type">Escribir un texto</string>
+    <string name="emergency_wait_hint">Si sales o apagas la pantalla, vuelve a empezar.</string>
+    <string name="emergency_info_title">Cómo funciona</string>
+    <string name="emergency_info_free">No gasta desbloqueos</string>
+    <string name="emergency_info_free_body">Sirve aunque no te queden o estés en espera.</string>
+    <string name="emergency_info_after">Después toca esperar</string>
+    <string name="emergency_info_after_body">Al terminar empieza la espera normal.</string>
+    <string name="emergency_block">Bloque %1$d de %2$d</string>
+    <string name="emergency_field">Escribe el bloque</string>
+    <string name="emergency_no_paste">No se puede pegar.</string>
+
+    <!-- Servicio -->
+    <string name="service_channel_name">Bloqueo activo</string>
+    <string name="service_notification_text">El bloqueo está activo</string>
+    <string name="service_notification_off">Ahora no se bloquea nada</string>
+    <string name="notice_channel_name">Aviso antes de que acabe</string>
+    <string name="notice_one_minute">Queda 1 minuto</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_block_on">Bloqueo activo</string>
+    <string name="settings_block_off">Bloqueo apagado</string>
+    <string name="settings_block_broken">El bloqueo no funciona</string>
+    <string name="settings_missing_usage">Falta el acceso de uso</string>
+    <string name="settings_missing_overlay">Falta mostrar sobre otras apps</string>
+    <string name="settings_off_pending_day">Se apaga mañana, solo por un día</string>
+    <string name="settings_off_pending_until">Se apaga mañana</string>
+    <string name="settings_back_on">Vuelve el %1$s</string>
+    <string name="settings_off_until_detail">Hasta que lo enciendas</string>
+    <string name="settings_off_title">¿Apagar el bloqueo?</string>
+    <string name="settings_off_body">Hoy sigue activo. Se apagará mañana.</string>
+    <string name="settings_off_day">Solo mañana</string>
+    <string name="settings_off_day_detail">El %1$s vuelve solo.</string>
+    <string name="settings_off_until">Hasta que lo encienda</string>
+    <string name="settings_off_keep">Mantener encendido</string>
+    <string name="settings_off_confirm">Apagar mañana</string>
+    <string name="settings_emergency">Emergencia</string>
+    <string name="settings_emergency_both">Esperar o escribir</string>
+    <string name="settings_emergency_last">Siempre queda al menos uno</string>
+    <string name="settings_from_tomorrow">Desde mañana</string>
+    <string name="settings_notice">Avisar antes de que acabe</string>
+    <string name="settings_notice_value">1 minuto antes</string>
+    <string name="settings_no_tags">Aún no se bloquea nada</string>
+    <string name="settings_no_tags_detail">Falta emparejar una tag</string>
+    <string name="settings_apps_none">Ninguna app elegida</string>
+    <plurals name="settings_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d de apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="settings_section_block">Bloqueo</string>
+    <string name="settings_section_app">Aplicación</string>
+    <string name="settings_limits_summary">%1$d al día · %2$d min · espera de %3$d min</string>
+    <string name="away_title">Fuera de casa</string>
+    <plurals name="away_count">
+        <item quantity="one">%1$d app libre</item>
+        <item quantity="many">%1$d de apps libres</item>
+        <item quantity="other">%1$d apps libres</item>
+    </plurals>
+    <string name="away_intro">Abre algunas apps sin la tag cuando estés lejos de casa.</string>
+    <string name="away_set_home">Estoy en casa</string>
+    <string name="away_searching">Buscando tu ubicación…</string>
+    <string name="away_no_permission">Falta el permiso de ubicación.</string>
+    <string name="away_location_off">La ubicación del teléfono está apagada.</string>
+    <string name="away_not_found">No se encuentra tu ubicación. Prueba cerca de una ventana.</string>
+    <string name="away_open_settings">Abrir ajustes</string>
+    <string name="away_permission_title">Guardar tu casa</string>
+    <string name="away_permission_body">StopWasting usa tu ubicación para guardar este punto y saber después si estás lejos. No sale del teléfono.</string>
+    <string name="away_permission_choice">Elige «Precisa» y «Mientras se usa la app».</string>
+    <string name="away_home_saved">Casa guardada</string>
+    <string name="away_change">Cambiar</string>
+    <string name="away_change_title">Cambiar tu casa</string>
+    <string name="away_change_body">El nuevo sitio cuenta desde mañana.</string>
+    <string name="away_change_tomorrow">Cambia mañana</string>
+    <string name="away_forget">Olvidar mi casa</string>
+    <string name="away_apps">Libres fuera de casa</string>
+    <string name="away_info_title">Cómo funciona</string>
+    <string name="away_info_far">Lejos de casa</string>
+    <string name="away_info_far_body">A más de 150 m, las apps que elijas se abren sin la tag.</string>
+    <string name="away_info_unsure">Si no se puede comprobar</string>
+    <string name="away_info_unsure_body">Siguen bloqueadas.</string>
+    <string name="away_info_location">Tu ubicación</string>
+    <string name="away_info_location_body">Solo se consulta al abrir una de esas apps y no sale del teléfono.</string>
+    <string name="block_checking">Comprobando si estás fuera de casa…</string>
+    <string name="block_location_off">Bloqueada · Ubicación apagada</string>
+    <string name="strict_title">Modo estricto</string>
+    <string name="strict_on">Activado</string>
+    <string name="strict_off">Apagado</string>
+    <string name="strict_switch">Restar por trampas</string>
+    <string name="strict_switch_detail">1 desbloqueo menos al día siguiente</string>
+    <string name="strict_off_tomorrow">Se apaga mañana</string>
+    <string name="strict_log">Últimos 30 días</string>
+    <string name="strict_log_empty">Ninguna trampa.</string>
+    <string name="strict_force_stop">Detención forzada</string>
+    <string name="strict_permission">Permiso retirado</string>
+    <string name="strict_clock">Hora adelantada</string>
+    <string name="strict_no_penalty">No restó</string>
+    <string name="strict_info_title">Qué cuenta como trampa</string>
+    <string name="strict_info_permission">Quitar un permiso necesario.</string>
+    <string name="strict_info_force_stop">Forzar la detención de la app.</string>
+    <string name="strict_info_clock">Adelantar la hora.</string>
+    <string name="strict_info_limit">Se restan 3 como mucho y siempre te queda 1.</string>
+    <string name="block_penalty_force_stop">1 menos: forzaste la detención</string>
+    <string name="block_penalty_permission">1 menos: quitaste un permiso</string>
+    <string name="block_penalty_clock">1 menos: adelantaste la hora</string>
+    <plurals name="block_penalty_many">
+        <item quantity="one">%1$d menos por trampas</item>
+        <item quantity="many">%1$d menos por trampas</item>
+        <item quantity="other">%1$d menos por trampas</item>
+    </plurals>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_permissions">Permisos</string>
+    <string name="settings_permissions_ok">Todo concedido</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">Falta uno</item>
+        <item quantity="many">Faltan %1$d</item>
+        <item quantity="other">Faltan %1$d</item>
+    </plurals>
+    <string name="settings_footer">Ningún dato sale de tu teléfono.\nStopWasting %1$s</string>
+
+    <!-- Común -->
+    <string name="undo">Deshacer</string>
+    <string name="undo_app_blocked">%1$s bloqueada</string>
+    <string name="undo_method_removed">Método quitado</string>
+    <string name="undo_away_app">%1$s bloqueada fuera</string>
+    <string name="undo_strict_on">Modo estricto activado</string>
+    <string name="undo_block_on">Bloqueo encendido</string>
+    <string name="done">Hecho</string>
+    <string name="step">Paso %1$d de %2$d</string>
+    <string name="back">Volver</string>
+    <string name="info_open">Información sobre %1$s</string>
+    <string name="info_close">Entendido</string>
+</resources>

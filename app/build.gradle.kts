@@ -37,6 +37,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    androidResources {
+        // Sin los demás idiomas de las librerías, un teléfono en francés y español usa el español.
+        localeFilters += listOf("en", "es", "pt", "pt-rBR", "pt-rPT")
+    }
+
     buildFeatures {
         compose = true
     }

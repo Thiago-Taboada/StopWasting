@@ -36,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -57,9 +56,10 @@ import io.github.thiagotaboada.stopwasting.rules.StatsPeriod
 import io.github.thiagotaboada.stopwasting.rules.StatsRules
 import io.github.thiagotaboada.stopwasting.rules.StatsSummary
 import io.github.thiagotaboada.stopwasting.ui.ScreenTitle
+import io.github.thiagotaboada.stopwasting.ui.appLocale
+import io.github.thiagotaboada.stopwasting.ui.rememberShortDate
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle as DayStyle
 
 @Composable
@@ -165,10 +165,10 @@ private fun Average(summary: StatsSummary, previousName: String) {
 private fun DaysChart(summary: StatsSummary, today: Long) {
     val values = summary.perDayMinutes
     var selected by remember(summary.firstDay, values.size) { mutableIntStateOf(values.lastIndex) }
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = appLocale()
     val dates = List(values.size) { LocalDate.ofEpochDay(summary.firstDay + it) }
     val todayName = stringResource(R.string.stats_today)
-    val shortDate = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
+    val shortDate = rememberShortDate()
     val name: (LocalDate) -> String = {
         when {
             it.toEpochDay() == today -> todayName

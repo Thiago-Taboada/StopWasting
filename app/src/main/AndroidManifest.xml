@@ -67,7 +67,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Bloquea las apps elegidas por el usuario hasta que escanee su tag NFC" />
+                android:value="Blocks the apps chosen by the user until they scan their NFC tag" />
         </service>
 
         <receiver
