@@ -62,7 +62,7 @@ Cada parte se prueba en el teléfono antes de seguir.
 
 Dibujado en la maqueta (`strict`, `strict-off`, `block-penalty` y la fila de Ajustes). Reglas en SPEC §7.
 
-- [ ] Comprobar en el teléfono qué registra Android al forzar la detención, al quitar la app de recientes y al actualizarla.
-- [ ] Reglas y tests: detectar cada trampa, restar al día siguiente (máximo 3, mínimo 1 uso) y encender o apagar el modo.
-- [ ] Detección en el servicio y al abrir la app, y registro.
-- [ ] Pantalla Modo estricto en Ajustes y motivo en la pantalla de bloqueo.
+- [x] Comprobar en el teléfono qué registra Android al forzar la detención, al quitar la app de recientes y al actualizarla.
+- [x] Reglas y tests: detectar cada trampa, restar al día siguiente (máximo 3, mínimo 1 uso) y encender o apagar el modo.
+- [x] Detección en el servicio y al abrir la app, y registro.
+- [x] Pantalla Modo estricto en Ajustes y motivo en la pantalla de bloqueo.

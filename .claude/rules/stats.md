@@ -19,5 +19,4 @@ paths:
 - `StatsScreen` es la sección "Uso". `BarChart` dibuja las barras con `Canvas` (sin librerías): se eligen tocando o deslizando, y para el lector de pantalla es un control deslizante. El tono de las barras no elegidas es `ColorScheme.chartRest`.
 - El intento se registra solo si la app de delante **cambia**; al acabar un desbloqueo con la app abierta no cuenta.
 
-## Pendiente
-- Trampas y caídas del servicio (paso 6), como nuevos tipos de `StatEventType`.
+Las trampas del modo estricto no están aquí: ver `blocking.md`.

@@ -45,7 +45,7 @@ La especificación con todas las decisiones de diseño está en [SPEC.md](SPEC.m
 
 | Área | Estado | Archivos | Documento |
 |---|---|---|---|
-| Bloqueo, timer, emergencia y permisos | Pasos 1 a 4 hechos y probados en el teléfono | `blocking/`, `timer/`, `onboarding/`, `rules/`, `data/`, `MainActivity.kt` | [.claude/rules/blocking.md](.claude/rules/blocking.md) |
+| Bloqueo, timer, emergencia, permisos y modo estricto | Pasos 1 a 4 y 6 hechos y probados en el teléfono (la resta del día siguiente, solo con tests) | `blocking/`, `timer/`, `onboarding/`, `rules/`, `data/`, `MainActivity.kt` | [.claude/rules/blocking.md](.claude/rules/blocking.md) |
 | Tags NFC | Pasos 2 y 4 hechos y probados en el teléfono (la recuperación de 24 h, solo con tests) | `nfc/`, `rules/TagRules.kt`, `rules/EmergencyRules.kt` | [.claude/rules/nfc.md](.claude/rules/nfc.md) |
 | Selección de apps | Paso 1 hecho y probado en el teléfono | `apps/` | [.claude/rules/apps.md](.claude/rules/apps.md) |
 | Estadísticas | Paso 5 hecho y probado en el teléfono | `stats/`, `data/AppDatabase.kt`, `rules/StatsRules.kt`, `app/schemas/` | [.claude/rules/stats.md](.claude/rules/stats.md) |

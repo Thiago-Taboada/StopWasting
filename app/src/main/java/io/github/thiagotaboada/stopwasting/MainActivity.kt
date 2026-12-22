@@ -19,8 +19,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.lifecycleScope
 import io.github.thiagotaboada.stopwasting.apps.AppListScreen
 import io.github.thiagotaboada.stopwasting.blocking.BlockerService
+import io.github.thiagotaboada.stopwasting.blocking.CheatWatcher
 import io.github.thiagotaboada.stopwasting.nfc.TagsScreen
 import io.github.thiagotaboada.stopwasting.onboarding.FirstRunScreen
 import io.github.thiagotaboada.stopwasting.onboarding.FirstRunStore
@@ -55,6 +57,8 @@ class MainActivity : ComponentActivity() {
     private fun refresh() {
         status = PermissionStatus.of(this)
         BlockerService.startIfAllowed(this)
+        // Without permissions the service may not be running to notice it.
+        if (!status.canBlock) lifecycleScope.launch { CheatWatcher(this@MainActivity).checkPermission() }
     }
 }
 

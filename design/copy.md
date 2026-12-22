@@ -221,5 +221,5 @@ Añadidos al programar Ajustes: `settings_off_until_detail` "Hasta que lo encien
 | `strict_info_title` | Qué cuenta como trampa |
 | `strict_info_*` | Quitar un permiso necesario. · Forzar la detención de la app. · Adelantar la hora. |
 | `strict_info_limit` | Se restan 3 como mucho y siempre te queda 1. |
-| `block_penalty_*` | 1 menos: ayer forzaste la detención · 1 menos: ayer quitaste un permiso · 1 menos: ayer adelantaste la hora |
-| `block_penalty_many` | %1$d menos por las trampas de ayer |
+| `block_penalty_*` | 1 menos: forzaste la detención · 1 menos: quitaste un permiso · 1 menos: adelantaste la hora |
+| `block_penalty_many` | %1$d menos por trampas |

@@ -71,6 +71,7 @@ class BlockerService : Service() {
         scope.launch { protection.switch.collect { switch = it } }
         scope.launch { protection.notice.collect { noticeOn = it } }
         scope.launch { watchForeground() }
+        scope.launch { CheatWatcher(this@BlockerService).run() }
         scope.launch {
             val stats = StatsRepository(this@BlockerService)
             while (isActive) {

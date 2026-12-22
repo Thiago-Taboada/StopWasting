@@ -39,5 +39,8 @@ paths:
 - `FirstRunStore` guarda si se completó. Quien ya tenía tags o apps antes de existir el primer uso no lo ve. Cerrar a medias lo repite, sin perder la tag ya emparejada.
 - Para probarlo sin borrar datos: variante `preview` (`gradlew installPreview`), una app aparte llamada "StopWasting prueba".
 
-## Pendiente
-- Modo estricto (paso 6): penalizaciones que restan usos al día siguiente.
+## Modo estricto (`rules/StrictRules.kt`, con tests)
+- `CheatWatcher` corre dentro del servicio: al arrancar revisa los cierres anteriores y luego, cada 5 s, los permisos y la hora. `MainActivity` revisa los permisos si faltan, por si el servicio no está vivo.
+- **Detención forzada:** comprobado en un Galaxy S20 FE con Android 13. `REASON_USER_REQUESTED` sale también al actualizar (`due to installPackageLI`) y al quitar de recientes (`remove task`); la detención dice `stop <paquete> due to from pid N`. Como un fabricante puede parar apps él solo, también se exige que Ajustes estuviera delante. La descripción no está documentada: si cambia, deja de contar, nunca cuenta de más.
+- **Permiso:** cuenta una vez, tras 1 min sin él. **Hora:** cuenta si se adelanta más de 5 min con la hora automática apagada.
+- `StrictStore` guarda el interruptor y las trampas de 30 días en DataStore, no en Room: el límite del día se calcula con ellas en la misma transacción que el desbloqueo. `StrictRules.apply` baja el límite; no toca la configuración de Límites.

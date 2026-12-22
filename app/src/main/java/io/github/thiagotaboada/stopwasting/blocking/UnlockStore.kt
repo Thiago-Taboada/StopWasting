@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import io.github.thiagotaboada.stopwasting.data.settings
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
 import io.github.thiagotaboada.stopwasting.rules.Now
+import io.github.thiagotaboada.stopwasting.rules.StrictRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockSession
 import io.github.thiagotaboada.stopwasting.rules.UnlockState
@@ -31,7 +32,10 @@ class UnlockStore(private val context: Context) {
         context.settings.edit { prefs ->
             val state = read(prefs)
             val now = now(context)
-            val config = ConfigRules.effective(TimerConfigStore.read(prefs), UnlockRules.today(state, now))
+            val today = UnlockRules.today(state, now)
+            val config = StrictRules.apply(
+                ConfigRules.effective(TimerConfigStore.read(prefs), today), StrictStore.readCheats(prefs), today,
+            )
             val next = UnlockRules.start(state, config, now) ?: return@edit
             write(prefs, next)
             started = true

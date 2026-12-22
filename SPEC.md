@@ -99,9 +99,9 @@ Filosofía: **fricción, no cárcel**. No se usa administrador de dispositivo.
 |---|---|
 | Desinstalar o borrar datos | Se acepta (se reinicia todo) |
 | Quitar un permiso necesario (uso o mostrar encima) | Se penaliza si no se devuelve en 1 min |
-| Forzar detención | Se detecta con `ApplicationExitInfo` (`REASON_USER_REQUESTED`, Android 11+) y se penaliza, salvo que coincida con una actualización de la app. Android usa el mismo motivo para otros cierres: **hay que comprobarlo en el teléfono antes de penalizar**; si no se distingue con seguridad, solo se registra. Se descubre al volver a abrir la app |
+| Forzar detención | Se detecta con `ApplicationExitInfo` (`REASON_USER_REQUESTED`, Android 11+) y se penaliza. Android usa el mismo motivo al actualizar la app o quitarla de recientes, así que además se exige la descripción de una detención y que la app de delante fuera Ajustes. Se descubre al volver a abrir la app |
 | Adelantar la hora a mano más de 5 min | Se detecta comparando con el reloj monotónico y se penaliza si la hora automática está apagada. Atrasarla no da ventaja y no cuenta |
-| El sistema mata el servicio, reinicio, cambio de zona horaria | Solo se registra, **nunca se penaliza** |
+| El sistema mata el servicio, reinicio, cambio de zona horaria | **Nunca se penaliza** ni se muestra; lo dudoso tampoco |
 
 **Regla de oro:** solo se penaliza lo que es seguro que hizo el usuario.
 

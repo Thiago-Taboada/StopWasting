@@ -45,8 +45,11 @@ import io.github.thiagotaboada.stopwasting.nfc.NfcScanEffect
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.nfc.openNfcSettings
 import io.github.thiagotaboada.stopwasting.nfc.rememberNfcEnabled
+import io.github.thiagotaboada.stopwasting.rules.Cheat
+import io.github.thiagotaboada.stopwasting.rules.CheatType
 import io.github.thiagotaboada.stopwasting.rules.ConfigRules
 import io.github.thiagotaboada.stopwasting.rules.StatEventType
+import io.github.thiagotaboada.stopwasting.rules.StrictRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockRules
 import io.github.thiagotaboada.stopwasting.rules.UnlockStatus
 import io.github.thiagotaboada.stopwasting.stats.StatsRepository
@@ -119,11 +122,11 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
             now = UnlockStore.now(context)
         }
     }
-    val status = unlockState?.let { state ->
-        configState?.let { config ->
-            UnlockRules.status(state, ConfigRules.effective(config, UnlockRules.today(state, now)), now)
-        }
-    }
+    val cheats by remember { StrictStore(context).cheats }.collectAsState(initial = null)
+    val today = unlockState?.let { UnlockRules.today(it, now) }
+    val limits = today?.let { day -> configState?.let { ConfigRules.effective(it, day) } }
+    val strictLimits = limits?.let { config -> cheats?.let { StrictRules.apply(config, it, today) } }
+    val status = unlockState?.let { state -> strictLimits?.let { UnlockRules.status(state, it, now) } }
 
     // Without tags nothing is blocked: the lost ones were just confirmed in the app.
     LaunchedEffect(paired) { if (paired?.isEmpty() == true) onUnlocked() }
@@ -163,6 +166,11 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
             LockedScreen(
                 app = rememberAppInfo(blockedPackage),
                 status = status,
+                penalty = if (limits != null && today != null) {
+                    penaltyText(limits.dailyLimit - status.dailyLimit, StrictRules.penalties(cheats.orEmpty(), today))
+                } else {
+                    null
+                },
                 wrongTag = wrongTag,
                 onGoHome = onGoHome,
                 onEmergency = { emergency = true },
@@ -171,10 +179,25 @@ private fun BlockScreen(blockedPackage: String?, onGoHome: () -> Unit, onUnlocke
     }
 }
 
+/** Why there are fewer unlocks today, or null when none is missing. */
+@Composable
+private fun penaltyText(lost: Int, cheats: List<Cheat>): String? = when {
+    lost == 0 -> null
+    cheats.size > 1 -> pluralStringResource(R.plurals.block_penalty_many, lost, lost)
+    else -> stringResource(
+        when (cheats.single().type) {
+            CheatType.FORCE_STOP -> R.string.block_penalty_force_stop
+            CheatType.PERMISSION -> R.string.block_penalty_permission
+            CheatType.CLOCK -> R.string.block_penalty_clock
+        }
+    )
+}
+
 @Composable
 private fun LockedScreen(
     app: AppInfo?,
     status: UnlockStatus,
+    penalty: String?,
     wrongTag: Boolean,
     onGoHome: () -> Unit,
     onEmergency: () -> Unit,
@@ -185,6 +208,14 @@ private fun LockedScreen(
         top = { if (app != null) BlockedApp(app) },
         bottom = {
             UsesMeter(status.usesToday, status.dailyLimit)
+            if (penalty != null) {
+                Text(
+                    penalty,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
             Spacer(Modifier.height(4.dp))
             OutlinedButton(onClick = onGoHome, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.block_go_home))

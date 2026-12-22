@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import io.github.thiagotaboada.stopwasting.R
 import io.github.thiagotaboada.stopwasting.apps.BlockedAppsStore
 import io.github.thiagotaboada.stopwasting.blocking.ProtectionStore
+import io.github.thiagotaboada.stopwasting.blocking.StrictStore
 import io.github.thiagotaboada.stopwasting.blocking.UnlockStore
 import io.github.thiagotaboada.stopwasting.nfc.TagStore
 import io.github.thiagotaboada.stopwasting.onboarding.PermissionStatus
@@ -76,7 +77,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Pages opened from Settings; they hide the navigation bar. */
-enum class SettingsPage { LIMITS, PERMISSIONS }
+enum class SettingsPage { LIMITS, STRICT, PERMISSIONS }
 
 @Composable
 fun SettingsScreen(
@@ -90,6 +91,7 @@ fun SettingsScreen(
 ) {
     when (page) {
         SettingsPage.LIMITS -> LimitsScreen(onBack = { onPageChange(null) }, modifier)
+        SettingsPage.STRICT -> StrictScreen(snackbar, onBack = { onPageChange(null) }, modifier)
         SettingsPage.PERMISSIONS ->
             PermissionsScreen(permissions, onPermissionChanged, onBack = { onPageChange(null) }, modifier)
         null -> SettingsHome(snackbar, permissions, onPageChange, onPairTag, modifier)
@@ -109,6 +111,7 @@ private fun SettingsHome(
     val protection = remember { ProtectionStore(context) }
     val theme by themeStore.mode.collectAsState(initial = ThemeMode.SYSTEM)
     val methods by protection.methods.collectAsState(initial = null)
+    val strict by remember { StrictStore(context).switch }.collectAsState(initial = null)
     val notice by protection.notice.collectAsState(initial = true)
     val today = currentDay()
     val limits = currentLimits(today)
@@ -137,6 +140,11 @@ private fun SettingsHome(
                 stringResource(R.string.settings_emergency),
                 today?.let { methods?.available(it) }?.let { stringResource(it.summary) }.orEmpty(),
             ) { choosingMethods = true }
+            SettingsRow(
+                stringResource(R.string.strict_title),
+                today?.let { strict?.isOn(it) }
+                    ?.let { stringResource(if (it) R.string.strict_on else R.string.strict_off) }.orEmpty(),
+            ) { onOpen(SettingsPage.STRICT) }
             SwitchRow(
                 stringResource(R.string.settings_notice),
                 stringResource(R.string.settings_notice_value),
@@ -404,7 +412,7 @@ private val ThemeMode.label
 
 /** The trusted day, checked every minute so pending changes show up as done after midnight. */
 @Composable
-private fun currentDay(): Long? {
+internal fun currentDay(): Long? {
     val context = LocalContext.current
     val unlock by remember { UnlockStore(context).state }.collectAsState(initial = null)
     var now by remember { mutableStateOf(UnlockStore.now(context)) }
@@ -460,7 +468,7 @@ private fun SettingsRow(title: String, value: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun SwitchRow(
+internal fun SwitchRow(
     title: String,
     detail: String?,
     checked: Boolean,
